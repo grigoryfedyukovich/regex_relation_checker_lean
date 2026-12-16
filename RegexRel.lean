@@ -1,0 +1,11 @@
+module
+
+-- Regex semantics and matching
+public import RegexRel.ThompsonMatching
+public import RegexRel.Minimization
+public import RegexRel.Antichain
+public import RegexRel.HKC
+public import RegexRel.Reversal
+public import RegexRel.Separator
+public import RegexRel.CanonicalOverlap
+public import RegexRel.CegarEncoding

@@ -1,0 +1,16 @@
+# Lean and Lake build products
+/.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.trace
+
+# Local editor files
+.DS_Store
+*.swp
+*~
+
+# ZIP handoff metadata
+/msg.txt
+/rem.txt
