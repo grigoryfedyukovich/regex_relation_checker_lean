@@ -9,3 +9,7 @@ public import RegexRel.Reversal
 public import RegexRel.Separator
 public import RegexRel.CanonicalOverlap
 public import RegexRel.CegarEncoding
+
+-- Parsing and compilation
+public import RegexRel.RustParserComplete
+public import RegexRel.RustParsedMatchRouteContract

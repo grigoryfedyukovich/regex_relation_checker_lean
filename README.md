@@ -1,10 +1,10 @@
 # RegexRel
 
-This Lean 4 library gives a language semantics for symbolic regular expressions and proves that Thompson matching, Brzozowski derivatives and Antimirov partial derivatives agree on the same word.
+The library connects symbolic regular expressions to a modeled parser, normalization and compiled Match dispatch. It relates successful parses to an independent grammar and compares definitive results across matching algorithms.
 
 The proofs concern the executable Lean model. Full correspondence with the [Rust checker](https://github.com/grigoryfedyukovich/regex_relation_checker) remains open.
 
-One entry point is [`RegexRel.thompsonMachine_correct`](RegexRel/ThompsonMatching.lean).
+One entry point is [`RegexRel.RustParserComplete.admitted_iff_success`](RegexRel/RustParserComplete.lean).
 
 ## Build and check
 
