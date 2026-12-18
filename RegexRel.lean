@@ -13,3 +13,7 @@ public import RegexRel.CegarEncoding
 -- Parsing and compilation
 public import RegexRel.RustParserComplete
 public import RegexRel.RustParsedMatchRouteContract
+
+-- Timed NFA execution and diagnostics
+public import RegexRel.Outer
+public import RegexRel.ParserSites

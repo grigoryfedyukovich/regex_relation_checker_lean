@@ -12,6 +12,10 @@ Import `RegexRel` to use the public declarations.
 
 The normalization and search developments are imported by this dispatch contract. Modules with a `Rust` prefix are formal models in Lean.
 
+## Timed NFA execution and diagnostics
+
+The [timed loop](../RegexRel/Outer.lean) supplies the engine used by the [JSON](../RegexRel/MatchJSON.lean) and [CLI](../RegexRel/MatchCLI.lean) models. The [parser diagnostics contract](../RegexRel/ParserSites.lean) relates faults and successful parses to the modeled output. These intermediate contracts have explicit image, catalog and resource premises.
+
 ## Provenance
 
 The source snapshot is `regexrel-match-v1-m5-release-model-only.zip`, stage 2376, SHA-256 `78bf4a8e5dc9b43d058c671a4c6e06b3df75a95883656f0bbea73404e6f218ac`. The proof modules were checked against the archived build inventory, allowing only removal of trailing whitespace. The aggregate import file and public API checks belong to this distribution.

@@ -1,10 +1,10 @@
 # RegexRel
 
-The library connects symbolic regular expressions to a modeled parser, normalization and compiled Match dispatch. It relates successful parses to an independent grammar and compares definitive results across matching algorithms.
+The library follows whole-string matching from the regular expression grammar to a timed NFA loop. It connects the modeled transitions and clock polls to JSON results and parser diagnostics.
 
 The proofs concern the executable Lean model. Full correspondence with the [Rust checker](https://github.com/grigoryfedyukovich/regex_relation_checker) remains open.
 
-One entry point is [`RegexRel.RustParserComplete.admitted_iff_success`](RegexRel/RustParserComplete.lean).
+One entry point is [`RegexRel.Outer.contract`](RegexRel/Outer.lean).
 
 ## Build and check
 
