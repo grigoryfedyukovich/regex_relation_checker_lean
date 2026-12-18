@@ -20,3 +20,8 @@ public import RegexRel.ParserSites
 
 -- Reports and independent validation
 public import RegexRel.MatchReport
+
+-- Configuration, orientation and resource limits
+public import RegexRel.MatchConfig
+public import RegexRel.MatchArena
+public import RegexRel.MatchSource

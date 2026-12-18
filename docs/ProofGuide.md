@@ -22,6 +22,12 @@ Each subject module contains the definitions and lemmas for that development. Fo
 
 [Text](../RegexRel/MatchText.lean), [byte output](../RegexRel/MatchBytes.lean) and [line structure](../RegexRel/MatchLines.lean) describe successive views of a report. The [validator](../RegexRel/MatchReport.lean) reasons about independent NFA replay. The [report contract](../RegexRel/MatchReport.lean) connects the output to the analysis, including rejection paths.
 
+## Configuration, orientation and resource limits
+
+[Configuration](../RegexRel/MatchConfig.lean) resolves a typed request. [Orientation](../RegexRel/MatchOrient.lean) relates the selected direction to the original subject. [Arena accounting](../RegexRel/MatchArena.lean) treats graph space as logical state and edge slots. [Clock observations](../RegexRel/MatchSource.lean) connect the timed semantics to an explicitly qualified input.
+
+A state that occurs twice reuses its slot. A refused insertion can still cost a transition. A late poll prevents that transition entirely.
+
 ## Provenance
 
 The source snapshot is `regexrel-match-v1-m5-release-model-only.zip`, stage 2376, SHA-256 `78bf4a8e5dc9b43d058c671a4c6e06b3df75a95883656f0bbea73404e6f218ac`. The original proof distribution was checked against the archived build inventory, allowing only removal of trailing whitespace. The present distribution additionally consolidates subject modules and repairs local proof tactics as recorded in [Consolidation.md](Consolidation.md). The aggregate import file and public API checks belong to this distribution.

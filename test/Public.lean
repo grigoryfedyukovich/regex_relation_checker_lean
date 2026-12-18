@@ -15,3 +15,8 @@ import RegexRel
 
 -- Reports and independent validation
 #check RegexRel.MatchReport.contract
+
+-- Configuration, orientation and resource limits
+#check RegexRel.MatchConfig.contract
+#check RegexRel.MatchArena.contract
+#check RegexRel.MatchSource.contract

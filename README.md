@@ -1,10 +1,10 @@
 # RegexRel
 
-This Lean 4 model follows whole-string matching through validation and report rendering. Its contracts connect structured results to text, bytes and diagnostic locations, including early failures.
+This Lean 4 model follows a configured Match request through orientation, logical graph allocation and timed execution. The clock is a supplied sequence of observations. The proofs distinguish exhausted capacity from an expired deadline.
 
 The proofs concern the executable Lean model. Full correspondence with the [Rust checker](https://github.com/grigoryfedyukovich/regex_relation_checker) remains open.
 
-One entry point is [`RegexRel.MatchReport.contract`](RegexRel/MatchReport.lean).
+One entry point is [`RegexRel.MatchConfig.contract`](RegexRel/MatchConfig.lean).
 
 ## Build and check
 
