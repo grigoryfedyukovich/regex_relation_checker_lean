@@ -12,3 +12,6 @@ import RegexRel
 -- Timed NFA execution and diagnostics
 #check RegexRel.Outer.contract
 #check RegexRel.ParserSites.contract
+
+-- Reports and independent validation
+#check RegexRel.MatchReport.contract

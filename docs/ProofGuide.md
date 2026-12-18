@@ -16,8 +16,14 @@ The normalization and search developments are imported by this dispatch contract
 
 The [timed loop](../RegexRel/Outer.lean) supplies the engine used by the [JSON](../RegexRel/MatchJSON.lean) and [CLI](../RegexRel/MatchCLI.lean) models. The [parser diagnostics contract](../RegexRel/ParserSites.lean) relates faults and successful parses to the modeled output. These intermediate contracts have explicit image, catalog and resource premises.
 
+Each subject module contains the definitions and lemmas for that development. Follow the imports of the linked contract for its mathematical prerequisites.
+
+## Reports and independent validation
+
+[Text](../RegexRel/MatchText.lean), [byte output](../RegexRel/MatchBytes.lean) and [line structure](../RegexRel/MatchLines.lean) describe successive views of a report. The [validator](../RegexRel/MatchReport.lean) reasons about independent NFA replay. The [report contract](../RegexRel/MatchReport.lean) connects the output to the analysis, including rejection paths.
+
 ## Provenance
 
-The source snapshot is `regexrel-match-v1-m5-release-model-only.zip`, stage 2376, SHA-256 `78bf4a8e5dc9b43d058c671a4c6e06b3df75a95883656f0bbea73404e6f218ac`. The proof modules were checked against the archived build inventory, allowing only removal of trailing whitespace. The aggregate import file and public API checks belong to this distribution.
+The source snapshot is `regexrel-match-v1-m5-release-model-only.zip`, stage 2376, SHA-256 `78bf4a8e5dc9b43d058c671a4c6e06b3df75a95883656f0bbea73404e6f218ac`. The original proof distribution was checked against the archived build inventory, allowing only removal of trailing whitespace. The present distribution additionally consolidates subject modules and repairs local proof tactics as recorded in [Consolidation.md](Consolidation.md). The aggregate import file and public API checks belong to this distribution.
 
 The reference Rust revision is [`23d3cd08`](https://github.com/grigoryfedyukovich/regex_relation_checker/tree/23d3cd08c6a346771c76a879b63e042841ee2a4c). Lean can check the model without a Rust checkout.

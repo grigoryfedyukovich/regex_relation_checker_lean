@@ -1,10 +1,10 @@
 # RegexRel
 
-The library follows whole-string matching from the regular expression grammar to a timed NFA loop. It connects the modeled transitions and clock polls to JSON results and parser diagnostics.
+This Lean 4 model follows whole-string matching through validation and report rendering. Its contracts connect structured results to text, bytes and diagnostic locations, including early failures.
 
 The proofs concern the executable Lean model. Full correspondence with the [Rust checker](https://github.com/grigoryfedyukovich/regex_relation_checker) remains open.
 
-One entry point is [`RegexRel.Outer.contract`](RegexRel/Outer.lean).
+One entry point is [`RegexRel.MatchReport.contract`](RegexRel/MatchReport.lean).
 
 ## Build and check
 
@@ -24,3 +24,5 @@ See the [proof guide](docs/ProofGuide.md) for the individual contracts and their
 ## License
 
 [MIT](LICENSE)
+
+See [consolidation](docs/Consolidation.md) for the reorganized proof modules and validation status.
