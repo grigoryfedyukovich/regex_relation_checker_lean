@@ -104,3 +104,26 @@ public import RegexRel.MatchRelA4TextCapacity
 public import RegexRel.MatchRelB2PolicyAdmission
 public import RegexRel.MatchRelC2AnchorErasure
 public import RegexRel.MatchRelD4CapturedAdmission
+
+-- Public Match and sufficient bounds
+public import RegexRel.MatchRelG3TimingMarkerBoundary
+public import RegexRel.MatchRelG3TypedRefusal
+public import RegexRel.MatchRelG3JointOptimum
+public import RegexRel.MatchRelG3AnalyzeControls
+public import RegexRel.MatchRelG3OrientationControls
+public import RegexRel.MatchRelG3DispatchControls
+public import RegexRel.MatchRelG3ConfigControls
+public import RegexRel.MatchRelG3CliControlTests
+public import RegexRel.MatchRelG3DiagnosticControls
+public import RegexRel.MatchRelG3ConvertedClassFixture
+public import RegexRel.MatchRelG3CliEndpointFixture
+public import RegexRel.MatchRelG3CliAliasExecutable
+public import RegexRel.MatchRelG3Admitted
+public import RegexRel.MatchRelG3Endpoint
+public import RegexRel.MatchRelG3RawApiCompletion
+public import RegexRel.MatchRelG3RawApiControls
+public import RegexRel.MatchRelG3Guarantee
+public import RegexRel.MatchRelG3OrientedAnchorErasure
+public import RegexRel.MatchRelG3CliFileMatrix
+public import RegexRel.MatchRelF3SelectedJsonRecovery
+public import RegexRel.MatchRelG3NativeDeadControl

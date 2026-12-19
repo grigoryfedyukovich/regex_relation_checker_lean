@@ -32,3 +32,10 @@ import RegexRel
 #check RegexRel.MatchRelG3Execution.checked_execution
 #check RegexRel.MatchRelG3Measured.measured_release
 #check RegexRel.MatchRelG3LookupArrays.analyze_eq
+
+-- Public Match and sufficient bounds
+#check RegexRel.MatchRelG3Endpoint.match_release_all
+#check RegexRel.MatchRelG3Admitted.match_release_complete
+#check RegexRel.MatchRelG3Guarantee.admitted_output
+#check RegexRel.MatchRelG3Guarantee.source_decides
+#check RegexRel.MatchRelG3RawNfa.api_exact_completion

@@ -50,6 +50,14 @@ The initial key occupies one slot. The second letter needs no poll in this examp
 
 Some Lean files contain data derived from selected compiler operations. Proofs about these values depend on the stated decoding, call and storage contracts. The source extraction tools and native experiments belong to the separate validation archive.
 
+## Public Match and sufficient bounds
+
+[All typed requests](../RegexRel/MatchRelG3Endpoint.lean) covers startup and analysis outcomes. [Admitted requests](../RegexRel/MatchRelG3Admitted.lean) gives the independent `Fit` and `Member` predicates, validation bit, witness and verdict. [Publication](../RegexRel/MatchRelG3Guarantee.lean) strengthens the publication guarantee using a [duration bound](../RegexRel/MatchRelG3TimeEnvelope.lean).
+
+For a sufficient decision rule, see `source_decides`. It assumes successful typed startup, text admission, [enough graph space](../RegexRel/MatchRelC2InputPatternSlots.lean), a state cap of at least the subject length plus one, timely observations at every subject position and representable durations. The exact rule can succeed with fewer slots and polls.
+
+The [file service examples](../RegexRel/MatchRelG3CliFileMatrix.lean) exercise configuration precedence. The [raw NFA convenience API](../RegexRel/MatchRelG3RawApiCompletion.lean) has a separate contract. Its [zero-limit examples](../RegexRel/MatchRelG3RawApiControls.lean) explain why validated CLI assumptions matter.
+
 ## Provenance
 
 The source snapshot is `regexrel-match-v1-m5-release-model-only.zip`, stage 2376, SHA-256 `78bf4a8e5dc9b43d058c671a4c6e06b3df75a95883656f0bbea73404e6f218ac`. The original proof distribution was checked against the archived build inventory, allowing only removal of trailing whitespace. The present distribution additionally consolidates subject modules and repairs local proof tactics as recorded in [Consolidation.md](Consolidation.md). The aggregate import file and public API checks belong to this distribution.

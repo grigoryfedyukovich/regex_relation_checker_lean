@@ -1,6 +1,6 @@
-# RegexRel
+# RegexRel Match 1.0
 
-This Lean 4 library proves resource-relative completeness for whole-string Match and connects the model to array implementations and selected captured operations. The comparison theorems state their assumptions about library calls, data layouts and supplied clock observations.
+For whole-string regular expression matching, **when does a bounded checker decide?** This Lean 4 library answers that question for three algorithms, then proves the decision correct for the original input. It also specifies the output of the typed command-line model.
 
 The proofs concern the executable Lean model. Full correspondence with the [Rust checker](https://github.com/grigoryfedyukovich/regex_relation_checker) remains open.
 
@@ -18,7 +18,16 @@ The NFA scans the whole input. A derivative worker can stop at a dead residual. 
 
 The result covers the NFA, Brzozowski and Antimirov workers in forward, reversed and automatic modes. Automatic mode uses the forward direction for unary Match. Definitive answers agree across workers under the same pattern, subject and policy.
 
-One entry point is [`RegexRel.MatchRelG3Execution.checked_execution`](RegexRel/MatchRelG3Execution.lean).
+## Main theorems
+
+| Question | Lean declaration |
+|---|---|
+| What happens for every decoded request, including errors? | [`MatchRelG3Endpoint.match_release_all`](RegexRel/MatchRelG3Endpoint.lean) |
+| When is an admitted answer definitive and correct? | [`MatchRelG3Admitted.match_release_complete`](RegexRel/MatchRelG3Admitted.lean) |
+| Do two definitive runs agree? | [`MatchRelG3.released_definitive_pair`](RegexRel/MatchRelG3Agreement.lean) |
+| Which bounds guarantee a decision and publication? | [`MatchRelG3Guarantee.source_decides`](RegexRel/MatchRelG3Guarantee.lean) |
+
+Startup errors, unsupported patterns and insufficient compilation space have separate outcomes. A YES result identifies the original subject as its witness. Publishing the normal text or JSON report and exit status requires representable timing fields.
 
 ## Build and check
 
@@ -34,6 +43,10 @@ lake env lean RegexRel/Audit.lean
 The first command downloads prebuilt mathlib dependencies. [CI](.github/workflows/lean.yml) limits that download to the imported modules. The [public API test](test/Public.lean) checks that the main declarations are accessible through `import RegexRel`. The [axiom audit](RegexRel/Audit.lean) checks project theorems against the allowlist `propext`, `Classical.choice` and `Quot.sound`.
 
 See the [proof guide](docs/ProofGuide.md) for the individual contracts and their dependencies.
+
+## Scope
+
+The process accepts typed options and supplied file, decoding and diagnostic services. Clocks and phase costs are inputs. Logical capacity does not guarantee successful native allocation. The proofs leave OS argument parsing, native I/O, physical memory, compiler preservation and arbitrary third-party backends outside the claim. The release theorem concerns whole-string membership. Binary relations and shortest witnesses have separate obligations.
 
 ## License
 
