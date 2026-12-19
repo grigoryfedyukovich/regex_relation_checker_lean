@@ -1,8 +1,8 @@
-# RegexRel Match 1.0
+# RegexRel Match 2.0 · Interval lookup
 
 For whole-string regular expression matching, **when does a bounded checker decide?** This Lean 4 library answers that question for three algorithms, then proves the decision correct for the original input. It also specifies the output of the typed command-line model.
 
-The proofs concern the executable Lean model. Full correspondence with the [Rust checker](https://github.com/grigoryfedyukovich/regex_relation_checker) remains open.
+The full Match contract concerns the executable Lean model. The [lookup proof and trust review](docs/Lookup.md) add a conditional source result for one primitive in the [pinned Rust checker](https://github.com/grigoryfedyukovich/regex_relation_checker/tree/23d3cd08c6a346771c76a879b63e042841ee2a4c). `RegexRel.SourceMatch.contains_source_iff` connects the checked method and closure to exact interval membership for every represented vector and Unicode scalar. End-to-end Rust Match correspondence remains open.
 
 ## The decision rule
 

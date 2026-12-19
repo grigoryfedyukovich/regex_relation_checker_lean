@@ -127,3 +127,7 @@ public import RegexRel.MatchRelG3OrientedAnchorErasure
 public import RegexRel.MatchRelG3CliFileMatrix
 public import RegexRel.MatchRelF3SelectedJsonRecovery
 public import RegexRel.MatchRelG3NativeDeadControl
+
+-- Pinned CharSet lookup, memory model and MIR checks
+public import RegexRel.SourceMatch.Contains
+public import RegexRel.SourceMatch.Controls

@@ -39,3 +39,15 @@ import RegexRel
 #check RegexRel.MatchRelG3Guarantee.admitted_output
 #check RegexRel.MatchRelG3Guarantee.source_decides
 #check RegexRel.MatchRelG3RawNfa.api_exact_completion
+
+-- Match 2.0, one interval lookup and its closure
+#check RegexRel.SourceMatch.lookup_body_identity
+#check RegexRel.SourceMatch.lookup_steps_preserve_state
+#check RegexRel.SourceMatch.decoded_body_refines_lowering
+#check RegexRel.SourceMatch.partition_point_slice_contract
+#check RegexRel.SourceMatch.contains_body_iff
+#check RegexRel.SourceMatch.contains_source_iff
+#check RegexRel.SourceMatch.contains_binary_witness
+#check RegexRel.SourceMatch.Controls.reject_binding_edit
+#check RegexRel.SourceMatch.Renderer.missing_edge_rejected
+#check RegexRel.SourceMatch.Execution.branch_path
