@@ -28,6 +28,22 @@ Each subject module contains the definitions and lemmas for that development. Fo
 
 A state that occurs twice reuses its slot. A refused insertion can still cost a transition. A late poll prevents that transition entirely.
 
+## Exact completion and agreement
+
+[Worker completeness](../RegexRel/MatchRelG1Complete.lean) covers the NFA, Brzozowski and Antimirov workers in forward, reversed and automatic mode. [Process completeness](../RegexRel/MatchRelG2Complete.lean) carries the result into publication. [Pair agreement](../RegexRel/MatchRelG3Agreement.lean) compares definitive runs. Each run can have a different resource profile.
+
+### Why a dead residual matters
+
+For pattern `a` and subject `ba`, either residual worker reaches a new dead state on `b`. The [three outcomes proof](../RegexRel/MatchRelE2LiteralControls.lean) checks the following cases.
+
+| First poll | State cap | Result | Transitions |
+|---|---:|---|---:|
+| Timely | 2 | NO | 1 |
+| Timely | 1 | UNKNOWN because the new key cannot be stored | 1 |
+| Late | 1 | UNKNOWN because the deadline expired | 0 |
+
+The initial key occupies one slot. The second letter needs no poll in this example. Compare the [NFA first-failure cases](../RegexRel/MatchRelE1MixedControls.lean), where the worker can continue through an empty subset.
+
 ## Provenance
 
 The source snapshot is `regexrel-match-v1-m5-release-model-only.zip`, stage 2376, SHA-256 `78bf4a8e5dc9b43d058c671a4c6e06b3df75a95883656f0bbea73404e6f218ac`. The original proof distribution was checked against the archived build inventory, allowing only removal of trailing whitespace. The present distribution additionally consolidates subject modules and repairs local proof tactics as recorded in [Consolidation.md](Consolidation.md). The aggregate import file and public API checks belong to this distribution.

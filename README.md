@@ -1,10 +1,24 @@
 # RegexRel
 
-This Lean 4 model follows a configured Match request through orientation, logical graph allocation and timed execution. The clock is a supplied sequence of observations. The proofs distinguish exhausted capacity from an expired deadline.
+For admitted whole-string Match requests, the Lean model characterizes exactly when the selected worker reaches a definite verdict. It relates that verdict to membership of the original subject, for all three algorithms in forward, reversed and automatic modes.
 
 The proofs concern the executable Lean model. Full correspondence with the [Rust checker](https://github.com/grigoryfedyukovich/regex_relation_checker) remains open.
 
-One entry point is [`RegexRel.MatchConfig.contract`](RegexRel/MatchConfig.lean).
+## The decision rule
+
+A request is admitted when typed startup succeeds, the pattern is accepted under the effective policy and compilation has enough logical space. For such a request, `Fit` means the ideal run needs at most the configured number of distinct state keys, including the initial key, and every required poll occurs strictly before the deadline. The definition is independent of the worker’s answer.
+
+| Condition | Verdict |
+|---|---|
+| `Fit` and the original subject belongs to the pattern language | YES |
+| `Fit` and the subject does not belong | NO |
+| A required state exceeds capacity or a required poll is late | UNKNOWN |
+
+The NFA scans the whole input. A derivative worker can stop at a dead residual. [One example](docs/ProofGuide.md#why-a-dead-residual-matters) shows how a worker can decide after reading just the first letter.
+
+The result covers the NFA, Brzozowski and Antimirov workers in forward, reversed and automatic modes. Automatic mode uses the forward direction for unary Match. Definitive answers agree across workers under the same pattern, subject and policy.
+
+One entry point is [`RegexRel.MatchRelG1.match_relative_complete`](RegexRel/MatchRelG1Complete.lean).
 
 ## Build and check
 

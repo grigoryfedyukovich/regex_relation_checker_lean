@@ -20,3 +20,10 @@ import RegexRel
 #check RegexRel.MatchConfig.contract
 #check RegexRel.MatchArena.contract
 #check RegexRel.MatchSource.contract
+
+-- Exact completion and agreement
+#check RegexRel.MatchRelG1.match_relative_complete
+#check RegexRel.MatchRelG1.nine_worker_orientation_pairs
+#check RegexRel.MatchRelG2.match_process_complete
+#check RegexRel.MatchRelG3.released_definitive_pair
+#check RegexRel.MatchRelE2LiteralControls.three_outcomes
