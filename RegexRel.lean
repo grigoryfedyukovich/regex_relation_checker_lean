@@ -75,3 +75,32 @@ public import RegexRel.MatchRelB4ClassStorage
 public import RegexRel.MatchRelG3ReplayAudit
 public import RegexRel.MatchRelB4RepeatPlan
 public import RegexRel.MatchRelB4EmptyGraph
+
+-- Array implementations and captured operations
+public import RegexRel.MatchRelE3MemoStorage
+public import RegexRel.MatchRelB2FaultPriority
+public import RegexRel.MatchRelA3ValidatorCalls
+public import RegexRel.MatchRelB4TypedLiteral
+public import RegexRel.MatchRelD2MirControls
+public import RegexRel.MatchRelD3MirAntimirovControls
+public import RegexRel.MatchRelG3Measured
+public import RegexRel.MatchRelC2BuilderControls
+public import RegexRel.MatchRelD3MirRecursiveControls
+public import RegexRel.MatchRelG3Execution
+public import RegexRel.MatchRelA3CharsetSetOpsControls
+public import RegexRel.MatchRelC1ReverseSeedControls
+public import RegexRel.MatchRelC1NfaResourceControls
+public import RegexRel.MatchRelC3SeenControls
+public import RegexRel.MatchRelB2MirAstDepth
+public import RegexRel.MatchRelD1MirRawFlattenResources
+public import RegexRel.MatchRelC2TreePatternControls
+public import RegexRel.MatchRelB2MirFaultSpans
+public import RegexRel.MatchRelG3LookupArrays
+public import RegexRel.MatchRelC2WeightedPatternControls
+public import RegexRel.MatchRelD1MirMemoPeak
+public import RegexRel.MatchRelD1MirMemoVisitCover
+public import RegexRel.MatchRelA4JsonCapacity
+public import RegexRel.MatchRelA4TextCapacity
+public import RegexRel.MatchRelB2PolicyAdmission
+public import RegexRel.MatchRelC2AnchorErasure
+public import RegexRel.MatchRelD4CapturedAdmission

@@ -1,6 +1,6 @@
 # RegexRel
 
-For admitted whole-string Match requests, the Lean model characterizes exactly when the selected worker reaches a definite verdict. It relates that verdict to membership of the original subject, for all three algorithms in forward, reversed and automatic modes.
+This Lean 4 library proves resource-relative completeness for whole-string Match and connects the model to array implementations and selected captured operations. The comparison theorems state their assumptions about library calls, data layouts and supplied clock observations.
 
 The proofs concern the executable Lean model. Full correspondence with the [Rust checker](https://github.com/grigoryfedyukovich/regex_relation_checker) remains open.
 
@@ -18,7 +18,7 @@ The NFA scans the whole input. A derivative worker can stop at a dead residual. 
 
 The result covers the NFA, Brzozowski and Antimirov workers in forward, reversed and automatic modes. Automatic mode uses the forward direction for unary Match. Definitive answers agree across workers under the same pattern, subject and policy.
 
-One entry point is [`RegexRel.MatchRelG1.match_relative_complete`](RegexRel/MatchRelG1Complete.lean).
+One entry point is [`RegexRel.MatchRelG3Execution.checked_execution`](RegexRel/MatchRelG3Execution.lean).
 
 ## Build and check
 

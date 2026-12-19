@@ -44,6 +44,12 @@ For pattern `a` and subject `ba`, either residual worker reaches a new dead stat
 
 The initial key occupies one slot. The second letter needs no poll in this example. Compare the [NFA first-failure cases](../RegexRel/MatchRelE1MixedControls.lean), where the worker can continue through an empty subset.
 
+## Array implementations and captured operations
+
+[Execution](../RegexRel/MatchRelG3Execution.lean) connects modeled parser, graph and worker calls. [Measured analysis](../RegexRel/MatchRelG3Measured.lean) carries the observations through report construction. [Array lookup](../RegexRel/MatchRelG3LookupArrays.lean) uses the same bisection operation for timed NFA matching and validation.
+
+Some Lean files contain data derived from selected compiler operations. Proofs about these values depend on the stated decoding, call and storage contracts. The source extraction tools and native experiments belong to the separate validation archive.
+
 ## Provenance
 
 The source snapshot is `regexrel-match-v1-m5-release-model-only.zip`, stage 2376, SHA-256 `78bf4a8e5dc9b43d058c671a4c6e06b3df75a95883656f0bbea73404e6f218ac`. The original proof distribution was checked against the archived build inventory, allowing only removal of trailing whitespace. The present distribution additionally consolidates subject modules and repairs local proof tactics as recorded in [Consolidation.md](Consolidation.md). The aggregate import file and public API checks belong to this distribution.

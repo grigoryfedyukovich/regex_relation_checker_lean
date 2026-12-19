@@ -27,3 +27,8 @@ import RegexRel
 #check RegexRel.MatchRelG2.match_process_complete
 #check RegexRel.MatchRelG3.released_definitive_pair
 #check RegexRel.MatchRelE2LiteralControls.three_outcomes
+
+-- Array implementations and captured operations
+#check RegexRel.MatchRelG3Execution.checked_execution
+#check RegexRel.MatchRelG3Measured.measured_release
+#check RegexRel.MatchRelG3LookupArrays.analyze_eq
