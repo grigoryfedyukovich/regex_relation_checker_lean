@@ -7,10 +7,13 @@ The [forward relation model](docs/relation/model.md) characterizes when Empty, I
 | Match interpretation | [Checked MIR fragments](docs/trust/README.md) |
 | Memory and time | [Built-in worker reserves](docs/resource/builtin.md) |
 | Forward relations | [Search and canonical witnesses](docs/relation/witness.md) |
+| Rust relation entry | [Analysis and ordinary CLI](docs/relation/command.md) |
 
-[Build and check](#build-and-check) · [Proof sources](docs/ProofSources.md) · [Match guide](docs/ProofGuide.md)
+The relation implementation results cover the pinned forward ASCII Automata route with positive capacity and the canonical inner selection. They depend on the declared interpretation, memory, library, clock and output contracts. Full Rust verification remains open.
 
-## Match baseline
+[Build and check](#build-and-check) · [Proof sources](docs/ProofSources.md) · [Match guide](docs/ProofGuide.md) · [Relation guide](docs/Roadmap3.md)
+
+## Match 2.0 baseline and prior results
 
 For whole-string regular expression matching, **when does a bounded checker decide?** This Lean 4 library answers that question for three algorithms, then proves the decision correct for the original input. The [M10 process theorem](docs/Process.md) follows ordinary Match arguments through configuration, analysis, rendering, writes and exit. Under the stated frontend and service contracts it covers 84 analysis representatives and both output formats, for 252 route records and 972 selections.
 

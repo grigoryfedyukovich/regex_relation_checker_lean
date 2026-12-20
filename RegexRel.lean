@@ -157,13 +157,18 @@ public import RegexRel.SourceMatch.Emit
 public import RegexRel.SourceMatch.PublishExamples
 public import RegexRel.SourceMatch.PublishBound
 
--- Cumulative Roadmap 3 modules
-public import RegexRel.RelationModel.Admission
-public import RegexRel.RelationModel.Alphabet
-public import RegexRel.RelationModel.Certificates
-public import RegexRel.RelationModel.SemanticsAgreement
+-- SourceMatch.Trust
+public import RegexRel.SourceMatch.Trust.Checked
+public import RegexRel.SourceMatch.Trust.Methods
+
+-- SourceMatch.Resource
 public import RegexRel.SourceMatch.Resource.BuiltinControls
 public import RegexRel.SourceMatch.Resource.ForwardControls
 public import RegexRel.SourceMatch.Resource.ForwardJson
-public import RegexRel.SourceMatch.Trust.Checked
-public import RegexRel.SourceMatch.Trust.Methods
+
+-- RelationModel
+public import RegexRel.RelationModel.Alphabet
+public import RegexRel.RelationModel.SemanticsAgreement
+
+-- SourceRelation
+public import RegexRel.SourceRelation.PinnedProcess

@@ -185,7 +185,7 @@ import RegexRel
 #check RegexRel.SourceMatch.SmallNfa.process_bound
 #check RegexRel.SourceMatch.SmallNfa.example_fragment
 
--- Cumulative Roadmap 3 results
+-- SourceMatch.Trust
 #check RegexRel.SourceMatch.Trust.Step.deterministic
 #check RegexRel.SourceMatch.Trust.Execution.call_closed
 #check RegexRel.SourceMatch.Trust.Execution.substitute
@@ -197,6 +197,8 @@ import RegexRel
 #check RegexRel.SourceMatch.Trust.certified_worker_attempt
 #check RegexRel.SourceMatch.Trust.certify_canonical_report_rejects_pin
 #check RegexRel.SourceMatch.Trust.checked_public_match_report_refines
+
+-- SourceMatch.Resource
 #check RegexRel.SourceMatch.Resource.forward_match_reserve_sound
 #check RegexRel.SourceMatch.Resource.ForwardControls.nested_build
 #check RegexRel.SourceMatch.Resource.forward_match_reserve_with_phases
@@ -205,6 +207,8 @@ import RegexRel
 #check RegexRel.SourceMatch.Resource.builtin_match_publication_reserve_sound
 #check RegexRel.SourceMatch.Resource.thresholds_fit
 #check RegexRel.SourceMatch.Resource.literal_publications
+
+-- RelationModel
 #check RegexRel.RelationModel.reference_verdict_agreement
 #check RegexRel.RelationModel.product_stateCap
 #check RegexRel.RelationModel.representative_partition
@@ -221,6 +225,45 @@ import RegexRel
 #check RegexRel.RelationModel.Complete.word_iff
 #check RegexRel.RelationModel.certificate_iff
 #check RegexRel.RelationModel.fitted_equal
+
+-- SourceRelation
+#check RegexRel.SourceRelation.Pin.admitted_block
+#check RegexRel.SourceRelation.gate_exact
+#check RegexRel.SourceRelation.binary_graphs
+#check RegexRel.SourceRelation.Search.run_exact
+#check RegexRel.SourceRelation.Search.source_reconstruct_exact
+#check RegexRel.SourceRelation.Validation.pinned_binary_validator_replay
+#check RegexRel.SourceRelation.Validation.pinned_empty_validator_replay
+#check RegexRel.SourceRelation.analyzeBinary_evaluate
+#check RegexRel.SourceRelation.analyzeEmpty_evaluate
+#check RegexRel.SourceRelation.canonical_binary_analysis_iff
+#check RegexRel.SourceRelation.canonical_empty_analysis_iff
+#check RegexRel.SourceRelation.SourceBridge.wrapper_selected_equiv
+#check RegexRel.SourceRelation.SourceBridgeSearch.run_exact
+#check RegexRel.SourceRelation.SourceBridgeSelector.pinned_selector
+#check RegexRel.SourceRelation.Dispatch.pinned_dispatch
+#check RegexRel.SourceRelation.Startup.start_exact
+#check RegexRel.SourceRelation.Rendering.refreshed
+#check RegexRel.SourceRelation.Publication.publishes
+#check RegexRel.SourceRelation.Publication.short
+#check RegexRel.SourceRelation.Publication.aborted
+#check RegexRel.SourceRelation.Diagnostics.process_iff
+#check RegexRel.SourceRelation.Diagnostics.delivered
+#check RegexRel.SourceRelation.Canonical.published
+#check RegexRel.SourceRelation.Canonical.trace_agreement
+#check RegexRel.SourceRelation.Canonical.relation_process_complete
+#check RegexRel.SourceRelation.Command.configuration_error
+#check RegexRel.SourceRelation.Command.first_failure
+#check RegexRel.SourceRelation.Command.canonical_process_complete
+#check RegexRel.SourceRelation.Command.canonical_process_iff
+#check RegexRel.SourceRelation.Command.planned_process
+#check RegexRel.SourceRelation.Command.short_write
+#check RegexRel.SourceRelation.Command.aborted_write
+#check RegexRel.SourceRelation.source_calls
+#check RegexRel.SourceRelation.canonical_process_source_complete
+#check RegexRel.SourceRelation.canonical_process_source_iff
+
+-- Checked operations and reserve components
 #check RegexRel.SourceMatch.Trust.checkProgram_calls
 #check RegexRel.SourceMatch.Trust.checkProgram_payload
 #check RegexRel.SourceMatch.Trust.reject_missing_call
@@ -245,11 +288,23 @@ import RegexRel
 #check RegexRel.SourceMatch.Resource.reversal_request
 #check RegexRel.SourceMatch.Resource.validator_bytes
 #check RegexRel.SourceMatch.Resource.oriented_nfa_envelope
+
+-- First-party validator method execution
 #check RegexRel.SourceMatch.Trust.certified_start_eq
 #check RegexRel.SourceMatch.Trust.checked_advance_eq
 #check RegexRel.SourceMatch.Trust.Accepting.method_agrees
 #check RegexRel.SourceMatch.Trust.CheckedMethods.agrees
 #check RegexRel.SourceMatch.Trust.checked_method_report_refines
+
+-- Product interpreter, artifact-linked validation and delivered command
+#check RegexRel.SourceRelation.PinnedSearch.run_exact
+#check RegexRel.SourceRelation.PinnedSearch.run_prepared_exact
+#check RegexRel.SourceRelation.PinnedValidation.validate_prepared_exact
+#check RegexRel.SourceRelation.PinnedValidation.invalid_witness_exact
+#check RegexRel.SourceRelation.PinnedProcess.finish_exact
+#check RegexRel.SourceRelation.PinnedProcess.invoke_entry
+#check RegexRel.SourceRelation.PinnedProcess.planned_pinned_process
+#check RegexRel.SourceRelation.PinnedValidation.found_validation
 #check RegexRel.SourceMatch.Trust.checked_start_subset
 #check RegexRel.SourceMatch.Trust.checked_advance_semantic
 #check RegexRel.SourceMatch.Trust.Accepting.checked_unsorted_panics
