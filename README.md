@@ -1,9 +1,12 @@
-# RegexRel · whole-string matching and worker resources
+# RegexRel · bounded decisions and canonical witnesses
+
+The [forward relation model](docs/relation/model.md) characterizes when Empty, Includes, Overlap and Equivalent decide. On a successful preparation, it relates the first accepting word or exhaustion to the original regular expressions and the available resources.
 
 | Area | Proof guide |
 |---|---|
 | Match interpretation | [Checked MIR fragments](docs/trust/README.md) |
 | Memory and time | [Built-in worker reserves](docs/resource/builtin.md) |
+| Forward relations | [Search and canonical witnesses](docs/relation/witness.md) |
 
 [Build and check](#build-and-check) · [Proof sources](docs/ProofSources.md) · [Match guide](docs/ProofGuide.md)
 
@@ -70,7 +73,7 @@ See the [proof guide](docs/ProofGuide.md) for the individual contracts and their
 
 ## Scope of the earlier Match result
 
-The source result assumes faithful lowering and interpretation of the pinned MIR, external argument and library contracts, valid memory and a compatible clock supply. Full output requires delivered writes. The [trust register](docs/Process.md#domain-and-trust) explains the command boundary, buffered output, resource envelope and partial writes. Compiler correctness, later OS flushes and third-party backends remain outside scope. The release theorem concerns whole-string membership. Binary relations and shortest witnesses have separate obligations.
+The source result assumes faithful lowering and interpretation of the pinned MIR, external argument and library contracts, valid memory and a compatible clock supply. Full output requires delivered writes. The [trust register](docs/Process.md#domain-and-trust) explains the command boundary, buffered output, resource envelope and partial writes. Compiler correctness, later OS flushes and third-party backends remain outside scope. The earlier Match theorem concerns whole-string membership. See the [forward relation model](docs/relation/model.md) for the separate relation and witness theorems.
 
 ## License
 
