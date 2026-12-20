@@ -1,6 +1,8 @@
-# RegexRel Match 2.0 · The default Rust membership route
+# RegexRel Match 2.0 · All built-in Rust Match analysis routes
 
 For whole-string regular expression matching, **when does a bounded checker decide?** This Lean 4 library answers that question for three algorithms, then proves the decision correct for the original input. It also specifies the output of the typed command-line model.
+
+The [M9 analysis theorem](docs/Builtin.md) covers the 324 typed selections across 84 analysis representatives. For an admitted pattern and a request inside the resource envelope, it derives the returned report, checks the original subject on definite answers, and proves the four verdict equivalences. The claim is conditional on the [source interpretation and service contracts](docs/Builtin.md#domain-and-trust). Exact process output and failures remain open.
 
 The [M8 public analysis theorem](docs/Public.md) connects the [pinned Rust checker](https://github.com/grigoryfedyukovich/regex_relation_checker/tree/23d3cd08c6a346771c76a879b63e042841ee2a4c) to the original pattern language. It covers raw `analyze_match` and configured ASCII Forward Automata with the canonical Automata inner selection. The source claim depends on the specified frontend, memory, library, service and clock contracts. It builds on the [NFA worker and validator](docs/NFA.md) and [interval lookup](docs/Lookup.md).
 
@@ -16,18 +18,19 @@ The source result requires the [machine and resource conditions](docs/Public.md#
 
 The NFA scans the whole input. A derivative worker can stop at a dead residual. [One example](docs/ProofGuide.md#why-a-dead-residual-matters) shows how a worker can decide after reading just the first letter.
 
-The broader Lean model covers the NFA, Brzozowski and Antimirov workers in forward, reversed and automatic modes. Automatic mode uses the forward direction for unary Match. Definitive answers agree across workers under the same pattern, subject and policy.
+Configured analysis covers the NFA, Brzozowski and Antimirov workers in forward, reversed and automatic modes. Automatic mode uses the forward direction for unary Match. Definitive answers agree across workers under the same pattern, subject and policy.
 
 ## Main theorems
 
-Start with [the public entry points](RegexRel/SourceMatch/Public.lean) in the `RegexRel.SourceMatch` namespace.
+Start with [configured analysis](RegexRel/SourceMatch/Builtin.lean), [the joint theorem](RegexRel/SourceMatch/BuiltinQualified.lean) and [the direct library call](RegexRel/SourceMatch/Public.lean) in the `RegexRel.SourceMatch` namespace.
 
 | Rust scope | Total classification | Accepted patterns |
 |---|---|---|
 | Direct library | `analyze_match_source_complete` | `analyze_match_source_iff` |
+| All typed built-in analysis selections | `builtin_analysis_source_complete` | `builtin_analysis_source_iff` |
 | Canonical R01 analysis | `forward_automata_source_complete` | `forward_automata_source_iff` |
 
-The [clock and budget results](RegexRel/SourceMatch/PublicBudget.lean) give a sufficient cap and prove independence from unused clock readings. Exact Rust CLI output and exit behavior remain open.
+See the [route ledger](docs/builtin/routes.json), [reproduction steps](docs/builtin/reproduce.md) and [validation evidence](docs/builtin/validation.json). The [clock and budget results](RegexRel/SourceMatch/PublicBudget.lean) give a sufficient cap and prove independence from unused clock readings. Exact Rust CLI output and exit behavior remain open.
 
 For the precompiled Rust boundary, start with [timed_nfa_source_iff](RegexRel/SourceMatch/NfaResult.lean) and [matches_source_trace](RegexRel/SourceMatch/NfaMethods.lean). The [independent profile](RegexRel/SourceMatch/NfaProfile.lean) includes the raw worker’s unconditional initial insertion, including at a zero cap.
 

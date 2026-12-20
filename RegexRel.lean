@@ -141,3 +141,9 @@ public import RegexRel.SourceMatch.ValidatorControls
 public import RegexRel.SourceMatch.PublicControls
 public import RegexRel.SourceMatch.PublicClosure
 public import RegexRel.SourceMatch.ParseLoops
+
+-- All built-in Rust Match analysis methods, selections and evidence
+public import RegexRel.SourceMatch.BuiltinExamples
+public import RegexRel.SourceMatch.OrientControls
+public import RegexRel.SourceMatch.OrientOperands
+public import RegexRel.SourceMatch.ResidualControls
