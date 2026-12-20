@@ -136,3 +136,8 @@ public import RegexRel.SourceMatch.Controls
 public import RegexRel.SourceMatch.NfaServices
 public import RegexRel.SourceMatch.TimedControls
 public import RegexRel.SourceMatch.ValidatorControls
+
+-- Default public Rust Match and canonical R01 analysis
+public import RegexRel.SourceMatch.PublicControls
+public import RegexRel.SourceMatch.PublicClosure
+public import RegexRel.SourceMatch.ParseLoops

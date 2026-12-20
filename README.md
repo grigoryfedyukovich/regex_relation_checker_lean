@@ -1,12 +1,12 @@
-# RegexRel Match 2.0 · Precompiled NFA matching
+# RegexRel Match 2.0 · The default Rust membership route
 
 For whole-string regular expression matching, **when does a bounded checker decide?** This Lean 4 library answers that question for three algorithms, then proves the decision correct for the original input. It also specifies the output of the typed command-line model.
 
-The [precompiled NFA result](docs/NFA.md) connects the independent validator and timed worker to the [pinned Rust checker](https://github.com/grigoryfedyukovich/regex_relation_checker/tree/23d3cd08c6a346771c76a879b63e042841ee2a4c) under a trusted frontend, represented storage, library and clock contracts. It builds on the [interval lookup](docs/Lookup.md). The complete pattern-to-publication result still applies to the executable Lean model. End-to-end Rust analysis remains open.
+The [M8 public analysis theorem](docs/Public.md) connects the [pinned Rust checker](https://github.com/grigoryfedyukovich/regex_relation_checker/tree/23d3cd08c6a346771c76a879b63e042841ee2a4c) to the original pattern language. It covers raw `analyze_match` and configured ASCII Forward Automata with the canonical Automata inner selection. The source claim depends on the specified frontend, memory, library, service and clock contracts. It builds on the [NFA worker and validator](docs/NFA.md) and [interval lookup](docs/Lookup.md).
 
 ## The decision rule
 
-A request is admitted when typed startup succeeds, the pattern is accepted under the effective policy and compilation has enough logical space. For such a request, `Fit` means the ideal run needs at most the configured number of distinct state keys, including the initial key, and every required poll occurs strictly before the deadline. The definition is independent of the worker’s answer.
+The source result requires the [machine and resource conditions](docs/Public.md#domain-and-trust) and an accepted pattern for the membership equivalences. Configured analysis first validates startup. Raw analysis accepts a supplied record and uses an effective capacity of at least one for the initial key. For such a request, `Fit` means the ideal run needs at most the configured number of distinct state keys, including the initial key, and every required poll occurs strictly before the deadline. The definition is independent of the worker’s answer.
 
 | Condition | Verdict |
 |---|---|
@@ -16,20 +16,29 @@ A request is admitted when typed startup succeeds, the pattern is accepted under
 
 The NFA scans the whole input. A derivative worker can stop at a dead residual. [One example](docs/ProofGuide.md#why-a-dead-residual-matters) shows how a worker can decide after reading just the first letter.
 
-The result covers the NFA, Brzozowski and Antimirov workers in forward, reversed and automatic modes. Automatic mode uses the forward direction for unary Match. Definitive answers agree across workers under the same pattern, subject and policy.
+The broader Lean model covers the NFA, Brzozowski and Antimirov workers in forward, reversed and automatic modes. Automatic mode uses the forward direction for unary Match. Definitive answers agree across workers under the same pattern, subject and policy.
 
 ## Main theorems
 
+Start with [the public entry points](RegexRel/SourceMatch/Public.lean) in the `RegexRel.SourceMatch` namespace.
+
+| Rust scope | Total classification | Accepted patterns |
+|---|---|---|
+| Direct library | `analyze_match_source_complete` | `analyze_match_source_iff` |
+| Canonical R01 analysis | `forward_automata_source_complete` | `forward_automata_source_iff` |
+
+The [clock and budget results](RegexRel/SourceMatch/PublicBudget.lean) give a sufficient cap and prove independence from unused clock readings. Exact Rust CLI output and exit behavior remain open.
+
 For the precompiled Rust boundary, start with [timed_nfa_source_iff](RegexRel/SourceMatch/NfaResult.lean) and [matches_source_trace](RegexRel/SourceMatch/NfaMethods.lean). The [independent profile](RegexRel/SourceMatch/NfaProfile.lean) includes the raw worker’s unconditional initial insertion, including at a zero cap.
 
-| Question | Lean declaration |
+| Question about the broader model | Lean declaration |
 |---|---|
 | What happens for every decoded request, including errors? | [`MatchRelG3Endpoint.match_release_all`](RegexRel/MatchRelG3Endpoint.lean) |
 | When is an admitted answer definitive and correct? | [`MatchRelG3Admitted.match_release_complete`](RegexRel/MatchRelG3Admitted.lean) |
 | Do two definitive runs agree? | [`MatchRelG3.released_definitive_pair`](RegexRel/MatchRelG3Agreement.lean) |
 | Which bounds guarantee a decision and publication? | [`MatchRelG3Guarantee.source_decides`](RegexRel/MatchRelG3Guarantee.lean) |
 
-Startup errors, unsupported patterns and insufficient compilation space have separate outcomes. A YES result identifies the original subject as its witness. Publishing the normal text or JSON report and exit status requires representable timing fields.
+The model distinguishes startup errors, unsupported patterns and insufficient logical space. The Rust qualification requires adequate construction space and makes no prediction of a typed allocation error. A YES result identifies the original subject as its witness. Publishing the normal text or JSON report and exit status requires representable timing fields.
 
 ## Build and check
 
