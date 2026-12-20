@@ -1,4 +1,13 @@
-# RegexRel Match 2.0 · Rust Match through CLI publication
+# RegexRel · whole-string matching and worker resources
+
+| Area | Proof guide |
+|---|---|
+| Match interpretation | [Checked MIR fragments](docs/trust/README.md) |
+| Memory and time | [Built-in worker reserves](docs/resource/builtin.md) |
+
+[Build and check](#build-and-check) · [Proof sources](docs/ProofSources.md) · [Match guide](docs/ProofGuide.md)
+
+## Match baseline
 
 For whole-string regular expression matching, **when does a bounded checker decide?** This Lean 4 library answers that question for three algorithms, then proves the decision correct for the original input. The [M10 process theorem](docs/Process.md) follows ordinary Match arguments through configuration, analysis, rendering, writes and exit. Under the stated frontend and service contracts it covers 84 analysis representatives and both output formats, for 252 route records and 972 selections.
 
@@ -59,7 +68,7 @@ The first command downloads prebuilt mathlib dependencies. [CI](.github/workflow
 
 See the [proof guide](docs/ProofGuide.md) for the individual contracts and their dependencies.
 
-## Scope
+## Scope of the earlier Match result
 
 The source result assumes faithful lowering and interpretation of the pinned MIR, external argument and library contracts, valid memory and a compatible clock supply. Full output requires delivered writes. The [trust register](docs/Process.md#domain-and-trust) explains the command boundary, buffered output, resource envelope and partial writes. Compiler correctness, later OS flushes and third-party backends remain outside scope. The release theorem concerns whole-string membership. Binary relations and shortest witnesses have separate obligations.
 
