@@ -1,8 +1,8 @@
-# RegexRel Match 2.0 · All built-in Rust Match analysis routes
+# RegexRel Match 2.0 · Rust Match through CLI publication
 
-For whole-string regular expression matching, **when does a bounded checker decide?** This Lean 4 library answers that question for three algorithms, then proves the decision correct for the original input. It also specifies the output of the typed command-line model.
+For whole-string regular expression matching, **when does a bounded checker decide?** This Lean 4 library answers that question for three algorithms, then proves the decision correct for the original input. The [M10 process theorem](docs/Process.md) follows ordinary Match arguments through configuration, analysis, rendering, writes and exit. Under the stated frontend and service contracts it covers 84 analysis representatives and both output formats, for 252 route records and 972 selections.
 
-The [M9 analysis theorem](docs/Builtin.md) covers the 324 typed selections across 84 analysis representatives. For an admitted pattern and a request inside the resource envelope, it derives the returned report, checks the original subject on definite answers, and proves the four verdict equivalences. The claim is conditional on the [source interpretation and service contracts](docs/Builtin.md#domain-and-trust). Exact process output and failures remain open.
+The [M9 analysis theorem](docs/Builtin.md) covers the 324 typed selections across 84 analysis representatives. For an admitted pattern and a request inside the resource envelope, it derives the returned report, checks the original subject on definite answers, and proves the four verdict equivalences. The claim is conditional on the [source interpretation and service contracts](docs/Builtin.md#domain-and-trust). M10 extends that analysis with separate startup, syntax, unsupported, publication and stream-failure results.
 
 The [M8 public analysis theorem](docs/Public.md) connects the [pinned Rust checker](https://github.com/grigoryfedyukovich/regex_relation_checker/tree/23d3cd08c6a346771c76a879b63e042841ee2a4c) to the original pattern language. It covers raw `analyze_match` and configured ASCII Forward Automata with the canonical Automata inner selection. The source claim depends on the specified frontend, memory, library, service and clock contracts. It builds on the [NFA worker and validator](docs/NFA.md) and [interval lookup](docs/Lookup.md).
 
@@ -22,15 +22,16 @@ Configured analysis covers the NFA, Brzozowski and Antimirov workers in forward,
 
 ## Main theorems
 
-Start with [configured analysis](RegexRel/SourceMatch/Builtin.lean), [the joint theorem](RegexRel/SourceMatch/BuiltinQualified.lean) and [the direct library call](RegexRel/SourceMatch/Public.lean) in the `RegexRel.SourceMatch` namespace.
+Start with [process classification](RegexRel/SourceMatch/PublishTotal.lean), [the published answer](RegexRel/SourceMatch/PublishQualified.lean), [configured analysis](RegexRel/SourceMatch/Builtin.lean), [the joint theorem](RegexRel/SourceMatch/BuiltinQualified.lean) and [the direct library call](RegexRel/SourceMatch/Public.lean) in the `RegexRel.SourceMatch` namespace.
 
 | Rust scope | Total classification | Accepted patterns |
 |---|---|---|
+| Ordinary Match CLI | `match_process_source_complete` | `match_process_source_iff` |
 | Direct library | `analyze_match_source_complete` | `analyze_match_source_iff` |
 | All typed built-in analysis selections | `builtin_analysis_source_complete` | `builtin_analysis_source_iff` |
 | Canonical R01 analysis | `forward_automata_source_complete` | `forward_automata_source_iff` |
 
-See the [route ledger](docs/builtin/routes.json), [reproduction steps](docs/builtin/reproduce.md) and [validation evidence](docs/builtin/validation.json). The [clock and budget results](RegexRel/SourceMatch/PublicBudget.lean) give a sufficient cap and prove independence from unused clock readings. Exact Rust CLI output and exit behavior remain open.
+See the [route ledger](docs/process/routes.json), [reproduction steps](docs/process/reproduce.md) and [validation evidence](docs/process/validation.json). The [clock and budget results](RegexRel/SourceMatch/PublicBudget.lean) give a sufficient cap and prove independence from unused clock readings. Use `match_source_decides` for a sufficient bound. Pretty JSON allows recovery of the decision-bearing reply given the prefix length, backend and orientation. Compact text has a proved timing-marker collision.
 
 For the precompiled Rust boundary, start with [timed_nfa_source_iff](RegexRel/SourceMatch/NfaResult.lean) and [matches_source_trace](RegexRel/SourceMatch/NfaMethods.lean). The [independent profile](RegexRel/SourceMatch/NfaProfile.lean) includes the raw worker’s unconditional initial insertion, including at a zero cap.
 
@@ -60,7 +61,7 @@ See the [proof guide](docs/ProofGuide.md) for the individual contracts and their
 
 ## Scope
 
-The process accepts typed options and supplied file, decoding and diagnostic services. Clocks and phase costs are inputs. Logical capacity does not guarantee successful native allocation. The proofs leave OS argument parsing, native I/O, physical memory, compiler preservation and arbitrary third-party backends outside the claim. The release theorem concerns whole-string membership. Binary relations and shortest witnesses have separate obligations.
+The source result assumes faithful lowering and interpretation of the pinned MIR, external argument and library contracts, valid memory and a compatible clock supply. Full output requires delivered writes. The [trust register](docs/Process.md#domain-and-trust) explains the command boundary, buffered output, resource envelope and partial writes. Compiler correctness, later OS flushes and third-party backends remain outside scope. The release theorem concerns whole-string membership. Binary relations and shortest witnesses have separate obligations.
 
 ## License
 

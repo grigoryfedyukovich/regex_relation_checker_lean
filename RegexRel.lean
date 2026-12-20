@@ -147,3 +147,12 @@ public import RegexRel.SourceMatch.BuiltinExamples
 public import RegexRel.SourceMatch.OrientControls
 public import RegexRel.SourceMatch.OrientOperands
 public import RegexRel.SourceMatch.ResidualControls
+
+-- Ordinary Match process, actual calls and observable publication
+public import RegexRel.SourceMatch.ProcessPinCoverage
+public import RegexRel.SourceMatch.ArgvControls
+public import RegexRel.SourceMatch.TextOutIntegration
+public import RegexRel.SourceMatch.JsonOutBinding
+public import RegexRel.SourceMatch.Emit
+public import RegexRel.SourceMatch.PublishExamples
+public import RegexRel.SourceMatch.PublishBound
