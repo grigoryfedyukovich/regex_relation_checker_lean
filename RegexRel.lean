@@ -131,3 +131,8 @@ public import RegexRel.MatchRelG3NativeDeadControl
 -- Pinned CharSet lookup, memory model and MIR checks
 public import RegexRel.SourceMatch.Contains
 public import RegexRel.SourceMatch.Controls
+
+-- Precompiled NFA worker and independent validator
+public import RegexRel.SourceMatch.NfaServices
+public import RegexRel.SourceMatch.TimedControls
+public import RegexRel.SourceMatch.ValidatorControls

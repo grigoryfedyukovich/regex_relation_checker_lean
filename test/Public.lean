@@ -51,3 +51,22 @@ import RegexRel
 #check RegexRel.SourceMatch.Controls.reject_binding_edit
 #check RegexRel.SourceMatch.Renderer.missing_edge_rejected
 #check RegexRel.SourceMatch.Execution.branch_path
+
+-- Match 2.0, precompiled NFA source and translation
+#check RegexRel.SourceMatch.NfaPin.mir_identity
+#check RegexRel.SourceMatch.NfaPin.decode_link
+#check RegexRel.SourceMatch.NfaPin.reject_stale
+#check RegexRel.SourceMatch.graph_input_representation
+#check RegexRel.SourceMatch.Epsilon.closure_checked
+#check RegexRel.SourceMatch.Edges.step_trace
+#check RegexRel.SourceMatch.nfa_step_source_exact
+#check RegexRel.SourceMatch.matches_source_trace
+#check RegexRel.SourceMatch.seen_clock_invariants
+#check RegexRel.SourceMatch.Seen.growth_safe
+#check RegexRel.SourceMatch.NfaPin.timed_body_exact
+#check RegexRel.SourceMatch.NfaProfile.exact_stop
+#check RegexRel.SourceMatch.timed_nfa_source_iff
+#check RegexRel.SourceMatch.timed_nfa_concrete
+#check RegexRel.SourceMatch.timed_nfa_services
+#check RegexRel.SourceMatch.timed_nfa_extension
+#check RegexRel.SourceMatch.ServiceExample.source_timeout

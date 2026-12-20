@@ -1,8 +1,8 @@
-# RegexRel Match 2.0 · Interval lookup
+# RegexRel Match 2.0 · Precompiled NFA matching
 
 For whole-string regular expression matching, **when does a bounded checker decide?** This Lean 4 library answers that question for three algorithms, then proves the decision correct for the original input. It also specifies the output of the typed command-line model.
 
-The full Match contract concerns the executable Lean model. The [lookup proof and trust review](docs/Lookup.md) add a conditional source result for one primitive in the [pinned Rust checker](https://github.com/grigoryfedyukovich/regex_relation_checker/tree/23d3cd08c6a346771c76a879b63e042841ee2a4c). `RegexRel.SourceMatch.contains_source_iff` connects the checked method and closure to exact interval membership for every represented vector and Unicode scalar. End-to-end Rust Match correspondence remains open.
+The [precompiled NFA result](docs/NFA.md) connects the independent validator and timed worker to the [pinned Rust checker](https://github.com/grigoryfedyukovich/regex_relation_checker/tree/23d3cd08c6a346771c76a879b63e042841ee2a4c) under a trusted frontend, represented storage, library and clock contracts. It builds on the [interval lookup](docs/Lookup.md). The complete pattern-to-publication result still applies to the executable Lean model. End-to-end Rust analysis remains open.
 
 ## The decision rule
 
@@ -19,6 +19,8 @@ The NFA scans the whole input. A derivative worker can stop at a dead residual. 
 The result covers the NFA, Brzozowski and Antimirov workers in forward, reversed and automatic modes. Automatic mode uses the forward direction for unary Match. Definitive answers agree across workers under the same pattern, subject and policy.
 
 ## Main theorems
+
+For the precompiled Rust boundary, start with [timed_nfa_source_iff](RegexRel/SourceMatch/NfaResult.lean) and [matches_source_trace](RegexRel/SourceMatch/NfaMethods.lean). The [independent profile](RegexRel/SourceMatch/NfaProfile.lean) includes the raw worker’s unconditional initial insertion, including at a zero cap.
 
 | Question | Lean declaration |
 |---|---|
