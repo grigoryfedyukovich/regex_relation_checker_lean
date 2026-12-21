@@ -214,3 +214,10 @@ public import RegexRel.SourceRelation.Checked.Delivery
 public import RegexRel.SourceRelation.Checked.BudgetedOutput
 public import RegexRel.SourceRelation.Checked.CommandTrace
 public import RegexRel.SourceRelation.Checked.SourceDelivery
+public import RegexRel.RelationEvidence.WireBoundary
+public import RegexRel.RelationEvidence.Decisions
+public import RegexRel.RelationEvidence.PrefixIntegrity
+public import RegexRel.RelationEvidence.StopEvidence
+public import RegexRel.RelationEvidence.Observations
+public import RegexRel.RelationEvidence.ProcessClaim
+public import RegexRel.RelationEvidence.ProcessAgreement

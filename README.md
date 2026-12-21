@@ -11,6 +11,7 @@ The [forward relation model](docs/relation/model.md) characterizes when Empty, I
 | Prepared automata | [Unary and product loops](docs/roadmap4/Workers.md) |
 | Original text | [Frontend and evidence](docs/roadmap4/Integration.md) |
 | Process observations | [Clock events and output](docs/roadmap4/CommandIntegration.md) |
+| Independent checking | [Evidence format and checker](docs/roadmap4/EvidenceRelease.md) |
 
 The relation implementation results cover the pinned forward ASCII Automata route with positive capacity and the canonical inner selection. They depend on the declared interpretation, memory, library, clock and output contracts. Full Rust verification remains open.
 
