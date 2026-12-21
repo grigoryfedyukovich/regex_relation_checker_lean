@@ -175,3 +175,22 @@ public import RegexRel.SourceRelation.PinnedProcess
 
 -- Decoded unary and product workers on prepared graphs
 public import RegexRel.SourceRelation.Checked.Workers
+
+-- Shared services, same-image pipelines and local evidence checker
+public import RegexRel.SourceMatch.Trust.StorageFrames
+public import RegexRel.SourceMatch.Trust.MatchPipeline
+public import RegexRel.SourceRelation.Checked.LiveStorage
+public import RegexRel.RelationEvidence.Release
+public import RegexRel.SourceRelation.Checked.Flags
+public import RegexRel.SourceMatch.Trust.Concatenation
+
+-- Recursive frontend, Match execution and source-bound process verification
+public import RegexRel.SourceMatch.Trust.Ownership
+public import RegexRel.SourceMatch.Trust.Repetition
+public import RegexRel.SourceMatch.Trust.Atom
+public import RegexRel.SourceMatch.Trust.Closure
+public import RegexRel.SourceMatch.Trust.MatchExecution
+public import RegexRel.SourceMatch.Trust.ArenaPlan
+public import RegexRel.SourceMatch.Trust.RecursiveParser
+public import RegexRel.SourceMatch.Trust.Frontend
+public import RegexRel.SourceRelation.Checked.SourceProcess
