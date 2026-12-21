@@ -8,10 +8,11 @@ The [forward relation model](docs/relation/model.md) characterizes when Empty, I
 | Memory and time | [Built-in worker reserves](docs/resource/builtin.md) |
 | Forward relations | [Search and canonical witnesses](docs/relation/witness.md) |
 | Rust relation entry | [Analysis and ordinary CLI](docs/relation/command.md) |
+| Prepared automata | [Unary and product loops](docs/roadmap4/Workers.md) |
 
 The relation implementation results cover the pinned forward ASCII Automata route with positive capacity and the canonical inner selection. They depend on the declared interpretation, memory, library, clock and output contracts. Full Rust verification remains open.
 
-[Build and check](#build-and-check) · [Proof sources](docs/ProofSources.md) · [Match guide](docs/ProofGuide.md) · [Relation guide](docs/Roadmap3.md)
+[Build and check](#build-and-check) · [Proof sources](docs/ProofSources.md) · [Match guide](docs/ProofGuide.md) · [Relation guide](docs/Roadmap3.md) · [Implementation status](docs/Roadmap4.md)
 
 ## Match 2.0 baseline and prior results
 

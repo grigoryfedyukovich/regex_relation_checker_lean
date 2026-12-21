@@ -172,3 +172,6 @@ public import RegexRel.RelationModel.SemanticsAgreement
 
 -- SourceRelation
 public import RegexRel.SourceRelation.PinnedProcess
+
+-- Decoded unary and product workers on prepared graphs
+public import RegexRel.SourceRelation.Checked.Workers

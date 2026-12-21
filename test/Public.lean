@@ -308,3 +308,26 @@ import RegexRel
 #check RegexRel.SourceMatch.Trust.checked_start_subset
 #check RegexRel.SourceMatch.Trust.checked_advance_semantic
 #check RegexRel.SourceMatch.Trust.Accepting.checked_unsorted_panics
+
+-- Decoded workers and prepared-graph simulation
+#check RegexRel.SourceRelation.Checked.Inventory.checked_body
+#check RegexRel.SourceRelation.Checked.Reconstruct.reconstruct_admitted
+#check RegexRel.SourceRelation.Checked.Unary.head_exact
+#check RegexRel.SourceRelation.Checked.Product.head_exact
+#check RegexRel.SourceRelation.Checked.Product.head_found_relation
+#check RegexRel.SourceRelation.Checked.Expansion.expandAt_exact
+#check RegexRel.SourceRelation.Checked.Expansion.expandAt_bounded_exact
+#check RegexRel.SourceRelation.Checked.Expansion.refused_extra_slot
+#check RegexRel.SourceRelation.Checked.Expansion.expand_duplicate_at_full_cap
+#check RegexRel.SourceRelation.Checked.Expansion.expand_late_precedes_insert
+#check RegexRel.SourceRelation.Checked.loop_simulation
+#check RegexRel.SourceRelation.Checked.decode_iff
+#check RegexRel.SourceRelation.Checked.single_search_refines
+#check RegexRel.SourceRelation.Checked.product_search_refines
+#check RegexRel.SourceRelation.Checked.worker_refines
+#check RegexRel.SourceRelation.Checked.Worker.terminates
+#check RegexRel.SourceRelation.Checked.Worker.fit_exact
+#check RegexRel.SourceRelation.Checked.Worker.found_minimum
+#check RegexRel.SourceRelation.Checked.Worker.exhausted_empty
+#check RegexRel.SourceRelation.Checked.Worker.limit_pending
+#check RegexRel.SourceRelation.Checked.Worker.first_clock_stop
