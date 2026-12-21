@@ -12,10 +12,11 @@ The [forward relation model](docs/relation/model.md) characterizes when Empty, I
 | Original text | [Frontend and evidence](docs/roadmap4/Integration.md) |
 | Process observations | [Clock events and output](docs/roadmap4/CommandIntegration.md) |
 | Independent checking | [Evidence format and checker](docs/roadmap4/EvidenceRelease.md) |
+| Guarded candidate | [Headers and live reserves](docs/roadmap4/ReserveAccounting.md) |
 
 The relation implementation results cover the pinned forward ASCII Automata route with positive capacity and the canonical inner selection. They depend on the declared interpretation, memory, library, clock and output contracts. Full Rust verification remains open.
 
-**Compact output warning.** A literal timing marker in a witness can change the word printed by the original Rust program. See the [reproduction](docs/roadmap4/CommandIntegration.md#reproducing-the-defect).
+**Compact output warning.** A literal timing marker in a witness can change the word printed by the original Rust program. See the [reproduction](docs/roadmap4/CommandIntegration.md#reproducing-the-defect). The [guarded CLI](docs/roadmap4/GuardedRoutes.md) is a separate candidate. This repository leaves the upstream implementation unchanged.
 
 [Build and check](#build-and-check) · [Proof sources](docs/ProofSources.md) · [Match guide](docs/ProofGuide.md) · [Relation guide](docs/Roadmap3.md) · [Implementation status](docs/Roadmap4.md)
 
