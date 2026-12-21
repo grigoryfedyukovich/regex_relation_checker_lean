@@ -13,6 +13,7 @@ The [forward relation model](docs/relation/model.md) characterizes when Empty, I
 | Process observations | [Clock events and output](docs/roadmap4/CommandIntegration.md) |
 | Independent checking | [Evidence format and checker](docs/roadmap4/EvidenceRelease.md) |
 | Guarded candidate | [Headers and live reserves](docs/roadmap4/ReserveAccounting.md) |
+| Observed executions | [Witness reconstruction](docs/roadmap4/MeasuredRoutes.md) |
 
 The relation implementation results cover the pinned forward ASCII Automata route with positive capacity and the canonical inner selection. They depend on the declared interpretation, memory, library, clock and output contracts. Full Rust verification remains open.
 
