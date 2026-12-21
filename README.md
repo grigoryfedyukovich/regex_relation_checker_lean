@@ -10,8 +10,11 @@ The [forward relation model](docs/relation/model.md) characterizes when Empty, I
 | Rust relation entry | [Analysis and ordinary CLI](docs/relation/command.md) |
 | Prepared automata | [Unary and product loops](docs/roadmap4/Workers.md) |
 | Original text | [Frontend and evidence](docs/roadmap4/Integration.md) |
+| Process observations | [Clock events and output](docs/roadmap4/CommandIntegration.md) |
 
 The relation implementation results cover the pinned forward ASCII Automata route with positive capacity and the canonical inner selection. They depend on the declared interpretation, memory, library, clock and output contracts. Full Rust verification remains open.
+
+**Compact output warning.** A literal timing marker in a witness can change the word printed by the original Rust program. See the [reproduction](docs/roadmap4/CommandIntegration.md#reproducing-the-defect).
 
 [Build and check](#build-and-check) · [Proof sources](docs/ProofSources.md) · [Match guide](docs/ProofGuide.md) · [Relation guide](docs/Roadmap3.md) · [Implementation status](docs/Roadmap4.md)
 

@@ -194,3 +194,23 @@ public import RegexRel.SourceMatch.Trust.ArenaPlan
 public import RegexRel.SourceMatch.Trust.RecursiveParser
 public import RegexRel.SourceMatch.Trust.Frontend
 public import RegexRel.SourceRelation.Checked.SourceProcess
+
+-- Forward analysis payload and the event-bound checker
+public import RegexRel.SourceMatch.Trust.ClassEscape
+public import RegexRel.SourceMatch.Trust.Outgoing
+public import RegexRel.SourceRelation.Checked.ProductOwnership
+public import RegexRel.SourceRelation.Checked.WitnessReplay
+public import RegexRel.SourceRelation.Checked.FrontendStorage
+public import RegexRel.SourceRelation.Checked.SearchStorage
+public import RegexRel.SourceRelation.Checked.Pipeline
+public import RegexRel.SourceRelation.Checked.ResourcePlan
+public import RegexRel.SourceRelation.Checked.QualifiedProcess
+public import RegexRel.SourceMatch.Resource.ResidentScratch
+public import RegexRel.SourceRelation.Checked.FrameLimit
+public import RegexRel.SourceRelation.Checked.Entry
+public import RegexRel.SourceRelation.Checked.ClockSites
+public import RegexRel.SourceRelation.Checked.RenderSites
+public import RegexRel.SourceRelation.Checked.Delivery
+public import RegexRel.SourceRelation.Checked.BudgetedOutput
+public import RegexRel.SourceRelation.Checked.CommandTrace
+public import RegexRel.SourceRelation.Checked.SourceDelivery
