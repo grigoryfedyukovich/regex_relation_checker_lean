@@ -17,6 +17,8 @@ The [forward relation model](docs/relation/model.md) characterizes when Empty, I
 | Paired receipts | [Original and guarded output](docs/roadmap4/PairedReceipts.md) |
 | Interrupted writes | [Headers, report prefixes and exit status](docs/roadmap4/InterruptedWrites.md) |
 | Command replay | [Arguments, events and checked receipts](docs/roadmap4/CommandReplay.md) |
+| Configuration files | [File snapshots and effective settings](docs/roadmap4/ConfiguredProcess.md) |
+| Observed commands | [Clock bytes and device policy](docs/roadmap4/ObservedCommand.md) |
 
 The relation implementation results cover the pinned forward ASCII Automata route with positive capacity and the canonical inner selection. They depend on the declared interpretation, memory, library, clock and output contracts. Full Rust verification remains open.
 
