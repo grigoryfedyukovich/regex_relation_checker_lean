@@ -498,3 +498,9 @@ public import RegexRel.SourceRelation.Checked.JoinedCommand
 public import RegexRel.SourceRelation.Checked.SharedFrontend
 public import RegexRel.SourceRelation.Checked.TextEntry
 public import RegexRel.SourceRelation.Checked.TextPreparation
+
+-- Flat literal frontend and decoded ownership transfers
+public import RegexRel.SourceMatch.Trust.FrameMatch
+public import RegexRel.SourceMatch.Trust.FrameOwnership
+public import RegexRel.SourceRelation.Checked.FrameCommand
+public import RegexRel.SourceMatch.Trust.FramePrefix
