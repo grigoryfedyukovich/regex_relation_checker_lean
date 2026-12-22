@@ -1,5 +1,7 @@
 # RegexRel · bounded decisions and canonical witnesses
 
+[Checked command execution](docs/roadmap4/CheckedCommand.md) connects the original arguments and operands to parser exits, Thompson graph construction, search and CLI output. The proof covers the selected commands under explicit resource, clock, memory and write conditions. Composing all recursive parser frames and their cleanup paths remains open.
+
 The [forward relation model](docs/relation/model.md) characterizes when Empty, Includes, Overlap and Equivalent decide. On a successful preparation, it relates the first accepting word or exhaustion to the original regular expressions and the available resources.
 
 | Area | Proof guide |
@@ -23,6 +25,7 @@ The [forward relation model](docs/relation/model.md) characterizes when Empty, I
 | Report recovery | [Reconstruction from a strict prefix](docs/roadmap4/PublicationFamily.md) |
 | Paired captures | [Common file limits](docs/roadmap4/CoupledCaptures.md) |
 | Independent clocks | [Decisions under different deadlines](docs/roadmap4/IndependentClocks.md) |
+| Checked execution | [Parser exits, Thompson blocks and CLI output](docs/roadmap4/CheckedCommand.md) |
 
 The relation implementation results cover the pinned forward ASCII Automata route with positive capacity and the canonical inner selection. They depend on the declared interpretation, memory, library, clock and output contracts. Full Rust verification remains open.
 
