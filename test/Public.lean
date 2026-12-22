@@ -1834,3 +1834,262 @@ import RegexRel
 #check RegexRel.SourceRelation.Checked.ExpandedReceipt.original_body
 #check RegexRel.SourceRelation.Checked.ExpandedReceipt.original_publication
 #check RegexRel.SourceRelation.Checked.ExpandedReceipt.delivered
+
+-- ZIP 31 · SetPrimitive
+#check RegexRel.SourceMatch.Trust.SetPrimitive.intersect_exact
+#check RegexRel.SourceMatch.Trust.SetPrimitive.subtract_exact
+#check RegexRel.SourceMatch.Trust.SetPrimitive.no_overflow_step
+#check RegexRel.SourceMatch.Trust.SetPrimitive.cut_succeeds
+
+-- ZIP 31 · CharsetMatch
+#check RegexRel.SourceMatch.Trust.CharsetMatch.complement_exact
+#check RegexRel.SourceMatch.Trust.CharsetMatch.produce_exact
+#check RegexRel.SourceMatch.Trust.CharsetMatch.shorthand_exact
+#check RegexRel.SourceMatch.Trust.CharsetMatch.publish_exact
+#check RegexRel.SourceMatch.Trust.CharsetMatch.publish_captured
+#check RegexRel.SourceMatch.Trust.CharsetMatch.published_membership
+#check RegexRel.SourceMatch.Trust.CharsetMatch.class_execution_exact
+#check RegexRel.SourceMatch.Trust.CharsetMatch.escape_node_exact
+#check RegexRel.SourceMatch.Trust.CharsetMatch.lower_exact
+#check RegexRel.SourceMatch.Trust.CharsetMatch.ranges_exact
+#check RegexRel.SourceMatch.Trust.CharsetMatch.class_node_exact
+#check RegexRel.SourceMatch.Trust.CharsetMatch.recurse_exact
+#check RegexRel.SourceMatch.Trust.CharsetMatch.parse_exact
+#check RegexRel.SourceMatch.Trust.CharsetMatch.prepare_exact
+#check RegexRel.SourceMatch.Trust.CharsetMatch.execute_exact
+#check RegexRel.SourceMatch.Trust.CharsetMatch.public_eq
+#check RegexRel.SourceMatch.Trust.CharsetMatch.complete
+#check RegexRel.SourceMatch.Trust.CharsetMatch.early
+#check RegexRel.SourceMatch.Trust.CharsetMatch.execute_class_admitted
+#check RegexRel.SourceMatch.Trust.CharsetMatch.finish_scanned
+#check RegexRel.SourceMatch.Trust.CharsetMatch.ranges_scanned
+
+-- ZIP 31 · CharsetRelation
+#check RegexRel.SourceMatch.Trust.CharsetRelation.read_exact
+#check RegexRel.SourceMatch.Trust.CharsetRelation.prepare_exact
+#check RegexRel.SourceMatch.Trust.CharsetRelation.preflight_exact
+#check RegexRel.SourceMatch.Trust.CharsetRelation.prepared
+#check RegexRel.SourceMatch.Trust.CharsetRelation.check_exact
+#check RegexRel.SourceMatch.Trust.CharsetRelation.produce_exact
+#check RegexRel.SourceMatch.Trust.CharsetRelation.accepted
+
+-- ZIP 31 · ParserCleanup
+#check RegexRel.SourceMatch.Trust.ParserCleanup.decode_exact
+#check RegexRel.SourceMatch.Trust.ParserCleanup.success
+#check RegexRel.SourceMatch.Trust.ParserCleanup.grammar_failure
+#check RegexRel.SourceMatch.Trust.ParserCleanup.parsed_failure
+#check RegexRel.SourceMatch.Trust.ParserCleanup.move_disables_drop
+#check RegexRel.SourceMatch.Trust.ParserCleanup.cursor_cannot_drop_twice
+#check RegexRel.SourceMatch.Trust.ParserCleanup.inner_exact
+#check RegexRel.SourceMatch.Trust.ParserCleanup.parse_exact
+#check RegexRel.SourceMatch.Trust.ParserCleanup.prepare_exact
+#check RegexRel.SourceMatch.Trust.ParserCleanup.execute_exact
+#check RegexRel.SourceMatch.Trust.ParserCleanup.public_eq
+
+-- ZIP 31 · ArenaOwnership
+#check RegexRel.SourceMatch.Trust.ArenaOwnership.taken_unavailable
+#check RegexRel.SourceMatch.Trust.ArenaOwnership.state_exact
+#check RegexRel.SourceMatch.Trust.ArenaOwnership.atom_exact
+#check RegexRel.SourceMatch.Trust.ArenaOwnership.node_exact
+#check RegexRel.SourceMatch.Trust.ArenaOwnership.build_exact
+#check RegexRel.SourceMatch.Trust.ArenaOwnership.publish_owned
+#check RegexRel.SourceMatch.Trust.ArenaOwnership.from_expr_exact
+#check RegexRel.SourceMatch.Trust.ArenaOwnership.prepare_exact
+#check RegexRel.SourceMatch.Trust.ArenaOwnership.execute_exact
+#check RegexRel.SourceMatch.Trust.ArenaOwnership.public_eq
+
+-- ZIP 31 · MatchCleanup
+#check RegexRel.SourceMatch.Trust.MatchCleanup.moved_report
+#check RegexRel.SourceMatch.Trust.MatchCleanup.failed_validation
+#check RegexRel.SourceMatch.Trust.MatchCleanup.moved_report_unavailable
+#check RegexRel.SourceMatch.Trust.MatchCleanup.missing_report_refuses_failure
+#check RegexRel.SourceMatch.Trust.MatchCleanup.finish_exact
+#check RegexRel.SourceMatch.Trust.MatchCleanup.analyzed_not_frontend
+#check RegexRel.SourceMatch.Trust.MatchCleanup.execute_exact
+#check RegexRel.SourceMatch.Trust.MatchCleanup.public_eq
+#check RegexRel.SourceMatch.Trust.MatchCleanup.decode_witness_exact
+#check RegexRel.SourceMatch.Trust.MatchCleanup.replacement_moves_and_drops
+#check RegexRel.SourceMatch.Trust.MatchCleanup.replacement_cannot_overwrite_live
+#check RegexRel.SourceMatch.Trust.MatchCleanup.replacement_cannot_reuse_temp
+#check RegexRel.SourceMatch.Trust.MatchCleanup.finish_witness_exact
+#check RegexRel.SourceMatch.Trust.MatchCleanup.validate_witness_exact
+#check RegexRel.SourceMatch.Trust.MatchCleanup.agreed_releases
+#check RegexRel.SourceMatch.Trust.MatchCleanup.disagree_retains
+#check RegexRel.SourceMatch.Trust.MatchCleanup.analyze_payload_exact
+#check RegexRel.SourceMatch.Trust.MatchCleanup.execute_payload_exact
+#check RegexRel.SourceMatch.Trust.MatchCleanup.public_payload_eq
+
+-- ZIP 31 · ForwardRows
+#check RegexRel.SourceMatch.Resource.ForwardRows.cuts_reachable
+#check RegexRel.SourceMatch.Resource.ForwardRows.prefix_history
+#check RegexRel.SourceMatch.Resource.ForwardRows.driver_history
+#check RegexRel.SourceMatch.Resource.ForwardRows.threshold_iff
+#check RegexRel.SourceMatch.Resource.ForwardRows.check_iff
+#check RegexRel.SourceMatch.Resource.ForwardRows.tight
+#check RegexRel.SourceMatch.Resource.ForwardRows.signed
+#check RegexRel.SourceMatch.Resource.ForwardRows.row_bound
+#check RegexRel.SourceMatch.Resource.ForwardRows.retained_cut
+#check RegexRel.SourceMatch.Resource.ForwardRows.threshold_le_reserve
+#check RegexRel.SourceMatch.Resource.ForwardRows.certificate
+#check RegexRel.SourceMatch.Resource.ForwardRows.packet_rows
+#check RegexRel.SourceMatch.Resource.ForwardRows.paired_rows
+
+-- ZIP 31 · ForwardRowRoute
+#check RegexRel.SourceMatch.Resource.ForwardRowRoute.high_water
+#check RegexRel.SourceMatch.Resource.ForwardRowRoute.seeded_water
+#check RegexRel.SourceMatch.Resource.ForwardRowRoute.bounded
+#check RegexRel.SourceMatch.Resource.ForwardRowRoute.verify_sound
+#check RegexRel.SourceMatch.Resource.ForwardRowRoute.StoreStep.lengths_eq
+#check RegexRel.SourceMatch.Resource.ForwardRowRoute.concrete_cuts
+#check RegexRel.SourceMatch.Resource.ForwardRowRoute.StoreCuts.project
+#check RegexRel.SourceMatch.Resource.ForwardRowRoute.StoreCuts.last_mem
+#check RegexRel.SourceMatch.Resource.ForwardRowRoute.StoreCuts.first_mem
+#check RegexRel.SourceMatch.Resource.ForwardRowRoute.StoreCuts.terminal_max
+#check RegexRel.SourceMatch.Resource.ForwardRowRoute.StoreCuts.maxima
+#check RegexRel.SourceMatch.Resource.ForwardRowRoute.Covered.concrete_rows
+
+-- ZIP 31 · ResidualDrain
+#check RegexRel.SourceMatch.Resource.ResidualDrain.schedule_bound
+#check RegexRel.SourceMatch.Resource.ResidualDrain.capacity_fits
+#check RegexRel.SourceMatch.Resource.ResidualDrain.capacity_padding
+#check RegexRel.SourceMatch.Resource.ResidualDrain.live_bound
+#check RegexRel.SourceMatch.Resource.ResidualDrain.prefix_checked
+#check RegexRel.SourceMatch.Resource.ResidualDrain.completion
+
+-- ZIP 31 · ResidualDrainRoutes
+#check RegexRel.SourceMatch.Resource.ResidualDrainRoutes.fit_iff
+#check RegexRel.SourceMatch.Resource.ResidualDrainRoutes.estimated
+#check RegexRel.SourceMatch.Resource.ResidualDrainRoutes.prechecked
+#check RegexRel.SourceMatch.Resource.ResidualDrainRoutes.certified
+#check RegexRel.SourceMatch.Resource.ResidualDrainRoutes.live_with_drain
+#check RegexRel.SourceMatch.Resource.ResidualDrainRoutes.process
+
+-- ZIP 31 · ResidualIterator
+#check RegexRel.SourceMatch.Resource.ResidualIterator.extend_exact
+#check RegexRel.SourceMatch.Resource.ResidualIterator.trace_shape
+#check RegexRel.SourceMatch.Resource.ResidualIterator.collect_exact
+#check RegexRel.SourceMatch.Resource.ResidualIterator.event_charged
+#check RegexRel.SourceMatch.Resource.ResidualIterator.collector_peak_attained
+#check RegexRel.SourceMatch.Resource.ResidualIterator.recorded
+#check RegexRel.SourceMatch.Resource.ResidualIterator.certified
+#check RegexRel.SourceMatch.Resource.ResidualIterator.process
+#check RegexRel.SourceMatch.Resource.ResidualIterator.DerivativeAlt.schedule_bound
+#check RegexRel.SourceMatch.Resource.ResidualIterator.DerivativeAlt.batches_exact
+#check RegexRel.SourceMatch.Resource.ResidualIterator.DerivativeAlt.grow_limit
+#check RegexRel.SourceMatch.Resource.ResidualIterator.DerivativeAlt.flat_trace
+#check RegexRel.SourceMatch.Resource.ResidualIterator.DerivativeAlt.flat_storage
+#check RegexRel.SourceMatch.Resource.ResidualIterator.DerivativeAlt.dedup_insert_fits
+#check RegexRel.SourceMatch.Resource.ResidualIterator.DerivativeAlt.finish_exact
+#check RegexRel.SourceMatch.Resource.ResidualIterator.DerivativeAlt.live_bound
+#check RegexRel.SourceMatch.Resource.ResidualIterator.DerivativeAlt.raw_width
+#check RegexRel.SourceMatch.Resource.ResidualIterator.DerivativeAlt.finished_site
+#check RegexRel.SourceMatch.Resource.ResidualIterator.DerivativeAlt.certified
+#check RegexRel.SourceMatch.Resource.ResidualIterator.DerivativeAlt.checked
+#check RegexRel.SourceMatch.Resource.ResidualIterator.DerivativeAlt.price_bound
+#check RegexRel.SourceMatch.Resource.ResidualIterator.DerivativeAlt.admitted
+
+-- ZIP 31 · CallerReport
+#check RegexRel.SourceRelation.Checked.CallerReport.report_exact
+#check RegexRel.SourceRelation.Checked.CallerReport.input_exact
+#check RegexRel.SourceRelation.Checked.CallerReport.early_exact
+#check RegexRel.SourceRelation.Checked.CallerReport.parse_fits
+#check RegexRel.SourceRelation.Checked.CallerReport.run_early_exact
+#check RegexRel.SourceRelation.Checked.CallerReport.planned_early
+
+-- ZIP 31 · OutcomeReport
+#check RegexRel.SourceRelation.Checked.OutcomeReport.witness_exact
+#check RegexRel.SourceRelation.Checked.OutcomeReport.worker_witness
+#check RegexRel.SourceRelation.Checked.OutcomeReport.report_exact
+#check RegexRel.SourceRelation.Checked.OutcomeReport.accepted
+
+-- ZIP 31 · ReportReturn
+#check RegexRel.SourceRelation.Checked.ReportReturn.run_exact
+#check RegexRel.SourceRelation.Checked.ReportReturn.bypass_exact
+#check RegexRel.SourceRelation.Checked.ReportReturn.internal_exact
+#check RegexRel.SourceRelation.Checked.ReportReturn.write_exact
+#check RegexRel.SourceRelation.Checked.ReportReturn.replayed_return
+#check RegexRel.SourceRelation.Checked.ReportReturn.rejected_return
+#check RegexRel.SourceRelation.Checked.ReportReturn.measured_witness
+#check RegexRel.SourceRelation.Checked.ReportReturn.validate_return_stable
+#check RegexRel.SourceRelation.Checked.ReportReturn.observed_clock_run
+#check RegexRel.SourceRelation.Checked.ReportReturn.measured_exact
+#check RegexRel.SourceRelation.Checked.ReportReturn.accepted
+
+-- ZIP 31 · ConfigReceipt
+#check RegexRel.SourceRelation.Checked.ConfigReceipt.calls_prefix
+#check RegexRel.SourceRelation.Checked.ConfigReceipt.read_text_iff
+#check RegexRel.SourceRelation.Checked.ConfigReceipt.invalid_explicit_load
+#check RegexRel.SourceRelation.Checked.ConfigReceipt.invalid_local_load
+#check RegexRel.SourceRelation.Checked.ConfigReceipt.invalid_startup
+#check RegexRel.SourceRelation.Checked.ConfigReceipt.expanded_iff
+#check RegexRel.SourceRelation.Checked.ConfigReceipt.invalid_excludes_expanded
+#check RegexRel.SourceRelation.Checked.ConfigReceipt.early_iff
+#check RegexRel.SourceRelation.Checked.ConfigReceipt.early_no_file
+
+-- ZIP 31 · SyntaxStartup
+#check RegexRel.SourceRelation.Checked.SyntaxStartup.same_frame
+#check RegexRel.SourceRelation.Checked.SyntaxStartup.run_exact
+#check RegexRel.SourceRelation.Checked.SyntaxStartup.paired_run
+#check RegexRel.SourceRelation.Checked.SyntaxStartup.parse_iff
+#check RegexRel.SourceRelation.Checked.SyntaxStartup.paired_observe
+#check RegexRel.SourceRelation.Checked.SyntaxStartup.accepted
+#check RegexRel.SourceRelation.Checked.SyntaxStartup.complete
+
+-- ZIP 31 · InlineFlags
+#check RegexRel.SourceRelation.Checked.InlineFlags.normalize_suffix
+#check RegexRel.SourceRelation.Checked.InlineFlags.admit_iff
+#check RegexRel.SourceRelation.Checked.InlineFlags.check_iff
+#check RegexRel.SourceRelation.Checked.InlineFlags.delivered
+#check RegexRel.SourceRelation.Checked.InlineFlags.direct_iff
+#check RegexRel.SourceRelation.Checked.InlineFlags.ordinary_iff
+#check RegexRel.SourceRelation.Checked.InlineFlags.direct_start
+#check RegexRel.SourceRelation.Checked.InlineFlags.ordinary_delivered
+#check RegexRel.SourceRelation.Checked.InlineFlags.ordinary_config_refusal
+
+-- ZIP 31 · WritePair
+#check RegexRel.SourceRelation.Checked.WritePair.visible_iff
+#check RegexRel.SourceRelation.Checked.WritePair.play
+#check RegexRel.SourceRelation.Checked.WritePair.aborted
+#check RegexRel.SourceRelation.Checked.WritePair.first_iff
+#check RegexRel.SourceRelation.Checked.WritePair.first_unique
+#check RegexRel.SourceRelation.Checked.WritePair.visible_change
+#check RegexRel.SourceRelation.Checked.WritePair.compare
+#check RegexRel.SourceRelation.Checked.WritePair.locality
+#check RegexRel.SourceRelation.Checked.WritePair.local_result
+#check RegexRel.SourceRelation.Checked.WritePair.previous_local
+#check RegexRel.SourceRelation.Checked.WritePair.guarded_local
+#check RegexRel.SourceRelation.Checked.WritePair.reject_body
+#check RegexRel.SourceRelation.Checked.WritePair.stops_iff
+
+-- ZIP 31 · InterruptedRoute
+#check RegexRel.SourceRelation.Checked.InterruptedRoute.inspect_iff
+#check RegexRel.SourceRelation.Checked.InterruptedRoute.check_iff
+#check RegexRel.SourceRelation.Checked.InterruptedRoute.stopped_iff
+#check RegexRel.SourceRelation.Checked.InterruptedRoute.interrupted
+#check RegexRel.SourceRelation.Checked.InterruptedRoute.source_io
+#check RegexRel.SourceRelation.Checked.InterruptedRoute.executions
+
+-- ZIP 31 · InterruptedEvidence
+#check RegexRel.SourceRelation.Checked.InterruptedEvidence.candidate
+#check RegexRel.SourceRelation.Checked.InterruptedEvidence.variation
+#check RegexRel.SourceRelation.Checked.InterruptedEvidence.tight
+#check RegexRel.SourceRelation.Checked.InterruptedEvidence.observations
+#check RegexRel.SourceRelation.Checked.InterruptedEvidence.unique
+#check RegexRel.SourceRelation.Checked.InterruptedEvidence.reverse_iff
+#check RegexRel.SourceRelation.Checked.InterruptedEvidence.reciprocal
+#check RegexRel.SourceRelation.Checked.InterruptedEvidence.reschedule
+#check RegexRel.SourceRelation.Checked.InterruptedEvidence.reject_extra
+#check RegexRel.SourceRelation.Checked.InterruptedEvidence.complete
+#check RegexRel.SourceRelation.Checked.InterruptedEvidence.returned
+
+-- ZIP 31 · InterruptedProcess
+#check RegexRel.SourceRelation.Checked.InterruptedProcess.read_exact
+#check RegexRel.SourceRelation.Checked.InterruptedProcess.complete
+#check RegexRel.SourceRelation.Checked.InterruptedProcess.signal
+#check RegexRel.SourceRelation.Checked.InterruptedProcess.report_iff
+#check RegexRel.SourceRelation.Checked.InterruptedProcess.header_iff
+#check RegexRel.SourceRelation.Checked.InterruptedProcess.header_fault
+#check RegexRel.SourceRelation.Checked.InterruptedProcess.report_bound
+#check RegexRel.SourceRelation.Checked.InterruptedProcess.device_iff
+#check RegexRel.SourceRelation.Checked.InterruptedProcess.device_sound
+#check RegexRel.SourceRelation.Checked.InterruptedProcess.device_change
