@@ -21,6 +21,8 @@ The [forward relation model](docs/relation/model.md) characterizes when Empty, I
 | Observed commands | [Clock bytes and device policy](docs/roadmap4/ObservedCommand.md) |
 | Partial reports | [Output limits and startup failures](docs/roadmap4/StreamLimits.md) |
 | Report recovery | [Reconstruction from a strict prefix](docs/roadmap4/PublicationFamily.md) |
+| Paired captures | [Common file limits](docs/roadmap4/CoupledCaptures.md) |
+| Independent clocks | [Decisions under different deadlines](docs/roadmap4/IndependentClocks.md) |
 
 The relation implementation results cover the pinned forward ASCII Automata route with positive capacity and the canonical inner selection. They depend on the declared interpretation, memory, library, clock and output contracts. Full Rust verification remains open.
 
