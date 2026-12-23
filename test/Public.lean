@@ -1,4 +1,5 @@
 import RegexRel
+import Lean.Util.FoldConsts
 
 -- Regex semantics and matching
 #check RegexRel.thompsonMachine_correct
@@ -3787,3 +3788,492 @@ import RegexRel
 #check RegexRel.SourceRelation.Checked.FrameCommand.Image.blocks
 #check RegexRel.SourceRelation.Checked.FrameCommand.Image.frames
 #check RegexRel.SourceRelation.Checked.FrameCommand.Image.mk
+
+-- Recursive parsing and character classes
+#check RegexRel.SourceMatch.Trust.BarConcat.no_bar
+#check RegexRel.SourceMatch.Trust.BarConcat.stop_iff
+#check RegexRel.SourceMatch.Trust.BarConcat.decision
+#check RegexRel.SourceMatch.Trust.BarConcat.available
+#check RegexRel.SourceMatch.Trust.BarConcat.next_arm
+#check RegexRel.SourceMatch.Trust.BranchTrace.absent
+#check RegexRel.SourceMatch.Trust.BranchTrace.zero_error
+#check RegexRel.SourceMatch.Trust.BranchTrace.combine
+#check RegexRel.SourceMatch.Trust.BranchTrace.seeded
+#check RegexRel.SourceMatch.Trust.ClassEntry.incomplete_exact
+#check RegexRel.SourceMatch.Trust.ClassEntry.complete_exact
+#check RegexRel.SourceMatch.Trust.ClassEntry.select_observe
+#check RegexRel.SourceMatch.Trust.ClassEntry.select_read
+#check RegexRel.SourceMatch.Trust.ClassEntry.select_progress
+#check RegexRel.SourceMatch.Trust.ClassEntry.negation_progress
+#check RegexRel.SourceMatch.Trust.ClassEntry.select_reached
+#check RegexRel.SourceMatch.Trust.ClassEntry.select_typed
+#check RegexRel.SourceMatch.Trust.ClassEntry.Read.legacy_view
+#check RegexRel.SourceMatch.Trust.ClassEntry.select_legacy
+#check RegexRel.SourceMatch.Trust.ClassEntrySpans.offset_exact
+#check RegexRel.SourceMatch.Trust.ClassEntrySpans.span_exact
+#check RegexRel.SourceMatch.Trust.ClassEntrySpans.eof_span
+#check RegexRel.SourceMatch.Trust.ClassEntrySpans.combine_exact
+#check RegexRel.SourceMatch.Trust.ClassEntrySpans.abort_at
+#check RegexRel.SourceMatch.Trust.ClassFrames.scan_at
+#check RegexRel.SourceMatch.Trust.ClassFrames.scan_projects
+#check RegexRel.SourceMatch.Trust.ClassFrames.close_tree_return
+#check RegexRel.SourceMatch.Trust.ClassFrames.finish_return
+#check RegexRel.SourceMatch.Trust.ClassFrames.enter_bracket
+#check RegexRel.SourceMatch.Trust.ClassFrames.decode_err
+#check RegexRel.SourceMatch.Trust.ClassFrames.erase_canonical
+#check RegexRel.SourceMatch.Trust.ClassFrames.erase_run
+#check RegexRel.SourceMatch.Trust.ClassFramesInventory.failure
+#check RegexRel.SourceMatch.Trust.ClassFramesInventory.failure_reached
+#check RegexRel.SourceMatch.Trust.ClassFramesInventory.replace_unit
+#check RegexRel.SourceMatch.Trust.ClassFramesInventory.replace_range
+#check RegexRel.SourceMatch.Trust.ClassFramesInventory.replacement
+#check RegexRel.SourceMatch.Trust.ClassFrames.scan_no_fallback
+#check RegexRel.SourceMatch.Trust.ClassFrames.final_cursor_ge
+#check RegexRel.SourceMatch.Trust.ClassFrames.returns_terminal
+#check RegexRel.SourceMatch.Trust.ClassFrames.only_class
+#check RegexRel.SourceMatch.Trust.ClassFramesRows.merge_rows
+#check RegexRel.SourceMatch.Trust.ClassFramesRows.publish_rows
+#check RegexRel.SourceMatch.Trust.ClassFramesRows.normalized_ext
+#check RegexRel.SourceMatch.Trust.ClassFramesRows.lower_meaning
+#check RegexRel.SourceMatch.Trust.ClassFramesRows.publish_congr
+#check RegexRel.SourceMatch.Trust.ClassLiveWalk.merge_capacity
+#check RegexRel.SourceMatch.Trust.ClassLiveWalk.replace_buffer
+#check RegexRel.SourceMatch.Trust.ClassLiveWalk.limit_prefix
+#check RegexRel.SourceMatch.Trust.ClassLiveWalk.prefix_view
+#check RegexRel.SourceMatch.Trust.ClassLiveWalk.limit_walk
+#check RegexRel.SourceMatch.Trust.ClassLoopFrames.walk_projects
+#check RegexRel.SourceMatch.Trust.ClassLoopFrames.Rows.meaning
+#check RegexRel.SourceMatch.Trust.ClassLoopFrames.Rows.published
+#check RegexRel.SourceMatch.Trust.ClassLoopProgress.walk_follows
+#check RegexRel.SourceMatch.Trust.LeafClassDiagnostics.construct_exact
+#check RegexRel.SourceMatch.Trust.LeafClassDiagnostics.failure_exact
+#check RegexRel.SourceMatch.Trust.LeafClassDiagnostics.local_fallback_exact
+#check RegexRel.SourceMatch.Trust.LeafClassDiagnostics.walk_exact
+#check RegexRel.SourceMatch.Trust.LeafClassDiagnostics.scan_exact
+#check RegexRel.SourceMatch.Trust.LeafClassDiagnostics.run_exact
+#check RegexRel.SourceMatch.Trust.LeafClassDiagnostics.erase_run
+#check RegexRel.SourceMatch.Trust.LeafDotCall.pinned_exact
+#check RegexRel.SourceMatch.Trust.LeafDotCall.run_exact
+#check RegexRel.SourceMatch.Trust.LeafDotCall.parsed_exact
+#check RegexRel.SourceMatch.Trust.LeafDotCall.decode_bound
+#check RegexRel.SourceMatch.Trust.LeafErrorExec.run_exact
+#check RegexRel.SourceMatch.Trust.LeafEscapeFrames.read_exact
+#check RegexRel.SourceMatch.Trust.LeafFrames.selector_exact
+#check RegexRel.SourceMatch.Trust.LeafFrames.start_edge
+#check RegexRel.SourceMatch.Trust.LeafFrames.missing_edge
+#check RegexRel.SourceMatch.Trust.LeafFrames.missing_exact
+#check RegexRel.SourceMatch.Trust.LeafFrames.dispatch_result
+#check RegexRel.SourceMatch.Trust.LeafFrames.dispatch_exact
+#check RegexRel.SourceMatch.Trust.LeafRootDiagnostics.construct_exact
+#check RegexRel.SourceMatch.Trust.LeafRootDiagnostics.trailing_exact
+#check RegexRel.SourceMatch.Trust.LeafRootDiagnostics.anchors_exact
+#check RegexRel.SourceMatch.Trust.LeafRootDiagnostics.finish_exact
+#check RegexRel.SourceMatch.Trust.NativeQuantBounds.close_erase
+#check RegexRel.SourceMatch.Trust.NativeQuantBounds.close_hasLast
+#check RegexRel.SourceMatch.Trust.NativeQuantBounds.read_agrees
+#check RegexRel.SourceMatch.Trust.NativeQuantBounds.enter_agrees
+#check RegexRel.SourceMatch.Trust.NativeQuantBounds.read_erase
+#check RegexRel.SourceMatch.Trust.NativeQuantBounds.read_tuples
+#check RegexRel.SourceMatch.Trust.NativeQuantBounds.read_span
+#check RegexRel.SourceMatch.Trust.NativeQuantFuel.reference_extent
+#check RegexRel.SourceMatch.Trust.NativeQuantFuel.agree
+#check RegexRel.SourceMatch.Trust.NativeQuantFuel.grammar_exact
+#check RegexRel.SourceMatch.Trust.NativeQuantFuel.parse_exact
+#check RegexRel.SourceMatch.Trust.NativeQuantSpan.pinned_code
+#check RegexRel.SourceMatch.Trust.NativeQuantSpan.checked
+#check RegexRel.SourceMatch.Trust.NativeQuantSpan.Code.make_exact
+#check RegexRel.SourceMatch.Trust.NativeQuantSpan.Code.join_exact
+#check RegexRel.SourceMatch.Trust.NativeQuantSpan.transfer_exact
+#check RegexRel.SourceMatch.Trust.NativeQuantSpan.after_bounds_exact
+#check RegexRel.SourceMatch.Trust.NativeQuantSpan.run_exact
+#check RegexRel.SourceMatch.Trust.NativeQuantSpan.lift_exact
+#check RegexRel.SourceMatch.Trust.NativeVectorFrames.concat_tree_exact
+#check RegexRel.SourceMatch.Trust.NativeVectorFrames.cat_finish_agrees
+#check RegexRel.SourceMatch.Trust.NativeVectorFrames.alt_finish_agrees
+#check RegexRel.SourceMatch.Trust.NativeVectorFrames.cat_agrees
+#check RegexRel.SourceMatch.Trust.NativeVectorFrames.branches_agree
+#check RegexRel.SourceMatch.Trust.NativeVectorFrames.alternate_agrees
+#check RegexRel.SourceMatch.Trust.NativeVectorFrames.from_raw_ok
+#check RegexRel.SourceMatch.Trust.NativeVectorFrames.cleanup_layer_output
+#check RegexRel.SourceMatch.Trust.NativeVectorFrames.layer_agrees
+#check RegexRel.SourceMatch.Trust.NativeVectorFrames.native_leaf_value
+#check RegexRel.SourceMatch.Trust.NativeVectorFrames.grammar_agrees
+#check RegexRel.SourceMatch.Trust.NestedFrames.branches_exact
+#check RegexRel.SourceMatch.Trust.NestedFrames.alternate_exact
+#check RegexRel.SourceMatch.Trust.NestedFrames.erase_class_call
+#check RegexRel.SourceMatch.Trust.NestedFrames.atom_exact
+#check RegexRel.SourceMatch.Trust.NestedFrames.assemble_exact
+#check RegexRel.SourceMatch.Trust.NestedFrames.cat_finish_exact
+#check RegexRel.SourceMatch.Trust.NestedFrames.concat_decision
+#check RegexRel.SourceMatch.Trust.NestedFrames.cat_exact
+#check RegexRel.SourceMatch.Trust.NestedEntry.parseWith_exact
+#check RegexRel.SourceMatch.Trust.NestedFrames.erase_before
+#check RegexRel.SourceMatch.Trust.NestedFrames.obtain_run
+#check RegexRel.SourceMatch.Trust.NestedFuel.leaf_step
+#check RegexRel.SourceMatch.Trust.NestedFuel.cat_step
+#check RegexRel.SourceMatch.Trust.NestedFuel.branches_step
+#check RegexRel.SourceMatch.Trust.NestedFuel.alt_step
+#check RegexRel.SourceMatch.Trust.NestedFuel.agree
+#check RegexRel.SourceMatch.Trust.NestedFuel.grammar_exact
+#check RegexRel.SourceMatch.Trust.NestedFuel.bracket_exact
+#check RegexRel.SourceMatch.Trust.NestedFuel.parse_exact
+#check RegexRel.SourceMatch.Trust.NestedFrames.group_exact
+#check RegexRel.SourceMatch.Trust.NestedFrames.quantifier_agreement
+#check RegexRel.SourceMatch.Trust.NestedFrames.layer_exact
+#check RegexRel.SourceMatch.Trust.NestedProgress.repeat_le
+#check RegexRel.SourceMatch.Trust.NestedProgress.lift_progress
+#check RegexRel.SourceMatch.Trust.NestedProgress.moved
+#check RegexRel.SourceMatch.Trust.OnlineCursorLeaf.escape_exact
+#check RegexRel.SourceMatch.Trust.OnlineCursorLeaf.literal_exact
+#check RegexRel.SourceMatch.Trust.OnlineCursorLeaf.leaf_exact
+#check RegexRel.SourceMatch.Trust.OnlineCursorLeaf.value_exact
+#check RegexRel.SourceMatch.Trust.OnlineCursorRepeat.scan_rows
+#check RegexRel.SourceMatch.Trust.OnlineCursorRepeat.arithmetic_exact
+#check RegexRel.SourceMatch.Trust.OnlineCursorRepeat.decimal_exact
+#check RegexRel.SourceMatch.Trust.OnlineCursorRepeat.number_exact
+#check RegexRel.SourceMatch.Trust.OnlineCursorRepeat.delim_exact
+#check RegexRel.SourceMatch.Trust.OnlineCursorRepeat.close_exact
+#check RegexRel.SourceMatch.Trust.OnlineCursorRepeat.braces_exact
+#check RegexRel.SourceMatch.Trust.OnlineCursorRepeat.quant_exact
+#check RegexRel.SourceMatch.Trust.OnlineCursorRepeat.suffix_exact
+#check RegexRel.SourceMatch.Trust.OnlineCursorRepeat.repeat_exact
+#check RegexRel.SourceMatch.Trust.OnlineCursorSteps.read_exact
+#check RegexRel.SourceMatch.Trust.OnlineCursorSteps.stop_exact
+#check RegexRel.SourceMatch.Trust.OnlineCursorSteps.concat_exact
+#check RegexRel.SourceMatch.Trust.OnlineCursorSteps.alt_exact
+#check RegexRel.SourceMatch.Trust.OnlineCursorSteps.group_end_exact
+#check RegexRel.SourceMatch.Trust.OnlineCursorSteps.group_prefix_exact
+#check RegexRel.SourceMatch.Trust.OnlineCursorSteps.complete_exact
+#check RegexRel.SourceMatch.Trust.OnlineCursorSteps.indexed_characters
+#check RegexRel.SourceMatch.Trust.OnlineCursorSteps.collected
+#check RegexRel.SourceMatch.Trust.OnlineCursorSteps.collected_length
+#check RegexRel.SourceMatch.Trust.OnlineCuts.issue_exact
+#check RegexRel.SourceMatch.Trust.OnlineCuts.observe_exact
+#check RegexRel.SourceMatch.Trust.OnlineCuts.charge_exact
+#check RegexRel.SourceMatch.Trust.OnlineCuts.done_exact
+#check RegexRel.SourceMatch.Trust.OnlineCuts.hold_exact
+#check RegexRel.SourceMatch.Trust.OnlineCuts.inspect_after
+#check RegexRel.SourceMatch.Trust.OnlineCuts.view_follow
+#check RegexRel.SourceMatch.Trust.OnlineCuts.after_exact
+#check RegexRel.SourceMatch.Trust.OnlineCuts.atom_exact
+#check RegexRel.SourceMatch.Trust.OnlineCuts.concat_exact
+#check RegexRel.SourceMatch.Trust.OnlineCuts.branches_exact
+#check RegexRel.SourceMatch.Trust.OnlineCuts.alt_exact
+#check RegexRel.SourceMatch.Trust.OnlineCuts.layer_exact
+#check RegexRel.SourceMatch.Trust.OnlineCuts.cursor_atom_eq
+#check RegexRel.SourceMatch.Trust.OnlineCuts.cursor_concat_eq
+#check RegexRel.SourceMatch.Trust.OnlineCuts.cursor_branches_eq
+#check RegexRel.SourceMatch.Trust.OnlineCuts.cursor_alt_eq
+#check RegexRel.SourceMatch.Trust.OnlineCuts.cursor_layer_eq
+#check RegexRel.SourceMatch.Trust.OnlineCuts.cursor_layer_exact
+#check RegexRel.SourceMatch.Trust.OnlineLeafDemand.selected_set
+#check RegexRel.SourceMatch.Trust.OnlineLeafDemand.escape_bytes
+#check RegexRel.SourceMatch.Trust.OnlineLeafDemand.escape_exact
+#check RegexRel.SourceMatch.Trust.OnlineLeafDemand.atom_leaf
+#check RegexRel.SourceMatch.Trust.OnlineLeafDemand.group_zero
+#check RegexRel.SourceMatch.Trust.OnlineLeafDemand.atom_group
+#check RegexRel.SourceMatch.Trust.OnlineLeafDemand.demand_dot
+#check RegexRel.SourceMatch.Trust.OnlineLeafDemand.demand_escape
+#check RegexRel.SourceMatch.Trust.OnlineLeafDemand.demand_zero
+#check RegexRel.SourceMatch.Trust.OnlineLeafDemand.exact_demand
+#check RegexRel.SourceMatch.Trust.OnlinePublication.pushes_exact
+#check RegexRel.SourceMatch.Trust.OnlinePublication.publish_exact
+#check RegexRel.SourceMatch.Trust.OnlinePublication.ignores_suffix
+#check RegexRel.SourceMatch.Trust.OnlinePublication.handoff_exact
+#check RegexRel.SourceMatch.Trust.OnlinePublication.charge_exact
+#check RegexRel.SourceMatch.Trust.OnlinePublication.finish_exact
+#check RegexRel.SourceMatch.Trust.QuantBraceFrames.brace_exact
+#check RegexRel.SourceMatch.Trust.QuantBraceFrames.digits_exact
+#check RegexRel.SourceMatch.Trust.QuantBraceFrames.diagnosed_exact
+#check RegexRel.SourceMatch.Trust.QuantBraceFrames.number_exact
+#check RegexRel.SourceMatch.Trust.QuantBraceFrames.resume_exact
+#check RegexRel.SourceMatch.Trust.QuantBraceFrames.delimiter_failure_exact
+#check RegexRel.SourceMatch.Trust.QuantBraceFrames.lower_exact
+#check RegexRel.SourceMatch.Trust.QuantBraceFrames.enforce_exact
+#check RegexRel.SourceMatch.Trust.QuantBraceFrames.close_exact
+#check RegexRel.SourceMatch.Trust.QuantBraceFrames.read_exact
+#check RegexRel.SourceMatch.Trust.QuantBraceFrames.enter_exact
+#check RegexRel.SourceMatch.Trust.QuantFrames.transferred_tree_exact
+#check RegexRel.SourceMatch.Trust.QuantFrames.joined_span
+#check RegexRel.SourceMatch.Trust.QuantFrames.quantifier_exact
+#check RegexRel.SourceMatch.Trust.QuantFrames.lift_exact
+
+-- Return sites, call identity and release order
+#check RegexRel.SourceMatch.Trust.BranchAtomCalls.record
+#check RegexRel.SourceMatch.Trust.BranchAtomCalls.local_bind
+#check RegexRel.SourceMatch.Trust.BranchAtomCalls.local_call
+#check RegexRel.SourceMatch.Trust.BranchAtomCalls.targets
+#check RegexRel.SourceMatch.Trust.BranchAtomCalls.dispatch
+#check RegexRel.SourceMatch.Trust.BranchAtomCalls.finish_group
+#check RegexRel.SourceMatch.Trust.BranchAtomCalls.group
+#check RegexRel.SourceMatch.Trust.BranchAtomCalls.atom
+#check RegexRel.SourceMatch.Trust.BranchCallIdentity.native_grammar_unique
+#check RegexRel.SourceMatch.Trust.BranchCallIdentity.slot_once
+#check RegexRel.SourceMatch.Trust.BranchClassCalls.terminal_rows
+#check RegexRel.SourceMatch.Trust.BranchClassCalls.identity
+#check RegexRel.SourceMatch.Trust.BranchClassCalls.forwarded
+#check RegexRel.SourceMatch.Trust.BranchTrace.one
+#check RegexRel.SourceMatch.Trust.BranchTrace.after
+#check RegexRel.SourceMatch.Trust.BranchTrace.after_error
+#check RegexRel.SourceMatch.Trust.BranchTrace.shows_bind
+#check RegexRel.SourceMatch.Trust.BranchTrace.clean_other
+#check RegexRel.SourceMatch.Trust.BranchSpanJoins.native_leaf_value
+#check RegexRel.SourceMatch.Trust.BranchSpanJoins.native_repeat_fields
+#check RegexRel.SourceMatch.Trust.BranchGroupSpans.group_fields
+#check RegexRel.SourceMatch.Trust.BranchGroupSpans.concat_fields
+#check RegexRel.SourceMatch.Trust.BranchGroupSpans.alternate_fields
+#check RegexRel.SourceMatch.Trust.BranchTrace.Region.prior
+#check RegexRel.SourceMatch.Trust.BranchTrace.Region.prepend_ok
+#check RegexRel.SourceMatch.Trust.BranchTrace.Region.close
+#check RegexRel.SourceMatch.Trust.BranchTrace.Region.seed
+#check RegexRel.SourceMatch.Trust.BranchReachability.layers
+#check RegexRel.SourceMatch.Trust.BranchReachability.native_region
+#check RegexRel.SourceMatch.Trust.BranchReachability.native_grammar_clean
+#check RegexRel.SourceMatch.Trust.BranchRepeatCalls.after_bound
+#check RegexRel.SourceMatch.Trust.BranchRepeatCalls.progress
+#check RegexRel.SourceMatch.Trust.BranchRepeatCalls.lift
+#check RegexRel.SourceMatch.Trust.BranchSpanJoins.join_admitted
+#check RegexRel.SourceMatch.Trust.BranchSpanJoins.new_admitted
+#check RegexRel.SourceMatch.Trust.BranchSpanJoins.constructors_bound
+#check RegexRel.SourceMatch.Trust.BranchSpanJoins.read_bound
+#check RegexRel.SourceMatch.Trust.BranchSpanJoins.bound_progress
+#check RegexRel.SourceMatch.Trust.BranchSpanJoins.quantifier_last
+#check RegexRel.SourceMatch.Trust.BranchSpanJoins.bound_bytes
+#check RegexRel.SourceMatch.Trust.BranchSpanJoins.base_positions
+#check RegexRel.SourceMatch.Trust.BranchSpanJoins.reached_join
+#check RegexRel.SourceMatch.Trust.BranchSpanJoins.reached_join_fields
+#check RegexRel.SourceMatch.Trust.BranchTrace.keys_join
+#check RegexRel.SourceMatch.Trust.BranchTrace.clean_join
+#check RegexRel.SourceMatch.Trust.BranchTrace.single
+#check RegexRel.SourceMatch.Trust.BranchTrace.failed
+#check RegexRel.SourceMatch.Trust.BranchVectorCalls.end_seq
+#check RegexRel.SourceMatch.Trust.BranchVectorCalls.end_alt
+#check RegexRel.SourceMatch.Trust.BranchVectorCalls.sequence
+#check RegexRel.SourceMatch.Trust.BranchVectorCalls.tails
+#check RegexRel.SourceMatch.Trust.BranchVectorCalls.alternate
+#check RegexRel.SourceMatch.Trust.ChildExtents.layer_to_sites
+#check RegexRel.SourceMatch.Trust.ChildExtents.span_eq
+#check RegexRel.SourceMatch.Trust.ChildExtents.last_ends_empty
+#check RegexRel.SourceMatch.Trust.ChildExtents.last_ends_push
+#check RegexRel.SourceMatch.Trust.ChildExtents.concat_span
+#check RegexRel.SourceMatch.Trust.ChildExtents.layer_extents
+#check RegexRel.SourceMatch.Trust.ChildExtents.number_repeat_span
+#check RegexRel.SourceMatch.Trust.LeafPairedRelease.step_exact
+#check RegexRel.SourceMatch.Trust.LeafPairedRelease.admitted_residual
+#check RegexRel.SourceMatch.Trust.LeafPairedRelease.runBlocks_exact
+#check RegexRel.SourceMatch.Trust.LeafPairedRelease.execute_exact
+#check RegexRel.SourceMatch.Trust.LeafPairedRelease.close_exact
+#check RegexRel.SourceMatch.Trust.LeafReachedParser.footprint_covered
+#check RegexRel.SourceMatch.Trust.LeafReachedParser.residual_at
+#check RegexRel.SourceMatch.Trust.LeafReachedParser.reachedPC
+#check RegexRel.SourceMatch.Trust.LeafReachedParser.chooseRoot_exact
+#check RegexRel.SourceMatch.Trust.LeafReachedParser.chooseRoot_cases
+#check RegexRel.SourceMatch.Trust.LeafReachedParser.root_covered
+#check RegexRel.SourceMatch.Trust.LeafReachedParser.outer
+#check RegexRel.SourceMatch.Trust.LeafReachedParser.reached
+#check RegexRel.SourceMatch.Trust.LeafReachedParser.full_return
+#check RegexRel.SourceMatch.Trust.LeafResidualCalls.Certificate.extracted_exact
+#check RegexRel.SourceMatch.Trust.LeafResidualCalls.Certificate.body_exact
+#check RegexRel.SourceMatch.Trust.LeafResidualCalls.call_count
+#check RegexRel.SourceMatch.Trust.LeafResidualCalls.covers_releases
+#check RegexRel.SourceMatch.Trust.LeafResidualInline.Code.checked_block
+#check RegexRel.SourceMatch.Trust.LeafResidualInline.Certificate.blocks_exact
+#check RegexRel.SourceMatch.Trust.LeafResidualInline.Certificate.entry_exact
+#check RegexRel.SourceMatch.Trust.LeafResidualInline.Certificate.block_exact
+#check RegexRel.SourceMatch.Trust.LeafResidualInline.catalogue_agrees
+#check RegexRel.SourceMatch.Trust.LeafResidualInline.inline_count
+#check RegexRel.SourceMatch.Trust.LeafResidualInline.Code.err
+#check RegexRel.SourceMatch.Trust.LeafResidualInline.Code.service_exact
+#check RegexRel.SourceMatch.Trust.LeafResidualInline.at_exact
+#check RegexRel.SourceMatch.Trust.LeafResidualInline.close_exact
+#check RegexRel.SourceMatch.Trust.LeafResidualInline.release_pairs
+#check RegexRel.SourceMatch.Trust.LeafResidualInline.selected_service_exact
+#check RegexRel.SourceMatch.Trust.LeafResidualInline.selected_close_exact
+#check RegexRel.SourceMatch.Trust.LeafTryMoves.Certificate.coverage
+#check RegexRel.SourceMatch.Trust.LeafTryMoves.Certificate.pair_at
+#check RegexRel.SourceMatch.Trust.LeafTryMoves.site_count
+#check RegexRel.SourceMatch.Trust.LeafTryMoves.Certificate.count
+#check RegexRel.SourceMatch.Trust.LeafTryMoves.ordinary_releases
+#check RegexRel.SourceMatch.Trust.LeafTryMoves.Certificate.release
+#check RegexRel.SourceMatch.Trust.LeafTryMoves.Pair.step_exact
+#check RegexRel.SourceMatch.Trust.LeafTryMoves.Pair.move_exact
+#check RegexRel.SourceMatch.Trust.LeafTryMoves.Pair.break_exact
+#check RegexRel.SourceMatch.Trust.NestedLedger.group_finish
+#check RegexRel.SourceMatch.Trust.NestedLedger.group_return
+#check RegexRel.SourceMatch.Trust.NestedLedger.dispatch_return
+#check RegexRel.SourceMatch.Trust.NestedLedger.atom
+#check RegexRel.SourceMatch.Trust.NestedLedger.class_walk
+#check RegexRel.SourceMatch.Trust.NestedLedger.class_scan
+#check RegexRel.SourceMatch.Trust.NestedLedger.class_run
+#check RegexRel.SourceMatch.Trust.NestedLedger.end_concat
+#check RegexRel.SourceMatch.Trust.NestedLedger.end_branch
+#check RegexRel.SourceMatch.Trust.NestedLedger.concat
+#check RegexRel.SourceMatch.Trust.NestedLedger.tails
+#check RegexRel.SourceMatch.Trust.NestedLedger.alternate
+#check RegexRel.SourceMatch.Trust.NestedLedger.all_layers
+#check RegexRel.SourceMatch.Trust.NestedLedger.complete
+#check RegexRel.SourceMatch.Trust.NestedLedger.aligned
+#check RegexRel.SourceMatch.Trust.NestedLedger.cleanup
+#check RegexRel.SourceMatch.Trust.NestedLedger.bound_return
+#check RegexRel.SourceMatch.Trust.NestedLedger.repeat_return
+#check RegexRel.SourceMatch.Trust.NestedLedger.lifted
+#check RegexRel.SourceMatch.Trust.NestedLedger.Aligned.exact
+#check RegexRel.SourceMatch.Trust.NestedLedger.vacant
+#check RegexRel.SourceMatch.Trust.NestedLedger.recorded
+#check RegexRel.SourceMatch.Trust.NestedLedger.valid_before
+#check RegexRel.SourceMatch.Trust.NestedLedger.valid_bind
+#check RegexRel.SourceMatch.Trust.NestedLedger.valid_if
+#check RegexRel.SourceMatch.Trust.NestedOwnership.root_exit
+#check RegexRel.SourceMatch.Trust.NestedOwnership.attach
+#check RegexRel.SourceMatch.Trust.NestedOwnership.reached
+#check RegexRel.SourceMatch.Trust.NestedOwnership.entry_projection
+#check RegexRel.SourceMatch.Trust.NestedOwnership.cleanup
+#check RegexRel.SourceMatch.Trust.NestedOwnership.entry
+#check RegexRel.SourceMatch.Trust.ReleaseOrigins.mark_origin
+#check RegexRel.SourceMatch.Trust.ReleaseOrigins.origins
+#check RegexRel.SourceMatch.Trust.ReleaseOrigins.mark_distinct
+#check RegexRel.SourceMatch.Trust.ReleaseOrigins.apart
+#check RegexRel.SourceMatch.Trust.ReleaseOrigins.nested_once
+#check RegexRel.SourceMatch.Trust.ReleaseOrigins.once
+#check RegexRel.SourceMatch.Trust.ReleaseOrigins.erase
+#check RegexRel.SourceMatch.Trust.ReleaseOrigins.root_filter
+#check RegexRel.SourceMatch.Trust.ReleaseOrigins.complete_order
+#check RegexRel.SourceMatch.Trust.ReleasePostState.slot_erased
+#check RegexRel.SourceMatch.Trust.ReleasePostState.drop_consumes
+#check RegexRel.SourceMatch.Trust.ReleasePostState.return_state
+#check RegexRel.SourceMatch.Trust.ReleasePostState.run_post
+#check RegexRel.SourceMatch.Trust.ReleasePostState.checked_return
+
+-- Match, relation analysis and publication
+#check RegexRel.SourceMatch.Trust.LeafAnalyzeInline.Certificate.block
+#check RegexRel.SourceMatch.Trust.LeafAnalyzeInline.input_exact
+#check RegexRel.SourceMatch.Trust.LeafAnalyzeInline.residual_exact
+#check RegexRel.SourceMatch.Trust.NestedBuiltin.forward_return
+#check RegexRel.SourceMatch.Trust.NestedBuiltin.startup_failure
+#check RegexRel.SourceMatch.Trust.NestedMatch.strict
+#check RegexRel.SourceMatch.Trust.NestedMatch.parser_exact
+#check RegexRel.SourceMatch.Trust.NestedMatch.entered
+#check RegexRel.SourceMatch.Trust.NestedMatch.prepare_exact
+#check RegexRel.SourceMatch.Trust.NestedMatch.run_exact
+#check RegexRel.SourceMatch.Trust.NestedMatch.full_return
+#check RegexRel.SourceMatch.Trust.NestedMatch.returned_analysis
+#check RegexRel.SourceMatch.Trust.NestedProcess.startup_failure
+#check RegexRel.SourceMatch.Trust.NestedProcess.forward_analysis
+#check RegexRel.SourceRelation.Checked.NestedAnalysis.measured
+#check RegexRel.SourceRelation.Checked.NestedAnalysis.full_return
+#check RegexRel.SourceRelation.Checked.NestedCommand.match_graph
+#check RegexRel.SourceRelation.Checked.NestedCommand.prepare_exact
+#check RegexRel.SourceRelation.Checked.NestedCommand.analysis_exact
+#check RegexRel.SourceRelation.Checked.NestedCommand.consume_exact
+#check RegexRel.SourceRelation.Checked.NestedCommand.ordinary_exact
+#check RegexRel.SourceRelation.Checked.NestedCommand.run_exact
+#check RegexRel.SourceRelation.Checked.NestedCommand.read_exact
+#check RegexRel.SourceRelation.Checked.NestedCommand.published
+#check RegexRel.SourceRelation.Checked.NestedOperands.parse_exact
+#check RegexRel.SourceRelation.Checked.NestedOperands.parse_outside
+#check RegexRel.SourceRelation.Checked.NestedOperands.reached_width
+#check RegexRel.SourceRelation.Checked.NestedOperands.parse_at_exact
+#check RegexRel.SourceRelation.Checked.NestedOperands.read_exact
+#check RegexRel.SourceRelation.Checked.NestedOperands.planning
+#check RegexRel.SourceRelation.Checked.NestedOperands.left_failure
+#check RegexRel.SourceRelation.Checked.NestedOperands.right_failure
+#check RegexRel.SourceRelation.Checked.NestedPlanning.automatic_exact
+#check RegexRel.SourceRelation.Checked.NestedPlanning.plan_exact
+#check RegexRel.SourceRelation.Checked.NestedPlanning.failed_query
+#check RegexRel.SourceRelation.Checked.NestedPlanning.operands_exact
+#check RegexRel.SourceRelation.Checked.NestedPlanning.failure_exact
+#check RegexRel.SourceRelation.Checked.NestedPublication.plan_iff
+#check RegexRel.SourceRelation.Checked.NestedPublication.ordinary_iff
+#check RegexRel.SourceRelation.Checked.NestedPublication.linked
+#check RegexRel.SourceRelation.Checked.NestedPublication.full_return
+
+/-! Check the executable call graph separately from the equivalence proofs.
+The ordinary command must observe and finish the worker with the plans
+produced by the nested parser and checked builder. -/
+
+open Lean Elab Command
+open RegexRel RegexRel.SourceMatch RegexRel.SourceMatch.Trust
+open RegexRel.SourceRelation.Checked
+
+private def executable (env : Environment) (entry : Name) : Option NameSet := Id.run do
+  let mut seen : NameSet := {}
+  let mut pending := [entry]
+  for _ in [:100000] do
+    let head :: tail := pending | return some seen
+    pending := tail
+    if seen.contains head then continue
+    seen := seen.insert head
+    let some (.defnInfo info) := env.find? head | continue
+    for n in info.value.getUsedConstants do
+      if ((`RegexRel).isPrefixOf n || (`_private.RegexRel).isPrefixOf n) &&
+          !seen.contains n then
+        pending := n :: pending
+  return none
+
+private def check (env : Environment) (entry : Name)
+    (required excluded : List Name) : CommandElabM Unit := do
+  let some found := executable env entry | throwError "unfinished traversal under {entry}"
+  for target in required do
+    unless found.contains target do
+      throwError "missing {target} under {entry}"
+  for target in excluded do
+    if found.contains target then
+      throwError "unexpected {target} under {entry}"
+  logInfo m!"PASS {entry}: {required.length} required, {excluded.length} excluded"
+
+set_option maxHeartbeats 34000000 in
+run_cmd do
+  let env ← getEnv
+  check env ``NestedCommand.read
+    [``NestedOperands.read,``NestedMatch.entry,``NestedPlanning.automatic,``BlockCommand.build,
+     ``NestedCommand.consume,``AnalysisSearch.observe,``AnalysisSearch.finish,``NestedPlanning.failure]
+    [``NestedCommand.prepare,``JoinedCommand.run,``JoinedCommand.plan,``CanonicalProcess.run]
+
+#print axioms NestedOwnership.entry
+#print axioms NestedMatch.full_return
+#print axioms RegexRel.SourceMatch.Trust.LeafReachedParser.reached
+#print axioms RegexRel.SourceMatch.Trust.LeafReachedParser.full_return
+#print axioms NestedCommand.read_exact
+#print axioms NestedAnalysis.full_return
+#print axioms NestedPublication.full_return
+
+-- Standalone model regressions. No Rust files or compiler captures are needed.
+namespace RegexRel.Regression
+
+private def unicodeCfg : MatchRelG3RawNfa.NativeConfig := { alphabet := .unicode }
+
+#guard match SourceMatch.Parse.run unicodeCfg "^(a|🦀){1,3}[^x]*$" with
+  | .ok tree => tree.next == "^(a|🦀){1,3}[^x]*$".toList.length
+  | .error _ => false
+
+-- Offsets are UTF-8 byte positions, even after a multibyte prefix.
+#guard match SourceMatch.Parse.run unicodeCfg "é[z-a]" with
+  | .error e => decide (e.kind = .syntax) && e.location.start == 3 && e.location.stop == 6
+  | .ok _ => false
+
+private def matchID (cfg : MatchRelG3RawNfa.NativeConfig) (tie : Nat) (pattern input : String) : Option String :=
+  let t := SourceMatch.Public.Cases.time tie
+  let room : RustNfaArena.Resources := ⟨128, 256, cfg.policy.wordMax⟩
+  match MatchRelG3RawNfa.api room t.worker t.measured cfg pattern input with
+  | some (.ok (.inl report), _) => some report.id
+  | _ => none
+
+#guard matchID unicodeCfg 99 "^(a|🦀){1,3}[^x]*$" "🦀aé" == some "match.yes"
+#guard matchID unicodeCfg 99 "^(a|🦀){1,3}[^x]*$" "🦀ax" == some "match.no"
+#guard matchID { unicodeCfg with cap := 1 } 99 "[a-b]" "a" == some "match.state_limit"
+#guard matchID { unicodeCfg with deadline := 1 } 0 "[a-b][c-d]" "ac" == some "match.timeout"
+
+private def agrees (request : RelationModel.Request) (answer : Bool)
+    (word : Option String) : Bool :=
+  let cfg : MatchRelG3RawNfa.NativeConfig := { alphabet := .ascii }
+  let room : RustNfaArena.Resources := ⟨1000, 2000, cfg.policy.wordMax⟩
+  match RelationModel.release cfg.policy room request 128 500 (fun _ => 0) with
+  | .ok r => r.verdict == some answer && r.witness == word
+  | .error _ => false
+
+#guard agrees (.empty "^(ab|[0-9]){2,4}$") false (some "00")
+#guard agrees (.pair .inclusion "(a|[bc]){2}" "(d|[ef]){2}") false (some "aa")
+#guard agrees (.pair .overlap "(a|[b-d])c*" "d{1,3}c") true (some "dc")
+#guard agrees (.pair .equivalence "(a|b+){2}" "(b+|a){2}") true none
+
+end RegexRel.Regression

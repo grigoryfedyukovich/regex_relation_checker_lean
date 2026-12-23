@@ -1,5 +1,31 @@
 # Proof guide
 
+## From pattern text to a result
+
+Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
+
+1. `parser_exact` projects the receipt to the earlier parser execution. `prepare_exact` proves the corresponding equality for preparation. Both equalities hold for arbitrary pattern strings, including parse failures.
+2. [`NestedOwnership.entry`](../RegexRel/SourceMatch/Trust/NestedOwnership.lean) strengthens this to existence for `text.utf8ByteSize < 2^64`. The returned frame carries `Parse.run cfg text`. Its event log agrees with the call tree, recorded calls and release slots are distinct, and the release order consists of the nested events followed by the outer drops.
+3. `NestedMatch.full_return` uses `Public.Domain` to obtain agreement with `Public.analyze` and the public result contract. The domain retains platform, parser, input, configuration, timing and graph-space assumptions. `returned_analysis` recovers the actual tree and well-formed graph behind a returned analysis.
+
+For instance, in `é[z-a]` the initial character uses two UTF-8 bytes. The reversed range covers bytes [3, 6). The error has to survive the class return and the outer parser cleanup. In contrast, `^(a|🦀){1,3}[^x]*$` reaches the worker under the Unicode configuration with sufficient resources. The final negated class accepts `é` in `🦀aé` and rules out the last character of `🦀ax`.
+
+### Checking the parser return sites
+
+[`LeafReachedParser.reached`](../RegexRel/SourceMatch/Trust/LeafReachedParser.lean) takes the ordinary parser certificate, a supplementary certificate for inlined MIR and the input width bound. It produces a single receipt that accounts for the parse result, ordered cleanup, each nested return site and the outer return. For a reached error propagation block, the certificate identifies the corresponding inlined operation and shows that it preserves the error payload. It also checks the success continuations for the expected `Try` calls.
+
+`LeafReachedParser.full_return` combines that receipt with the public Match result under `Public.Domain`. Both conclusions concern the same pattern and configuration. Establishing that the ordinary and inlined captures came from the intended Rust source and compiler remains an external check.
+
+## From two operands to a command
+
+[`NestedCommand.read_exact`](../RegexRel/SourceRelation/Checked/NestedCommand.lean) relates the executable reader to the earlier command semantics. [`NestedAnalysis.full_return`](../RegexRel/SourceRelation/Checked/NestedAnalysis.lean) handles Empty, Includes, Overlap and Equivalent. A failed frontend produces the same error for each caller. On successful preparation the theorem supplies a build, a search observation and a reply under its service assumptions.
+
+For example, the shortest word in both `(a|[b-d])c*` and `d{1,3}c` is `dc`. The second expression requires at least one `d` followed by `c`, and the first allows exactly one initial `d`. The overlap answer is YES. If both operands fail to parse, the first error takes precedence.
+
+[`NestedPublication.full_return`](../RegexRel/SourceRelation/Checked/NestedPublication.lean) assumes an admitted canonical launch, valid memory, a checked image and an in-range request. On a frontend error it uses the error timing observation to determine the diagnostic and the delivered part of the write. On success it requires construction room, a budget and compatible clock observations. It relates the ordinary reply to the process execution, typed witness and configured exit policy. The write outcome determines what the caller actually sees.
+
+The [API test](../test/Public.lean) traverses `NestedCommand.read`. It requires the operand reader, parser, builder and search calls and excludes shortcuts through the earlier planning or process functions. This dependency test complements the equality theorems.
+
 ## Compiler refusal
 
 [`CompilerRollback.refusal_exact`](../RegexRel/SourceMatch/Trust/CompilerRollback.lean) starts from a single observation about the compiler of a parsed tree. For a resource policy `p`, suppose
@@ -10,7 +36,7 @@ CompilerPrefix.run tree p = .error (.refused a why)
 
 The theorem identifies the state immediately before attempt `a`. The recorded operations are exactly the ones the policy admitted, in order. Each earlier attempt passed, `a` failed for reason `why`, and the automaton under construction satisfies `BuilderPrefix`. This is a statement about the partial graph. It makes no claim that the graph can already be used as a completed automaton.
 
-The difference from [`CompilerPrefix.run_refusal`](../RegexRel/SourceMatch/Trust/CompilerPrefix.lean) is the premise about completing the unrestricted traversal. The new proof dispenses with it. `for_tree_tracks` follows the state through compiler calls, and `Tracks.denied` recovers the prefix at the point of failure. Even if a later operation would be invalid, it cannot change which attempt was refused first.
+The difference from [`CompilerPrefix.run_refusal`](../RegexRel/SourceMatch/Trust/CompilerPrefix.lean) is the premise about completing the unrestricted traversal. The rollback proof dispenses with it. `for_tree_tracks` follows the state through compiler calls, and `Tracks.denied` recovers the prefix at the point of failure. Even if a later operation would be invalid, it cannot change which attempt was refused first.
 
 ## Witness validation
 
@@ -18,7 +44,7 @@ The difference from [`CompilerPrefix.run_refusal`](../RegexRel/SourceMatch/Trust
 
 Suppose the report claims membership and the independent replay says the input fails to match, or the reverse. Given the report branch certificate, a start time and a replay result, `mismatch_retains` proves that the original report is retained with the validation error. `mismatch_residual` follows that error into the [analyzer's return path](../RegexRel/SourceMatch/Trust/LeafAnalyzeValidation.lean). These theorems describe what happens if the two answers differ. They do not assert that a correct analyzer produces such a disagreement.
 
-## From a parser frame to a Match return
+## Earlier literal-frame results
 
 The following modules live under `RegexRel.SourceMatch.Trust`. A frame records the live values at a particular call or return. A receipt records the result alongside its cleanup events.
 
@@ -32,7 +58,7 @@ For example, `ab{2` reaches the end while reading a repetition. The syntax error
 
 [`FramePrefix.right_stop`](../RegexRel/SourceMatch/Trust/FramePrefix.lean) distinguishes a resource refusal from a syntax error. Suppose the left literal has already been admitted. If the right parse exceeds the remaining room, the failure records the right parsing phase, denied amount and retained left tree. If both payload checks pass but the right operand ends in `{2`, `right_syntax` returns the syntax diagnostic with the same retained left tree.
 
-[`FrameCommand.run_exact`](../RegexRel/SourceRelation/Checked/FrameCommand.lean) connects the more detailed operand parsing to the existing command semantics for the restricted inputs. The resource preflight is a separate result. Ordinary command planning still uses `JoinedCommand.plan`.
+[`FrameCommand.run_exact`](../RegexRel/SourceRelation/Checked/FrameCommand.lean) connects the more detailed operand parsing to the existing command semantics for the restricted inputs. The resource preflight is a separate result. This earlier route uses `JoinedCommand.plan`.
 
 ## Command publication and trust
 
@@ -117,4 +143,8 @@ After successful preparation, [`release_complete`](../RegexRel/RelationModel/Rel
 
 ## Source snapshot
 
-The 20 proof modules selected for this extension are byte-identical to their counterparts in `regexrel-4.1-github.zip` (SHA-256 `116674faf09e665510492ad9c22d2eb57d79050018070bbbd9390873f71c830b`). The previous 1,522 subject modules match the stage 39 source inventory. The [public import](../RegexRel.lean) and [API checks](../test/Public.lean) expose the selection. The archived sources and a Rust checkout are unnecessary for the Lean build.
+The 1,542 subject modules from `regexrel-4.1-selected-proofs.zip` (SHA-256 `ebc3b58c090bbf4c83d51e1354c7e21114a213fd426924b409697b48c28d21be`) are unchanged. The extension adds 78 modules with 392 public and 48 private explicit theorem or lemma declarations. The aggregate import selects the recursive parser and command proofs together with their dependencies.
+
+The proof sources and toolchain pins come from `RegexRel-4.1-Regenerated.tar.gz` (SHA-256 `59b25eddc9338de32a265c3ea83f1522121662a7be3b12f519ce2ce3b1ebf4e8`). The `Evidence` structure and the two theorems `reached` and `full_return` in `LeafReachedParser` come from the archive’s `recovery/recovered-c` copy. The archived Lean 4.37.1 replay predates this restoration. The [public checks](../test/Public.lean) retain the earlier checks and cover every new public theorem. Explicit declaration counts omit automatically generated lemmas. Audit and replay totals include generated entries and use different selection rules.
+
+The native cross-check compared 1,836 parser inputs under four policies with the pinned Rust crate. The 7,344 comparisons agreed on 1,220 successful parses, 2,260 syntax errors and 3,864 unsupported inputs. These finite tests supplement the Lean proofs. The research archive and Rust toolchain are unnecessary for building the library.
