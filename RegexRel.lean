@@ -1,5 +1,8 @@
 module
 
+public import RegexRel.GuardRelease
+public import RegexRel.SourceMatch.Trust.GuardProgram
+public import RegexRel.SourceRelation.Checked.GuardRelease
 public import RegexRel.Fix04Release
 
 public import RegexRel.SourceMatch.Fix04.Emission

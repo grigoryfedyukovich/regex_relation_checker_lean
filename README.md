@@ -39,6 +39,15 @@ lake env lean -j1 -s65536 test/Public.lean
 lake env lean -j1 -s65536 RegexRel/Audit.lean
 ```
 
+The research archive supplies the drivers and ledgers for the additional boundary and assumption checks.
+
+```sh
+lake env lean -j1 -s65536 test/Guards.lean
+lake env lean -j1 -s65536 test/Size.lean
+lake env lean -j1 -s65536 scripts/PlanAssumptions.lean
+lake env lean -j1 -s65536 --run scripts/Assumptions.lean
+```
+
 The [API test](test/Public.lean) checks exported declarations and traverses executable definitions to catch missing calls and unintended shortcuts. It also runs standalone examples for Unicode parsing, Match and all four relations. Two further examples check the journal at a class allocation boundary and one byte below it. The [axiom audit](RegexRel/Audit.lean) rejects project axioms and checks theorem dependencies against `propext`, `Classical.choice` and `Quot.sound`.
 
 To replay all project modules from external imports, use Python 3.9 or later after the build. The [driver](scripts/replay.py) checks module coverage and invokes the [kernel replay](scripts/Kernel.lean). Run it separately from other memory-intensive builds.
@@ -99,13 +108,15 @@ The allocation journal models a preflight check. Successful execution may evalua
 
 Full correspondence with the Rust implementation remains open.
 
-## Guarded entry points for pinned Rust
+## Resource guards for parsing, construction, and search
 
-The ten guarded theorems target a pinned debug build of Rust RegexRel 0.1.2 on x86-64 Linux, compiled with rustc 1.100.1 and `panic=abort`. The Rust source archive is an external input. The cap applies separately to each automaton and to search. See the [guarded theorem statements](RegexRel/Fix04Release.lean).
+The resource guards check nesting, state count, elapsed build time, and first refusal. The checked relation program accepts a shared compiler image. The Match and command entry points compute the guards and derive the arena layout. The worker receives the remaining deadline, and reports retain the caller's settings. See the [checked program](RegexRel/SourceMatch/Trust/GuardProgram.lean), [Match entry point](RegexRel/GuardRelease.lean), and [command entry point](RegexRel/SourceRelation/Checked/GuardRelease.lean).
 
-The reproduction materials record the source and compiler output hashes, repaired readers, remaining assumptions, and validation cases. They also explain how the decoder inventory was reconstructed from the available artifacts.
+The target is a Rust RegexRel 0.1.2 debug build on x86-64 Linux, compiled with rustc 1.100.1 and `panic=abort`. The same cap applies separately to each automaton and to search. The reproduction materials record the external source archive, compiler output hashes, and coverage of the 226 supplied reader entries and the expanded checks. See the [pinned Rust source](https://github.com/grigoryfedyukovich/regex_relation_checker/commit/71350b55d632d0b783973564747c9837ac717a00).
 
-The results retain the service assumptions of the reference theorems and assume the stated depth, size, and time bounds. Explicit refusal paths and discharge of the clock and resource assumptions remain open. Memory validity and sufficient native stack space remain external obligations. See the [guard conditions](RegexRel/SourceMatch/Guarded.lean).
+At 128 nested groups the grammar can have 516 pending phase frames. The returned syntax tree has a bound of 388. Native stack and allocator behavior remain external assumptions. See the [bounds and counterexample](RegexRel/SourceMatch/NestingParser.lean).
+
+The [guarded theorem statements](RegexRel/Fix04Release.lean) and the reference results use their respective image assumptions. A single-pass Match journal remains open. Full relation service correspondence and end-to-end publication remain open.
 
 ## License
 

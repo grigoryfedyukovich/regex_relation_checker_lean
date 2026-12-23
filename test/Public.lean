@@ -4573,3 +4573,40 @@ example (opts : RegexRel.SourceRelation.Publication.Options) (s : RegexRel.Match
   simp only [verdict, Bool.not_false, Bool.and_self, ↓reduceIte, sample_heading]
 
 end Fix04MarkerRegression
+
+/-! Stage 03. Check the definitions reached by execution separately from
+theorems about erasing the decoded programs. -/
+set_option maxHeartbeats 34000000 in
+run_cmd do
+  let env ← getEnv
+  check env ``GuardProgram.answer
+    [``GuardProgram.execute,``NestingScan.Program.run,``SizeCheck.Program.run,``BuildGuard.Program.remaining,
+     ``BuildGuard.Program.report,``RegexAbsenceCertificate.prepare,``RelationModel.evaluate]
+    [``Guarded.execute,``Guarded.prepare,``RelationModel.release]
+  check env ``Guarded.answer
+    [``Guarded.parse,``Guarded.prepare,``Nesting.scan,``RegexRel.SourceMatch.Size.required,
+     ``Guarded.remaining,``Guarded.reportOf,``RelationModel.evaluate]
+    [``RelationModel.release]
+  check env ``GuardRelease.analyze
+    [``Guarded.prepare,``BlockCommand.build,``GuardRelease.resume,``AnalysisSearch.observe,``AnalysisSearch.finish]
+    [``NestedCommand.analysis]
+  check env ``GuardRelease.run
+    [``Guarded.prepare,``NestedPlanning.choose,``GuardRelease.resume,``AnalysisSearch.observe,
+     ``AnalysisSearch.finish,``CanonicalRender.frame,``Emit.play]
+    [``NestedCommand.analysis]
+
+#check RegexRel.SourceMatch.Nesting.grammar_depth_388_counterexample
+#check RegexRel.SourceMatch.Nesting.grammar_call_depth
+#check RegexRel.SourceMatch.Nesting.guarded_ast_depth
+#check RegexRel.SourceMatch.Trust.GuardProgram.execute_eq
+#check RegexRel.SourceMatch.Trust.GuardProgram.refusal_first
+#check RegexRel.SourceMatch.Trust.GuardProgram.decision
+#check RegexRel.MatchRelG3Admitted.match_release_complete_guarded
+#check RegexRel.SourceMatch.Trust.NestedOwnership.entry_guarded
+#check RegexRel.SourceMatch.Trust.NestedMatch.full_return_guarded
+#check RegexRel.SourceMatch.Trust.LeafReachedParser.full_return_guarded
+#check RegexRel.SourceRelation.Checked.NestedAnalysis.full_return_guarded
+#check RegexRel.SourceRelation.Checked.NestedPublication.full_return_guarded
+#check RegexRel.SourceMatch.Trust.JournalMatch.outcome_guarded
+#check RegexRel.SourceMatch.Trust.OnlinePair.right_refusal_guarded
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.right_builder_refusal_guarded
