@@ -499,8 +499,17 @@ public import RegexRel.SourceRelation.Checked.SharedFrontend
 public import RegexRel.SourceRelation.Checked.TextEntry
 public import RegexRel.SourceRelation.Checked.TextPreparation
 
--- Flat literal frontend and decoded ownership transfers
-public import RegexRel.SourceMatch.Trust.FrameMatch
+-- Compiler refusal and the state left by the accepted operations
+public import RegexRel.SourceMatch.Trust.CompilerRollback
+
+-- Witness validation and analyzer returns
+public import RegexRel.SourceMatch.Trust.LeafWitnessValidation
+
+-- Parser cleanup and ownership
 public import RegexRel.SourceMatch.Trust.FrameOwnership
-public import RegexRel.SourceRelation.Checked.FrameCommand
+
+-- Forward Match, first denied charge and retained operands
 public import RegexRel.SourceMatch.Trust.FramePrefix
+
+-- Relation analysis and publication
+public import RegexRel.SourceRelation.Checked.FrameCommand

@@ -1,56 +1,120 @@
 # Proof guide
 
-Use `import RegexRel` for the public library. [Public.lean](../test/Public.lean) gives the qualified names of the exported declarations. Start with the relevant result below and follow its imports to the implementation and supporting lemmas.
+## Compiler refusal
 
-## Language and compilation
+[`CompilerRollback.refusal_exact`](../RegexRel/SourceMatch/Trust/CompilerRollback.lean) starts from a single observation about the compiler of a parsed tree. For a resource policy `p`, suppose
 
-[Core](../RegexRel/Core.lean) defines the regex denotation, parameterized by the character-class test. [Thompson matching](../RegexRel/ThompsonMatching.lean) connects NFA execution to that denotation and proves agreement with Brzozowski and Antimirov matching on every word. [Algorithm agreement](../RegexRel/AlgorithmAgreement.lean) carries the result into finite search.
+```lean
+CompilerPrefix.run tree p = .error (.refused a why)
+```
 
-[Source language](../RegexRel/RegexSourceLanguage.lean) gives patterns their independent meaning. [Parser completeness](../RegexRel/RustParserComplete.lean) characterizes admission and rejection in the formal parser model. [Parsed dispatch](../RegexRel/RustParsedMatchRouteContract.lean) links normalization, compilation, and worker selection. The source-capture proofs below have additional premises about the interpretation of the pinned Rust implementation.
+The theorem identifies the state immediately before attempt `a`. The recorded operations are exactly the ones the policy admitted, in order. Each earlier attempt passed, `a` failed for reason `why`, and the automaton under construction satisfies `BuilderPrefix`. This is a statement about the partial graph. It makes no claim that the graph can already be used as a completed automaton.
 
-## Bounded whole-string Match
+The difference from [`CompilerPrefix.run_refusal`](../RegexRel/SourceMatch/Trust/CompilerPrefix.lean) is the premise about completing the unrestricted traversal. The new proof dispenses with it. `for_tree_tracks` follows the state through compiler calls, and `Tracks.denied` recovers the prefix at the point of failure. Even if a later operation would be invalid, it cannot change which attempt was refused first.
 
-[Configuration](../RegexRel/MatchConfig.lean) resolves a typed request. [Orientation](../RegexRel/MatchOrient.lean) relates the chosen direction to the original subject. [Arena accounting](../RegexRel/MatchArena.lean) models graph space as logical slots, and [clock observations](../RegexRel/MatchSource.lean) qualify the timed execution.
+## Witness validation
 
-| Question | Start with |
-|---|---|
-| What happens for every typed request, including startup and admission errors? | [`MatchRelG3Endpoint.match_release_all`](../RegexRel/MatchRelG3Endpoint.lean) |
-| When is an admitted verdict definitive and correct? | [`MatchRelG3Admitted.match_release_complete`](../RegexRel/MatchRelG3Admitted.lean) |
-| Do two definitive runs agree under the same pattern, subject, and policy? | [`MatchRelG3.released_definitive_pair`](../RegexRel/MatchRelG3Agreement.lean) |
-| What resources suffice for a decision and publication? | [`MatchRelG3Guarantee.source_decides`](../RegexRel/MatchRelG3Guarantee.lean) |
+[`LeafWitnessValidation.validate_exact`](../RegexRel/SourceMatch/Trust/LeafWitnessValidation.lean) projects the detailed execution record to the existing validator's result. `analyze_exact` lifts that equality to the forward analyzer for a supplied graph and input. It requires a [`ForwardMatch.Certificate`](../RegexRel/SourceMatch/Trust/ForwardMatch.lean) for the input files. The pattern need not belong to the literal family.
 
-The exact `Fit` condition counts the distinct keys of the ideal execution, including the initial key, and requires each needed clock poll to arrive strictly before the deadline. A reused key consumes no new slot. A timely transition may still be refused when there is no slot for its new key. A late poll prevents that transition. With successful startup and admission, adequate graph space, and representable timing fields, a cap of at least the subject's scalar length plus one and timely polls at all subject positions suffice. The exact condition can use fewer slots and polls.
+Suppose the report claims membership and the independent replay says the input fails to match, or the reverse. Given the report branch certificate, a start time and a replay result, `mismatch_retains` proves that the original report is retained with the validation error. `mismatch_residual` follows that error into the [analyzer's return path](../RegexRel/SourceMatch/Trust/LeafAnalyzeValidation.lean). These theorems describe what happens if the two answers differ. They do not assert that a correct analyzer produces such a disagreement.
 
-For pattern `a` and subject `ba`, either derivative worker can stop at a dead residual on the first character. It returns NO with a timely poll and two slots. With one slot it returns UNKNOWN at insertion, and with a late first poll it returns UNKNOWN before stepping. See the [literal controls](../RegexRel/MatchRelE2LiteralControls.lean). The NFA worker may continue through an empty subset. [Report validation](../RegexRel/MatchReport.lean) checks definite claims using independent NFA replay.
+## From a parser frame to a Match return
 
-## Language relations and witnesses
+The following modules live under `RegexRel.SourceMatch.Trust`. A frame records the live values at a particular call or return. A receipt records the result alongside its cleanup events.
 
-[The typed endpoint](../RegexRel/RelationModel/Endpoint.lean) distinguishes admission, operand-side errors, graph refusal, and timed search. [Release completeness](../RegexRel/RelationModel/Release.lean) gives YES when the requested proposition holds and the ideal search fits, NO when it fails and the search fits, and UNKNOWN when the search exceeds its state or clock limit.
+1. [`RecursiveFrames.reached`](../RegexRel/SourceMatch/Trust/RecursiveFrames.lean) starts from nonempty lowercase ASCII text `s` or the same text with the two extra characters `{2`. The UTF-8 byte length must be below 2⁶⁴. [`FrameOwnership.cleanup`](../RegexRel/SourceMatch/Trust/FrameOwnership.lean) identifies the releases, and [`FrameHistory.events`](../RegexRel/SourceMatch/Trust/FrameHistory.lean) projects the execution to the earlier event history.
+2. [`FrameMatch.full_return`](../RegexRel/SourceMatch/Trust/FrameMatch.lean) equates the execution with `Public.analyze` and proves its result contract. It requires the file certificate, this pattern family and `Public.Domain`, including bounds for slices, expression vectors, construction space and the request configuration.
+3. [`LiveBudget.first_stop`](../RegexRel/SourceMatch/Trust/LiveBudget.lean) identifies the paid prefix and the first denied payload charge. [`FramePrefix.run_exact`](../RegexRel/SourceMatch/Trust/FramePrefix.lean) compares parser and compiler preflight with the earlier frontend, including the phase and retained owners.
 
-| Command | Proposition | Witness when the search finds one |
+For example, `ab{2` reaches the end while reading a repetition. The syntax error covers bytes [2, 4). Cleanup releases the live repeat base, the vector containing the earlier child, the alternative seed and the cursor, in that order. `FrameMatch.malformed` proves that this return carries the diagnostic without invoking a timed worker.
+
+### Two operands and a limited budget
+
+[`FramePrefix.right_stop`](../RegexRel/SourceMatch/Trust/FramePrefix.lean) distinguishes a resource refusal from a syntax error. Suppose the left literal has already been admitted. If the right parse exceeds the remaining room, the failure records the right parsing phase, denied amount and retained left tree. If both payload checks pass but the right operand ends in `{2`, `right_syntax` returns the syntax diagnostic with the same retained left tree.
+
+[`FrameCommand.run_exact`](../RegexRel/SourceRelation/Checked/FrameCommand.lean) connects the more detailed operand parsing to the existing command semantics for the restricted inputs. The resource preflight is a separate result. Ordinary command planning still uses `JoinedCommand.plan`.
+
+## Command publication and trust
+
+[`BlockCommand.published`](../RegexRel/SourceRelation/Checked/BlockCommand.lean) covers admitted canonical launches for the ASCII forward Automata/Automata route. [`FrameCommand.published`](../RegexRel/SourceRelation/Checked/FrameCommand.lean) uses the restricted frame family for each operand. These results require a valid memory service, successful planning, appropriate clocks and delivery of the selected write. [`JoinedCommand.complete`](../RegexRel/SourceRelation/Checked/JoinedCommand.lean) also classifies interrupted writes.
+
+The original compact formatter can overwrite the literal `__REGEXREL_TIMING_LINE__` inside a witness. For example, Empty on that literal has a NO answer with the literal itself as witness. Timing substitution can change the displayed word. The guarded formatter has a separate contract. Equality with the modeled output of the original formatter alone cannot guarantee recovery of the typed witness.
+
+The source proofs refer to [Rust revision `23d3cd08`](https://github.com/grigoryfedyukovich/regex_relation_checker/tree/23d3cd08c6a346771c76a879b63e042841ee2a4c). They assume the specified connection between source and MIR, machine and library behavior, clocks and I/O. Logical payload charges do not establish physical peak memory, allocation success or native unwinding behavior. The Lean checks run independently of a native Rust build.
+
+## Regex semantics and matching
+
+Start with the denotation in [Core](../RegexRel/Core.lean). Character classes are interpreted by a supplied test. [Thompson matching](../RegexRel/ThompsonMatching.lean) connects an automaton to this language and proves equality with Brzozowski and Antimirov matching on every word. [Algorithm agreement](../RegexRel/AlgorithmAgreement.lean) uses these results for finite search.
+
+Import `RegexRel` to use the public declarations.
+
+## Parsing and compilation
+
+[Source language](../RegexRel/RegexSourceLanguage.lean) supplies the independent meaning of patterns. [Parser completeness](../RegexRel/RustParserComplete.lean) characterizes admission and rejection. [Parsed dispatch](../RegexRel/RustParsedMatchRouteContract.lean) distinguishes worker selection from the outcome of a definitive call.
+
+The normalization and search developments are imported by this dispatch contract. Modules with a `Rust` prefix are formal models in Lean.
+
+## Timed NFA execution and diagnostics
+
+The [timed loop](../RegexRel/Outer.lean) supplies the engine used by the [JSON](../RegexRel/MatchJSON.lean) and [CLI](../RegexRel/MatchCLI.lean) models. The [parser diagnostics contract](../RegexRel/ParserSites.lean) relates faults and successful parses to the modeled output. These intermediate contracts have explicit image, catalog and resource premises.
+
+Each subject module contains the definitions and lemmas for that development. Follow the imports of the linked contract for its mathematical prerequisites.
+
+## Reports and independent validation
+
+[Text](../RegexRel/MatchText.lean), [byte output](../RegexRel/MatchBytes.lean) and [line structure](../RegexRel/MatchLines.lean) describe successive views of a report. The [validator](../RegexRel/MatchReport.lean) reasons about independent NFA replay. The [report contract](../RegexRel/MatchReport.lean) connects the output to the analysis, including rejection paths.
+
+## Configuration, orientation and resource limits
+
+[Configuration](../RegexRel/MatchConfig.lean) resolves a typed request. [Orientation](../RegexRel/MatchOrient.lean) relates the selected direction to the original subject. [Arena accounting](../RegexRel/MatchArena.lean) treats graph space as logical state and edge slots. [Clock observations](../RegexRel/MatchSource.lean) connect the timed semantics to an explicitly qualified input.
+
+A state that occurs twice reuses its slot. A refused insertion can still cost a transition. A late poll prevents that transition entirely.
+
+## Exact completion and agreement
+
+[Worker completeness](../RegexRel/MatchRelG1Complete.lean) covers the NFA, Brzozowski and Antimirov workers in forward, reversed and automatic mode. [Process completeness](../RegexRel/MatchRelG2Complete.lean) carries the result into publication. [Pair agreement](../RegexRel/MatchRelG3Agreement.lean) compares definitive runs. Each run can have a different resource profile.
+
+### Why a dead residual matters
+
+For pattern `a` and subject `ba`, either residual worker reaches a new dead state on `b`. The [three outcomes proof](../RegexRel/MatchRelE2LiteralControls.lean) checks the following cases.
+
+| First poll | State cap | Result | Transitions |
+|---|---:|---|---:|
+| Timely | 2 | NO | 1 |
+| Timely | 1 | UNKNOWN because the new key cannot be stored | 1 |
+| Late | 1 | UNKNOWN because the deadline expired | 0 |
+
+The initial key occupies one slot. The second letter needs no poll in this example. Compare the [NFA first-failure cases](../RegexRel/MatchRelE1MixedControls.lean), where the worker can continue through an empty subset.
+
+## Array implementations and captured operations
+
+[Execution](../RegexRel/MatchRelG3Execution.lean) connects modeled parser, graph and worker calls. [Measured analysis](../RegexRel/MatchRelG3Measured.lean) carries the observations through report construction. [Array lookup](../RegexRel/MatchRelG3LookupArrays.lean) uses the same bisection operation for timed NFA matching and validation.
+
+Some Lean files contain data derived from selected compiler operations. Proofs about these values depend on the stated decoding, call and storage contracts. The source extraction tools and native experiments belong to the separate validation archive.
+
+## Public Match and sufficient bounds
+
+[All typed requests](../RegexRel/MatchRelG3Endpoint.lean) covers startup and analysis outcomes. [Admitted requests](../RegexRel/MatchRelG3Admitted.lean) gives the independent `Fit` and `Member` predicates, validation bit, witness and verdict. [Publication](../RegexRel/MatchRelG3Guarantee.lean) strengthens the publication guarantee using a [duration bound](../RegexRel/MatchRelG3TimeEnvelope.lean).
+
+For a sufficient decision rule, see `source_decides`. It assumes successful typed startup, text admission, [enough graph space](../RegexRel/MatchRelC2InputPatternSlots.lean), a state cap of at least the subject length plus one, timely observations at every subject position and representable durations. The exact rule can succeed with fewer slots and polls.
+
+The [file service examples](../RegexRel/MatchRelG3CliFileMatrix.lean) exercise configuration precedence. The [raw NFA convenience API](../RegexRel/MatchRelG3RawApiCompletion.lean) has a separate contract. Its [zero-limit examples](../RegexRel/MatchRelG3RawApiControls.lean) explain why validated CLI assumptions matter.
+
+## Relations and canonical witnesses
+
+[The relation endpoint](../RegexRel/RelationModel/Endpoint.lean) reads the original pattern or pair of patterns. The model distinguishes operand errors, construction refusal and search exhaustion. A zero cap produces a state-limit result at this boundary. The ordinary command requires positive capacity.
+
+After successful preparation, [`release_complete`](../RegexRel/RelationModel/Release.lean) characterizes a definitive answer by the resources needed for the ideal traversal. [`certificate_iff`](../RegexRel/RelationModel/Certificates.lean) identifies the returned word and its tag. Words are ordered by length, then lexicographically by Unicode scalar value. An empty word differs from an absent witness.
+
+| Command | YES means | If the search finds a witness |
 |---|---|---|
-| Empty | The language is empty | An accepted word, yielding NO |
-| Includes | The left language is a subset of the right | A left-only word, yielding NO |
-| Overlap | The languages have a common word | A common word, yielding YES |
-| Equivalent | The languages are equal | A word accepted on exactly one side, yielding NO with its direction |
+| Empty | The language is empty | The least accepted word gives NO |
+| Includes | The left language is a subset of the right | The least word in the left language alone gives NO |
+| Overlap | The intersection is nonempty | The least common word gives YES |
+| Equivalent | The languages are equal | The least word in the symmetric difference gives NO, with its side |
 
-[Witness certificates](../RegexRel/RelationModel/Certificates.lean) characterize the decoded witness and tag. The selected word is shortest first, then lexicographically least by Unicode scalar value. An empty witness is distinct from an absent witness. [Admission and finite bounds](../RegexRel/RelationModel/Admission.lean) give sufficient resources from the original text. For graph sizes `n` and `m`, the subset key bound is 2ⁿ for a unary search and 2ⁿ × 2ᵐ for a product search. Each also needs timely polls.
+[`Admission.decide_from_text`](../RegexRel/RelationModel/Admission.lean) supplies a finite decision bound under the parsing, policy and graph assumptions. The subset-product bound can be exponential in graph size. A subject-length bound for Match would be insufficient here.
 
-## Correspondence with pinned Rust
+## Source snapshot
 
-The reference source is the [Rust revision `23d3cd08`](https://github.com/grigoryfedyukovich/regex_relation_checker/tree/23d3cd08c6a346771c76a879b63e042841ee2a4c). The source layer admits selected printed MIR and gives executable interpretations of the captured operations.
-
-| Boundary | Start with |
-|---|---|
-| Timed NFA and independent validation | [`timed_nfa_source_iff`](../RegexRel/SourceMatch/NfaResult.lean) and the [NFA resource profile](../RegexRel/SourceMatch/NfaProfile.lean) |
-| Raw Match API and configured built-in routes | [`analyze_match_source_complete`](../RegexRel/SourceMatch/Public.lean) and [`builtin_analysis_source_complete`](../RegexRel/SourceMatch/Builtin.lean) |
-| Ordinary Match CLI from configuration to publication | [`match_process_source_complete`](../RegexRel/SourceMatch/PublishTotal.lean), [`match_process_source_iff` and `match_source_decides`](../RegexRel/SourceMatch/PublishQualified.lean) |
-| Canonical forward relation CLI | [Checked entry](../RegexRel/SourceRelation/Checked/CanonicalEntry.lean), [clock schedule](../RegexRel/SourceRelation/Checked/CommandSchedule.lean), and [`BlockCommand.published`](../RegexRel/SourceRelation/Checked/BlockCommand.lean) |
-
-For the restricted parser family, [recursive frames](../RegexRel/SourceMatch/Trust/RecursiveFrames.lean) derive parser execution and exit from the original text. [Ownership](../RegexRel/SourceMatch/Trust/FrameOwnership.lean) and [history](../RegexRel/SourceMatch/Trust/FrameHistory.lean) record the ordered releases. [Live byte accounting](../RegexRel/SourceMatch/Trust/LiveBudget.lean) checks each payload request and derives the first refusal. [`FrameMatch.full_return`](../RegexRel/SourceMatch/Trust/FrameMatch.lean) connects these steps to the complete forward result under its capture certificate and resource domain. For example, `ab{2` yields an unterminated-repetition diagnostic at byte interval `[2, 4)` before graph construction. General parser coverage, including group, escape, character-class, and successful repetition paths, remains open for this frame theorem.
-
-The interpretation assumes faithful compiler lowering, the specified library and argument-decoding contracts, valid memory and sufficient native allocation, and compatible phase clocks. Graph and payload bounds describe the modeled requests. The publication results depend on their output-service contracts. [Sink receipts](../RegexRel/SourceMatch/PublishSinks.lean) distinguish delivered bytes from short or aborting writes. [`marker_collision`](../RegexRel/SourceMatch/TextOutChecks.lean) proves that compact output can conflate distinct subjects when the pinned formatter replaces a literal timing marker. [JSON recovery](../RegexRel/SourceMatch/JsonOutBinding.lean) recovers the decision-bearing reply given the header length, backend, and orientation.
-
-## Checking the development
-
-Follow the [build and check commands](../README.md#build-and-check). [Audit.lean](../RegexRel/Audit.lean) checks transitive theorem dependencies against `propext`, `Classical.choice`, and `Quot.sound`. The [replay driver](../scripts/replay.py) checks that every project module is reachable from the audit and corresponds to a built object. It passes the external roots and the project order to [Kernel.lean](../scripts/Kernel.lean), which replays project declarations into the kernel from the external environment.
+The 20 proof modules selected for this extension are byte-identical to their counterparts in `regexrel-4.1-github.zip` (SHA-256 `116674faf09e665510492ad9c22d2eb57d79050018070bbbd9390873f71c830b`). The previous 1,522 subject modules match the stage 39 source inventory. The [public import](../RegexRel.lean) and [API checks](../test/Public.lean) expose the selection. The archived sources and a Rust checkout are unnecessary for the Lean build.
