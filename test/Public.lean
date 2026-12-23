@@ -4187,6 +4187,224 @@ import Lean.Util.FoldConsts
 #check RegexRel.SourceRelation.Checked.NestedPublication.linked
 #check RegexRel.SourceRelation.Checked.NestedPublication.full_return
 
+-- Resource checks and retained parser state
+#check RegexRel.SourceMatch.Trust.ClassLive.reference_scan
+#check RegexRel.SourceMatch.Trust.ClassLive.class_exact
+#check RegexRel.SourceMatch.Trust.ClassLive.represents
+#check RegexRel.SourceMatch.Trust.ClassLiveOperands.limited_result
+#check RegexRel.SourceMatch.Trust.ClassLiveOperands.union_result
+#check RegexRel.SourceMatch.Trust.ClassLiveOperands.unusable_cut_absent
+#check RegexRel.SourceMatch.Trust.ClassLiveOperands.unusable_never_refused
+#check RegexRel.SourceMatch.Trust.ClassLiveOperands.lower_exact
+#check RegexRel.SourceMatch.Trust.ClassLiveOperands.normal_operand
+#check RegexRel.SourceMatch.Trust.ClassLiveOperands.removed_shorthand
+#check RegexRel.SourceMatch.Trust.ClassLiveOperands.unusable_denied
+#check RegexRel.SourceMatch.Trust.ClassLivePublication.domain_rows
+#check RegexRel.SourceMatch.Trust.ClassLivePublication.domain_fits
+#check RegexRel.SourceMatch.Trust.ClassLivePublication.rows_exact
+#check RegexRel.SourceMatch.Trust.ClassLivePublication.finish_reversed_exact
+#check RegexRel.SourceMatch.Trust.ClassLivePublication.finish_exact
+#check RegexRel.SourceMatch.Trust.ClassLivePublicationLoop.write_append
+#check RegexRel.SourceMatch.Trust.ClassLivePublicationLoop.write_count
+#check RegexRel.SourceMatch.Trust.ClassLivePublicationLoop.overlap_exact
+#check RegexRel.SourceMatch.Trust.ClassLivePublicationLoop.remove_scan_exact
+#check RegexRel.SourceMatch.Trust.ClassLivePublicationLoop.subtract_exact
+#check RegexRel.SourceMatch.Trust.ClassLivePublicationRun.global_pushes
+#check RegexRel.SourceMatch.Trust.ClassLivePublicationRun.local_pushes
+#check RegexRel.SourceMatch.Trust.ClassLivePublicationRun.handoff_known
+#check RegexRel.SourceMatch.Trust.ClassLivePublicationRun.global_finish
+#check RegexRel.SourceMatch.Trust.ClassLivePublicationRun.local_finish
+#check RegexRel.SourceMatch.Trust.ClassLivePublicationRun.scan_ready
+#check RegexRel.SourceMatch.Trust.ClassLivePublicationRun.global_exact
+#check RegexRel.SourceMatch.Trust.ClassLivePublicationRun.site_exact
+#check RegexRel.SourceMatch.Trust.ClassLivePublicationRun.represents
+#check RegexRel.SourceMatch.Trust.ClassLiveReceipt.follow_append
+#check RegexRel.SourceMatch.Trust.ClassLiveReceipt.bind_prepend
+#check RegexRel.SourceMatch.Trust.ClassLiveReceipt.issue_bind
+#check RegexRel.SourceMatch.Trust.ClassLiveReceipt.follow_bind
+#check RegexRel.SourceMatch.Trust.ClassLiveReceipt.follow_find
+#check RegexRel.SourceMatch.Trust.ClassLiveReceipt.follow_refusal
+#check RegexRel.SourceMatch.Trust.ClassLiveReceipt.follow_admission
+#check RegexRel.SourceMatch.Trust.ClassLiveRows.select_typed
+#check RegexRel.SourceMatch.Trust.ClassLiveRows.walk_meters
+#check RegexRel.SourceMatch.Trust.ClassLiveSiteCuts.push_cuts
+#check RegexRel.SourceMatch.Trust.ClassLiveSiteCuts.publish_cuts
+#check RegexRel.SourceMatch.Trust.ClassLiveSiteCuts.prefix_cuts
+#check RegexRel.SourceMatch.Trust.ClassLiveSiteCuts.step_at
+#check RegexRel.SourceMatch.Trust.ClassLiveSiteCuts.meter_at
+#check RegexRel.SourceMatch.Trust.ClassLiveSites.reference_cuts
+#check RegexRel.SourceMatch.Trust.ClassLiveSites.run_exact
+#check RegexRel.SourceMatch.Trust.ClassLiveSlots.operand_bound
+#check RegexRel.SourceMatch.Trust.ClassLiveSlots.endpoint_bound
+#check RegexRel.SourceMatch.Trust.ClassLiveSlots.frame_fits
+#check RegexRel.SourceMatch.Trust.ClassLoopFuel.walk_extra
+#check RegexRel.SourceMatch.Trust.ClassLoopFuel.scan_exact
+#check RegexRel.SourceMatch.Trust.OnlineDepth.successful
+#check RegexRel.SourceMatch.Trust.OnlineDepth.after_reached
+#check RegexRel.SourceMatch.Trust.OnlineDepth.charge_result
+#check RegexRel.SourceMatch.Trust.OnlineDepth.layer_depth
+#check RegexRel.SourceMatch.Trust.OnlineDepth.no_cutoff
+#check RegexRel.SourceMatch.Trust.OnlineMatch.admitted
+#check RegexRel.SourceMatch.Trust.OnlineMatch.full_return
+#check RegexRel.SourceMatch.Trust.OnlineMatch.first_stop
+#check RegexRel.SourceMatch.Trust.OnlineMatch.requests
+#check RegexRel.SourceMatch.Trust.OnlineOwners.weaken
+#check RegexRel.SourceMatch.Trust.OnlineOwners.no_requests
+#check RegexRel.SourceMatch.Trust.OnlineOwners.refused
+#check RegexRel.SourceMatch.Trust.OnlineOwners.prepended
+#check RegexRel.SourceMatch.Trust.OnlineOwners.issued
+#check RegexRel.SourceMatch.Trust.OnlineOwners.chained
+#check RegexRel.SourceMatch.Trust.OnlineOwners.after_requests
+#check RegexRel.SourceMatch.Trust.OnlineOwners.cursor_enter
+#check RegexRel.SourceMatch.Trust.OnlineOwners.Context.extend
+#check RegexRel.SourceMatch.Trust.OnlineOwners.contextual
+#check RegexRel.SourceMatch.Trust.OnlineOwners.context_charge
+#check RegexRel.SourceMatch.Trust.OnlineOwners.context_done
+#check RegexRel.SourceMatch.Trust.OnlineOwners.context_observe
+#check RegexRel.SourceMatch.Trust.OnlineOwnersClass.publication_request
+#check RegexRel.SourceMatch.Trust.OnlineOwnersClass.publication_pushes
+#check RegexRel.SourceMatch.Trust.OnlineOwnersClass.publication_owners
+#check RegexRel.SourceMatch.Trust.OnlineOwnersClass.end_owners
+#check RegexRel.SourceMatch.Trust.OnlineOwnersClass.handoff_owners
+#check RegexRel.SourceMatch.Trust.OnlineOwnersClass.finish_owners
+#check RegexRel.SourceMatch.Trust.OnlineOwnersClass.classCharge_ordinary
+#check RegexRel.SourceMatch.Trust.OnlineOwnersClass.classCharge_shape
+#check RegexRel.SourceMatch.Trust.OnlineOwnersClass.export_owners
+#check RegexRel.SourceMatch.Trust.OnlineOwnersClass.receipts_owners
+#check RegexRel.SourceMatch.Trust.OnlineOwnersClass.finish_requests
+#check RegexRel.SourceMatch.Trust.OnlineOwnersClass.class_requests
+#check RegexRel.SourceMatch.Trust.OnlineOwnersClass.class_owners
+#check RegexRel.SourceMatch.Trust.OnlineOwnersClass.class_sites
+#check RegexRel.SourceMatch.Trust.OnlineOwnersParser.layer_owners
+#check RegexRel.SourceMatch.Trust.OnlineOwnersParser.run_owners
+#check RegexRel.SourceMatch.Trust.OnlineOwnersParser.run_totals
+#check RegexRel.SourceMatch.Trust.OnlineParser.plan_exact
+#check RegexRel.SourceMatch.Trust.OnlineParser.models
+#check RegexRel.SourceMatch.Trust.OnlineParser.projection
+#check RegexRel.SourceMatch.Trust.OnlineParser.admitted
+#check RegexRel.SourceMatch.Trust.OnlineParser.first_stop
+#check RegexRel.SourceMatch.Trust.OnlineParser.declined_iff
+#check RegexRel.SourceMatch.Trust.ScopedFrames.initial
+#check RegexRel.SourceMatch.Trust.ScopedFrames.arm_write
+#check RegexRel.SourceMatch.Trust.ScopedFrames.seed_then_arm
+#check RegexRel.SourceMatch.Trust.ScopedFrames.memberCall_exact
+#check RegexRel.SourceMatch.Trust.ScopedFrames.memberCall_stop
+#check RegexRel.SourceMatch.Trust.ScopedClass.scan_exact
+#check RegexRel.SourceMatch.Trust.ScopedClass.run_exact
+#check RegexRel.SourceMatch.Trust.ScopedClass.first_refusal
+#check RegexRel.SourceMatch.Trust.ScopedClass.admitted_attempt
+#check RegexRel.SourceMatch.Trust.ScopedClass.admitted_returns
+#check RegexRel.SourceMatch.Trust.ScopedFrames.concatSlot_exact
+#check RegexRel.SourceMatch.Trust.ScopedFrames.concat_write
+#check RegexRel.SourceMatch.Trust.ScopedFrames.concat_preserves
+#check RegexRel.SourceMatch.Trust.ScopedFrames.concat_stopped
+#check RegexRel.SourceMatch.Trust.ScopedFrames.step_exact
+#check RegexRel.SourceMatch.Trust.ScopedFrames.reserve_exact
+#check RegexRel.SourceMatch.Trust.ScopedFrames.spec_bind
+#check RegexRel.SourceMatch.Trust.ScopedFrames.grammar_exact
+#check RegexRel.SourceMatch.Trust.ScopedMatch.enter_exact
+#check RegexRel.SourceMatch.Trust.ScopedMatch.admitted
+#check RegexRel.SourceMatch.Trust.ScopedMatch.run_exact
+#check RegexRel.SourceMatch.Trust.ScopedMatch.full_return
+#check RegexRel.SourceMatch.Trust.ScopedMatch.first_stop
+#check RegexRel.SourceMatch.Trust.ScopedProjection.handler_projects
+#check RegexRel.SourceMatch.Trust.ScopedProjection.outputs
+#check RegexRel.SourceMatch.Trust.ScopedProjection.concat_progress
+#check RegexRel.SourceMatch.Trust.ScopedProjection.repeat_progress
+#check RegexRel.SourceMatch.Trust.ScopedFrames.repeatBox_exact
+#check RegexRel.SourceMatch.Trust.ScopedFrames.repeatBox_failed
+#check RegexRel.SourceMatch.Trust.ScopedFrames.repeatBox_paid
+#check RegexRel.SourceMatch.Trust.SiteAtom.class_marker
+#check RegexRel.SourceMatch.Trust.SiteAtom.reserve_exact
+#check RegexRel.SourceMatch.Trust.SiteAtom.denied
+#check RegexRel.SourceMatch.Trust.SiteAtom.atom_transfer
+#check RegexRel.SourceMatch.Trust.SiteAtom.atom_failure
+#check RegexRel.SourceMatch.Trust.SiteAtom.replacement
+#check RegexRel.SourceMatch.Trust.SiteGrammar.chain
+#check RegexRel.SourceMatch.Trust.SiteGrammar.nested_refusal
+#check RegexRel.SourceMatch.Trust.SiteGrammar.paid_prefix
+#check RegexRel.SourceMatch.Trust.SiteGrammar.source
+#check RegexRel.SourceMatch.Trust.SiteMatch.refusal
+#check RegexRel.SourceMatch.Trust.SiteSteps.Env.walk_exact
+#check RegexRel.SourceMatch.Trust.SiteSteps.enter_exact
+#check RegexRel.SourceMatch.Trust.SiteSteps.run_exact
+#check RegexRel.SourceMatch.Trust.SiteVectors.marker_cost
+#check RegexRel.SourceMatch.Trust.SiteVectors.push_exact
+#check RegexRel.SourceMatch.Trust.SiteVectors.refused
+#check RegexRel.SourceMatch.Trust.SiteVectors.admitted
+
+-- Operand order and compiler rollback
+#check RegexRel.SourceMatch.Trust.OnlinePair.call_exact
+#check RegexRel.SourceMatch.Trust.OnlinePair.run_exact
+#check RegexRel.SourceMatch.Trust.OnlinePair.both_graphs
+#check RegexRel.SourceMatch.Trust.OnlinePair.left_first
+#check RegexRel.SourceMatch.Trust.OnlinePair.right_refusal
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.rollback_exact
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.rollback_slots
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.unwind_complete
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.call_error_owners
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.unwind_compiler
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.build_result
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.result_exact
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.reference_exact
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.call_width
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.original_success
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.call_source_error
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.left_source_error
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.right_source_error
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.original_pair
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.left_builder_failure
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.right_builder_failure
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.builder_arguments
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.builder_caller_drops
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.left_return
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.right_return
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.right_builder_caller_drops
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.rollback_prefix
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.refused_cut
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.left_builder_refusal
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.right_builder_refusal
+
+-- Allocation journal and first refusal
+#check RegexRel.SourceMatch.Trust.Journal.Receipt.erase_pure
+#check RegexRel.SourceMatch.Trust.Journal.Receipt.erase_prepend
+#check RegexRel.SourceMatch.Trust.Journal.Receipt.erase_bind
+#check RegexRel.SourceMatch.Trust.Journal.Receipt.accepted
+#check RegexRel.SourceMatch.Trust.Journal.Receipt.declined
+#check RegexRel.SourceMatch.Trust.Journal.erase_walk
+#check RegexRel.SourceMatch.Trust.Journal.admitted
+#check RegexRel.SourceMatch.Trust.Journal.stopped
+#check RegexRel.SourceMatch.Trust.JournalAtom.charge_exact
+#check RegexRel.SourceMatch.Trust.JournalAtom.local_error
+#check RegexRel.SourceMatch.Trust.JournalAtom.ignores_ownership_transfers
+#check RegexRel.SourceMatch.Trust.JournalClass.observe
+#check RegexRel.SourceMatch.Trust.JournalClass.rejected_union
+#check RegexRel.SourceMatch.Trust.JournalClass.rejected_publication
+#check RegexRel.SourceMatch.Trust.JournalLayer.collect_exact
+#check RegexRel.SourceMatch.Trust.JournalLayer.dispatched
+#check RegexRel.SourceMatch.Trust.JournalLayer.cursor_stop
+#check RegexRel.SourceMatch.Trust.JournalMatch.observed
+#check RegexRel.SourceMatch.Trust.JournalMatch.enter_exact
+#check RegexRel.SourceMatch.Trust.JournalMatch.run_exact
+#check RegexRel.SourceMatch.Trust.JournalMatch.full_return
+#check RegexRel.SourceMatch.Trust.JournalMatch.first_stop
+#check RegexRel.SourceMatch.Trust.JournalMatch.outcome
+#check RegexRel.SourceMatch.Trust.JournalPublication.finish_exact
+#check RegexRel.SourceMatch.Trust.JournalPublication.old_output_iff_full
+#check RegexRel.SourceMatch.Trust.JournalPublication.cut_owners
+#check RegexRel.SourceMatch.Trust.JournalPublication.refusal
+#check RegexRel.SourceMatch.Trust.JournalPublication.refusal_close
+#check RegexRel.SourceMatch.Trust.JournalRepeat.stopped
+#check RegexRel.SourceMatch.Trust.JournalRepeat.allowed
+#check RegexRel.SourceMatch.Trust.JournalRepeat.transfer_exact
+#check RegexRel.SourceMatch.Trust.Journal.suspend_erases
+#check RegexRel.SourceMatch.Trust.Journal.suspend_stopped
+#check RegexRel.SourceMatch.Trust.Journal.split_first
+#check RegexRel.SourceMatch.Trust.Journal.no_later_call
+#check RegexRel.SourceMatch.Trust.JournalVectors.erased
+#check RegexRel.SourceMatch.Trust.JournalVectors.original_prefix
+#check RegexRel.SourceMatch.Trust.JournalVectors.paid
+
 /-! Check the executable call graph separately from the equivalence proofs.
 The ordinary command must observe and finish the worker with the plans
 produced by the nested parser and checked builder. -/
@@ -4228,7 +4446,20 @@ run_cmd do
     [``NestedOperands.read,``NestedMatch.entry,``NestedPlanning.automatic,``BlockCommand.build,
      ``NestedCommand.consume,``AnalysisSearch.observe,``AnalysisSearch.finish,``NestedPlanning.failure]
     [``NestedCommand.prepare,``JoinedCommand.run,``JoinedCommand.plan,``CanonicalProcess.run]
+  check env ``OnlineParser.run
+    [``OnlineCuts.cursorLayer,``OnlineCuts.cursorAtom,``OnlineLeafDemand.demand,
+     ``OnlineCursorLeaf.value,``OnlineCursorRepeat.repeatAt,``ClassLivePublicationRun.classPlan,
+     ``ClassLivePublicationRun.globalFinish,``OnlineCuts.issue]
+    [``OnlineParser.sourcePlan,``NestedMatch.entry,``NestedParserStorage.measure,``ParserClassTimeline.run]
+  check env ``OnlineMatch.run
+    [``OnlineParser.run,``NestedMatch.run,``NestedMatch.entry] [``Public.analyze]
 
+  check env ``JournalMatch.run
+    [``JournalLayer.dispatch,``JournalLayer.collect,``JournalAtom.charge,``ParserClassTimeline.grammar,
+     ``NestedMatch.entry,``NativeQuantFuel.parse,``NestedMatch.prepareUsing,``NestedMatch.finish]
+    [``Public.analyze,``ScopedMatch.run,``ForwardMatch.run,``ParserClassTimeline.run]
+
+#print axioms JournalMatch.outcome
 #print axioms NestedOwnership.entry
 #print axioms NestedMatch.full_return
 #print axioms RegexRel.SourceMatch.Trust.LeafReachedParser.reached
@@ -4275,5 +4506,24 @@ private def agrees (request : RelationModel.Request) (answer : Bool)
 #guard agrees (.pair .inclusion "(a|[bc]){2}" "(d|[ef]){2}") false (some "aa")
 #guard agrees (.pair .overlap "(a|[b-d])c*" "d{1,3}c") true (some "dc")
 #guard agrees (.pair .equivalence "(a|b+){2}" "(b+|a){2}") true none
+
+-- Both budgets are tight. A denied class charge must suppress the later repeat.
+open SourceMatch.Trust
+
+private def requests : List ParserClassTimeline.Cut :=
+  [.parser ⟨.cursorCollect, 4⟩, .union 2 1 2 16, .parser ⟨.repeatBox, 1⟩]
+
+private def attempt (bytes : Nat) : Journal.Receipt Bool :=
+  Journal.walk (ParserClassTimeline.denied (fun _ => 4) bytes) [] requests
+    (fun _ => .pure true)
+
+#guard match attempt 15 with
+  | ⟨paid, .error stop⟩ => decide (paid = requests.take 1) &&
+      decide (stop.cut = .union 2 1 2 16) && decide (stop.path = [.member 2])
+  | _ => false
+
+#guard match attempt 16 with
+  | ⟨paid, .ok true⟩ => decide (paid = requests)
+  | _ => false
 
 end RegexRel.Regression

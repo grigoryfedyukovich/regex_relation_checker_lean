@@ -1,5 +1,7 @@
 module
 
+public import RegexRel.SourceMatch.Fix04.Emission
+public import RegexRel.SourceMatch.Fix04
 -- Regex semantics and matching
 public import RegexRel.ThompsonMatching
 public import RegexRel.Minimization
@@ -505,7 +507,7 @@ public import RegexRel.SourceMatch.Trust.FrameOwnership
 public import RegexRel.SourceRelation.Checked.FrameCommand
 public import RegexRel.SourceMatch.Trust.FramePrefix
 
--- Recursive parsing, ownership and command results
+-- Regenerated parser, ownership, allocation and report proofs
 public import RegexRel.SourceMatch.Trust.BarConcat
 public import RegexRel.SourceMatch.Trust.BarConcatHistory
 public import RegexRel.SourceMatch.Trust.BranchAtomCalls
@@ -530,10 +532,30 @@ public import RegexRel.SourceMatch.Trust.ClassFramesCore
 public import RegexRel.SourceMatch.Trust.ClassFramesInventory
 public import RegexRel.SourceMatch.Trust.ClassFramesProgress
 public import RegexRel.SourceMatch.Trust.ClassFramesRows
+public import RegexRel.SourceMatch.Trust.ClassLive
+public import RegexRel.SourceMatch.Trust.ClassLiveOperands
+public import RegexRel.SourceMatch.Trust.ClassLivePublication
+public import RegexRel.SourceMatch.Trust.ClassLivePublicationLoop
+public import RegexRel.SourceMatch.Trust.ClassLivePublicationRun
+public import RegexRel.SourceMatch.Trust.ClassLiveReceipt
+public import RegexRel.SourceMatch.Trust.ClassLiveRows
+public import RegexRel.SourceMatch.Trust.ClassLiveSiteCuts
+public import RegexRel.SourceMatch.Trust.ClassLiveSites
+public import RegexRel.SourceMatch.Trust.ClassLiveSlots
 public import RegexRel.SourceMatch.Trust.ClassLiveWalk
 public import RegexRel.SourceMatch.Trust.ClassLoopFrames
+public import RegexRel.SourceMatch.Trust.ClassLoopFuel
 public import RegexRel.SourceMatch.Trust.ClassLoopProgress
 public import RegexRel.SourceMatch.Trust.CompilerRollback
+public import RegexRel.SourceMatch.Trust.Journal
+public import RegexRel.SourceMatch.Trust.JournalAtom
+public import RegexRel.SourceMatch.Trust.JournalClass
+public import RegexRel.SourceMatch.Trust.JournalLayer
+public import RegexRel.SourceMatch.Trust.JournalMatch
+public import RegexRel.SourceMatch.Trust.JournalPublication
+public import RegexRel.SourceMatch.Trust.JournalRepeat
+public import RegexRel.SourceMatch.Trust.JournalStack
+public import RegexRel.SourceMatch.Trust.JournalVectors
 public import RegexRel.SourceMatch.Trust.LeafAnalyzeInline
 public import RegexRel.SourceMatch.Trust.LeafAnalyzeReturns
 public import RegexRel.SourceMatch.Trust.LeafAnalyzeValidation
@@ -577,13 +599,37 @@ public import RegexRel.SourceMatch.Trust.OnlineCursorLeaf
 public import RegexRel.SourceMatch.Trust.OnlineCursorRepeat
 public import RegexRel.SourceMatch.Trust.OnlineCursorSteps
 public import RegexRel.SourceMatch.Trust.OnlineCuts
+public import RegexRel.SourceMatch.Trust.OnlineDepth
 public import RegexRel.SourceMatch.Trust.OnlineGrammar
 public import RegexRel.SourceMatch.Trust.OnlineLeafDemand
+public import RegexRel.SourceMatch.Trust.OnlineMatch
+public import RegexRel.SourceMatch.Trust.OnlineOwners
+public import RegexRel.SourceMatch.Trust.OnlineOwnersClass
+public import RegexRel.SourceMatch.Trust.OnlineOwnersParser
+public import RegexRel.SourceMatch.Trust.OnlinePair
+public import RegexRel.SourceMatch.Trust.OnlinePairAudit
+public import RegexRel.SourceMatch.Trust.OnlinePairFailure
+public import RegexRel.SourceMatch.Trust.OnlinePairNative
+public import RegexRel.SourceMatch.Trust.OnlinePairRollback
+public import RegexRel.SourceMatch.Trust.OnlineParser
 public import RegexRel.SourceMatch.Trust.OnlinePublication
 public import RegexRel.SourceMatch.Trust.QuantBraceFrames
 public import RegexRel.SourceMatch.Trust.QuantFrames
 public import RegexRel.SourceMatch.Trust.ReleaseOrigins
 public import RegexRel.SourceMatch.Trust.ReleasePostState
+public import RegexRel.SourceMatch.Trust.ScopedAlt
+public import RegexRel.SourceMatch.Trust.ScopedAtom
+public import RegexRel.SourceMatch.Trust.ScopedClass
+public import RegexRel.SourceMatch.Trust.ScopedConcat
+public import RegexRel.SourceMatch.Trust.ScopedLayer
+public import RegexRel.SourceMatch.Trust.ScopedMatch
+public import RegexRel.SourceMatch.Trust.ScopedProjection
+public import RegexRel.SourceMatch.Trust.ScopedRepeat
+public import RegexRel.SourceMatch.Trust.SiteAtom
+public import RegexRel.SourceMatch.Trust.SiteGrammar
+public import RegexRel.SourceMatch.Trust.SiteMatch
+public import RegexRel.SourceMatch.Trust.SiteSteps
+public import RegexRel.SourceMatch.Trust.SiteVectors
 public import RegexRel.SourceRelation.Checked.NestedAnalysis
 public import RegexRel.SourceRelation.Checked.NestedCommand
 public import RegexRel.SourceRelation.Checked.NestedOperands

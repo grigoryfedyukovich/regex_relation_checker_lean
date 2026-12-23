@@ -127,10 +127,10 @@ def configSource : List Span := [
 }
 "###⟩]
 
-def workerSource : List Span := [
+def workerSourceAt (nfaImport : String) (first : Nat) : List Span := [
   ⟨1, 12, r###"use crate::charset::representative_chars;
 use crate::config::Config;
-use crate::nfa::Nfa;
+"### ++ nfaImport ++ r###"
 use crate::parser::{parse, FrontendError, FrontendErrorKind};
 use crate::report::{
     relation, BackendInfo, Diagnostic, OrientationProbeStatistics, OrientationSelection, Report,
@@ -159,7 +159,7 @@ pub enum BackendStatus {
     StateLimit,
     Timeout,
 "###⟩,
-  ⟨233, 71, r###"fn nfa_match_input(nfa: &Nfa, input: &str, config: &Config) -> BackendResult {
+  ⟨first, 71, r###"fn nfa_match_input(nfa: &Nfa, input: &str, config: &Config) -> BackendResult {
     let started = Instant::now();
     let deadline = Duration::from_millis(config.timeout_ms);
     let mut subset = nfa.start_subset();
@@ -232,6 +232,11 @@ pub enum BackendStatus {
 }
 "###⟩]
 
+def workerSource : List Span := workerSourceAt "use crate::nfa::Nfa;" 233
+
+def fix04WorkerSource : List Span :=
+  workerSourceAt "use crate::nfa::{required_states, Nfa, NfaBuildError};" 239
+
 def relationSource : List Span := [
   ⟨6, 6, r###"pub mod relation {
     pub const IN_BOTH: &str = "in_both";
@@ -264,15 +269,20 @@ def checkMir (data : ByteArray) : Bool :=
 def checkApi (f : Files) : Bool :=
   checkSource relationSource f.report && checkSource configSource f.config
 
+/-- Both revisions retain the exact worker and type declarations at their
+respective positions. Fix 04 adds the NFA build guard import. -/
+def checkWorker (bs : ByteArray) : Bool :=
+  checkSource workerSource bs || checkSource fix04WorkerSource bs
+
 def load (f : Files) : Option MatchRelA1MirDecode.Lookup :=
-  if checkSource nfaSource f.nfa && checkSource workerSource f.analysis &&
+  if checkSource nfaSource f.nfa && checkWorker f.analysis &&
       checkApi f && checkMir f.mir then
     Binding.load f.charset f.mir
   else none
 
 theorem load_iff {f : Files} {p} :
     load f = some p ↔
-      checkSource nfaSource f.nfa = true ∧ checkSource workerSource f.analysis = true ∧
+      checkSource nfaSource f.nfa = true ∧ checkWorker f.analysis = true ∧
       checkApi f = true ∧ checkMir f.mir = true ∧
       Binding.load f.charset f.mir = some p := by
   simp only [load, Bool.and_eq_true]

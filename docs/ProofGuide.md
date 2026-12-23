@@ -26,6 +26,21 @@ For example, the shortest word in both `(a|[b-d])c*` and `d{1,3}c` is `dc`. The 
 
 The [API test](../test/Public.lean) traverses `NestedCommand.read`. It requires the operand reader, parser, builder and search calls and excludes shortcuts through the earlier planning or process functions. This dependency test complements the equality theorems.
 
+## The first denied request
+
+[`JournalMatch.outcome`](../RegexRel/SourceMatch/Trust/JournalMatch.lean) quantifies over the site limits and byte budget. The certificate and `Public.Domain` suffice to derive the input width bound and one of two outcomes.
+
+* With all charges admitted, the journal agrees with the reference list. The theorem supplies an actual receipt with cleanup and a concrete result satisfying the public Match contract.
+* At refusal, the list splits into the paid prefix, the denied request and the remaining requests. Each earlier charge passes. The returned journal ends at the refusal and the later Match work does not run.
+
+The [online parser](../RegexRel/SourceMatch/Trust/OnlineParser.lean) tracks retained storage as the cursor advances. Its [ownership proofs](../RegexRel/SourceMatch/Trust/OnlineOwnersParser.lean) describe paid and denied requests. The executable dependency checks cover the parser, the online Match call and the journaled Match call. The journaled path uses preflight and can evaluate a class again on success. A proof that the native allocator stops at every corresponding site in a single pass remains open.
+
+### An interrupted pair
+
+[`OnlinePair.left_first` and `right_refusal`](../RegexRel/SourceMatch/Trust/OnlinePair.lean) distinguish failure of the first parse from failure after retaining a left tree. The second parser charges the retained bytes against its room. A right-side refusal preserves the phase, the failed amount and the left tree's size.
+
+If both parses and the left build succeed, [`OnlinePairAudit.right_builder_refusal`](../RegexRel/SourceMatch/Trust/OnlinePairRollback.lean) accounts for the right builder's local owners, the resident left graph and both trees. In a boundary test with ASCII patterns `(a|[bc]){2}` and `((d|[e-f])g){12}`, the right relocation needs 15,928 modeled bytes. One byte less refuses that attempt. Exactly that amount and one byte more give the same graphs. This value depends on the fixture and its storage policy.
+
 ## Compiler refusal
 
 [`CompilerRollback.refusal_exact`](../RegexRel/SourceMatch/Trust/CompilerRollback.lean) starts from a single observation about the compiler of a parsed tree. For a resource policy `p`, suppose
@@ -143,7 +158,7 @@ After successful preparation, [`release_complete`](../RegexRel/RelationModel/Rel
 
 ## Source snapshot
 
-The 1,542 subject modules from `regexrel-4.1-selected-proofs.zip` (SHA-256 `ebc3b58c090bbf4c83d51e1354c7e21114a213fd426924b409697b48c28d21be`) are unchanged. The extension adds 78 modules with 392 public and 48 private explicit theorem or lemma declarations. The aggregate import selects the recursive parser and command proofs together with their dependencies.
+The 1,542 subject modules from `regexrel-4.1-selected-proofs.zip` (SHA-256 `ebc3b58c090bbf4c83d51e1354c7e21114a213fd426924b409697b48c28d21be`) are unchanged. The extension adds 122 modules with 604 public and 71 private explicit theorem or lemma declarations. Of 1,666 project modules, 1,665 match the archived Lean 4.37.1 replay source hashes. The one changed module is `LeafReachedParser`.
 
 The proof sources and toolchain pins come from `RegexRel-4.1-Regenerated.tar.gz` (SHA-256 `59b25eddc9338de32a265c3ea83f1522121662a7be3b12f519ce2ce3b1ebf4e8`). The `Evidence` structure and the two theorems `reached` and `full_return` in `LeafReachedParser` come from the archive’s `recovery/recovered-c` copy. The archived Lean 4.37.1 replay predates this restoration. The [public checks](../test/Public.lean) retain the earlier checks and cover every new public theorem. Explicit declaration counts omit automatically generated lemmas. Audit and replay totals include generated entries and use different selection rules.
 

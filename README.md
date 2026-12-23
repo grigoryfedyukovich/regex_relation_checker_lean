@@ -1,10 +1,14 @@
 # RegexRel
 
-RegexRel formalizes whole-string regular expression matching and four language relations in Lean 4. It proves when a bounded search can decide, which answer it gives and which witness it selects. The source proofs connect selected executions of the [Rust checker](https://github.com/grigoryfedyukovich/regex_relation_checker) to that model under explicit assumptions.
+RegexRel is a Lean 4 library for bounded regular-expression matching and language relations. It formalizes Thompson NFA, Brzozowski derivative, and Antimirov partial-derivative matching and proves that they recognize the same language. It also specifies when bounded searches decide and which witness a relation query returns.
+
+## Model and source results
+
+The model covers whole-string Match, Empty, Includes, Overlap, and Equivalent. The source proofs connect selected executions of the [Rust checker](https://github.com/grigoryfedyukovich/regex_relation_checker) to the Lean model under explicit assumptions.
 
 ## Recursive parsing and command results
 
-Consider the Unicode pattern `^(a|🦀){1,3}[^x]*$`. It accepts `🦀aé` and rejects `🦀ax`. To account for either result, the parser must close a group, build an alternative, apply a bounded repetition and read a negated character class. The proofs start with the pattern text and derive the recursive calls, the returned tree or diagnostic, and the order of releases.
+Consider the Unicode pattern `^(a|🦀){1,3}[^x]*$`, where the crab is U+1F980. It accepts `🦀aé` (ending in U+00E9, e with acute) and rejects `🦀ax`. To account for either result, the parser must close a group, build an alternative, apply a bounded repetition and read a negated character class. The proofs start with the pattern text and derive the recursive calls, the returned tree or diagnostic, and the order of releases.
 
 | Entry point | What it proves |
 |---|---|
@@ -13,8 +17,14 @@ Consider the Unicode pattern `^(a|🦀){1,3}[^x]*$`. It accepts `🦀aé` and re
 | [`LeafReachedParser.full_return`](RegexRel/SourceMatch/Trust/LeafReachedParser.lean) | Given an additional certificate for the inlined compiler output, the same Match result comes with evidence for the parser return sites and cleanup. |
 | [`NestedAnalysis.full_return`](RegexRel/SourceRelation/Checked/NestedAnalysis.lean) | Empty, Includes, Overlap and Equivalent propagate the first operand error or return an analysis on the prepared query. |
 | [`NestedPublication.full_return`](RegexRel/SourceRelation/Checked/NestedPublication.lean) | The command connects the diagnostic or ordinary reply to the modeled writes. Ordinary replies preserve the typed witness field and exit policy. |
+| [`JournalMatch.outcome`](RegexRel/SourceMatch/Trust/JournalMatch.lean) | For any site limits and byte budget, an in-domain request completes with cleanup and the public result or stops at the first denied charge with the exact earlier charges. |
+| [`OnlinePairAudit.right_builder_refusal`](RegexRel/SourceMatch/Trust/OnlinePairRollback.lean) | When the right compiler stops, the proof identifies its partial construction and accounts for the retained left graph and both trees during rollback. |
 
 The [proof guide](docs/ProofGuide.md) describes the hypotheses, concrete cases and earlier results. The parser theorems cover nested inputs beyond lowercase literals. The source-level relation results cover the canonical ASCII forward Automata/Automata route.
+
+## What a refusal means
+
+A denied parser allocation stops the modeled operation before the worker runs. This differs from a search returning UNKNOWN after a state limit or a late poll. For example, if the right pattern needs more room than remains after the left tree is retained, [`OnlinePair.right_refusal`](RegexRel/SourceMatch/Trust/OnlinePair.lean) reports the right parse phase, the failed request and the bytes held by the left tree.
 
 ## Build and check
 
@@ -27,7 +37,7 @@ lake env lean -j1 -s65536 test/Public.lean
 lake env lean -j1 -s65536 RegexRel/Audit.lean
 ```
 
-The [API test](test/Public.lean) checks exported declarations and traverses executable definitions to catch missing calls and unintended shortcuts. It also runs standalone examples for Unicode parsing, Match and all four relations. The [axiom audit](RegexRel/Audit.lean) rejects project axioms and checks theorem dependencies against `propext`, `Classical.choice` and `Quot.sound`.
+The [API test](test/Public.lean) checks exported declarations and traverses executable definitions to catch missing calls and unintended shortcuts. It also runs standalone examples for Unicode parsing, Match and all four relations. Two further examples check the journal at a class allocation boundary and one byte below it. The [axiom audit](RegexRel/Audit.lean) rejects project axioms and checks theorem dependencies against `propext`, `Classical.choice` and `Quot.sound`.
 
 To replay all project modules from external imports, use Python 3.9 or later after the build. The [driver](scripts/replay.py) checks module coverage and invokes the [kernel replay](scripts/Kernel.lean). Run it separately from other memory-intensive builds.
 
@@ -49,6 +59,9 @@ import RegexRel
 #check RegexRel.SourceMatch.Trust.LeafReachedParser.full_return
 #check RegexRel.SourceRelation.Checked.NestedAnalysis.full_return
 #check RegexRel.SourceRelation.Checked.NestedPublication.full_return
+#check RegexRel.SourceMatch.Trust.JournalMatch.outcome
+#check RegexRel.SourceMatch.Trust.OnlinePair.right_refusal
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.right_builder_refusal
 ```
 
 ## When does a search decide?
@@ -76,7 +89,15 @@ Syntax errors, unsupported input and construction failures are separate outcomes
 
 The Rust results depend on the interpretation of compiler intermediate representation (MIR), platform bounds, valid memory, library services, resources and clock inputs. Publication depends on observed writes. The original compact formatter can replace a timing marker inside a witness. The [proof guide](docs/ProofGuide.md#command-publication-and-trust) explains the consequence for recovering the witness from bytes.
 
+The allocation journal models a preflight check. Successful execution may evaluate a character class again. Single-pass interruption of every native allocation and a bound on physical peak memory remain open.
+
 Full correspondence with the Rust implementation remains open.
+
+## Pinned source and instruction checks
+
+The source and instruction checks target a locked x86-64 Linux debug build with rustc 1.100.1 and `panic=abort`. The [source pins](RegexRel/SourceMatch/Fix04/BuiltinPinFiles.lean) and [body pins](RegexRel/SourceMatch/Fix04/BuiltinPinBodies.lean) record the inputs to those checks.
+
+The theorem links above describe the reference results. Semantic correspondence for the relocated bodies remains open.
 
 ## License
 
