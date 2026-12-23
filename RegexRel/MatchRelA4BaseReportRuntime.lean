@@ -14,7 +14,7 @@ open MatchRelA4ReportLeaves (timingFields)
 def assumptionTexts (cfg : Settings) : List Text :=
   [lit "regexes use full-string matching semantics",
     lit "alphabet mode is " ++ lit (if cfg.ascii then "ascii" else "unicode"),
-    lit "product-state limit is " ++ dec cfg.cap,
+    lit "NFA and product-state limit is " ++ dec cfg.cap,
     lit "timeout is " ++ dec cfg.timeout ++ lit " ms",
     lit "max_repeat is " ++ dec cfg.repeatBound,
     lit "dot_matches_newline is " ++ lit (toString cfg.dotNewline)]

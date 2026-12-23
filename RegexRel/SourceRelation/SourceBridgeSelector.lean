@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceRelation.SourceBridge
 public import RegexRel.SourceRelation.Dispatch
@@ -11,7 +12,8 @@ namespace RegexRel.SourceRelation.SourceBridgeSelector
 
 open MatchRelG3RawNfa (NativeConfig)
 open RustSearchExpand (ObservationSupply)
-open SourceMatch.PublicPin (Body cli16620 Bound)
+open SourceMatch.PublicPin (Body Bound)
+open SourceMatch.Fix04 (runner)
 open SourceBridge (Input runWrapper selectedAnalyzer)
 
 def Backend.tag : Backend → Nat
@@ -56,7 +58,7 @@ def canonicalProgram : Program := ⟨[64,63,62,61,60,50,59,58,57], 64⟩
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 4000000 in
-theorem checked_selector : decode cli16620 = some canonicalProgram := by rfl
+theorem checked_selector : decode runner = some canonicalProgram := by rfl
 
 def Program.resolve (program : Program) (route : Route) : Option Route :=
   if program.destinations[Backend.tag route.backend]? == some program.automata then
@@ -100,11 +102,11 @@ theorem invalid_selector (body : Body) (mir : String) (route : Route) (cfg : Nat
   simp [run, bad]
 
 theorem pinned_selector {files : SourceMatch.ProcessPin.Files} {checked}
-    (pin : SourceMatch.ProcessPin.load files = some checked)
+    (pin : SourceMatch.Fix04.ProcessPin.load files = some checked)
     (mir : String) (cfg : NativeConfig) (clock : ObservationSupply) (input : Input) :
     (∃ text : String, files.builtin.publicFiles.cli = text.toUTF8 ∧
-      Bound cli16620 (SourceMatch.Artifact.rows text)) ∧
-    run cli16620 mir canonical cfg clock input = runWrapper mir cfg clock input :=
-  ⟨SourceMatch.ProcessPin.run_bound pin, source_selector cli16620 mir cfg clock input checked_selector⟩
+      Bound runner (SourceMatch.Artifact.rows text)) ∧
+    run runner mir canonical cfg clock input = runWrapper mir cfg clock input :=
+  ⟨SourceMatch.Fix04.ProcessPin.run_bound pin, source_selector runner mir cfg clock input checked_selector⟩
 
 end RegexRel.SourceRelation.SourceBridgeSelector

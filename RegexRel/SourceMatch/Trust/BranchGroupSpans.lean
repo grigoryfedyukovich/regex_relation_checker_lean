@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 public import RegexRel.SourceMatch.Trust.BranchSpanJoins
 public import RegexRel.SourceMatch.Trust.NativeVectorFrames
 
@@ -48,7 +49,7 @@ theorem native_repeat_fields {program : ParserReleases.Program}
     (n i : Nat) (base : Parsed) (trace : NestedFrames.Trace) (b : Bounds)
     (ran : (NativeVectorFrames.layer program im p s atom n).leaf i = some (.ok base,trace))
     (bound : QuantFrames.readQuantifier im p s base.next = some (.bounds b))
-    (image : PublicPin.Image mir.toUTF8 PublicPin.pinBodies) :
+    (image : PublicPin.Image mir.toUTF8 Fix04.PublicPin.pinBodies) :
     ∃ opener closer, peek s.state.input base.next = some opener ∧
       peek s.state.input (b.next-1) = some closer ∧ closer.character.utf8Size = 1 ∧
       QuantFrames.transferredTree im s base b = (do

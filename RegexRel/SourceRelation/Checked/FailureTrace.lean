@@ -40,35 +40,35 @@ def canonicalSites : Sites := ⟨⟨8,7,4⟩,⟨17,16,18⟩,⟨26,25,18⟩,5,33�
 /-- Parser return tags, projections, PartialEq and conversions into
 AnalyzeError. Probe only the reached operands and their continuations. -/
 def anchors : List (Nat × String) := [
-  (10915, r#"        _20 = parse(copy _2, copy _4) -> [return: bb11, unwind unreachable];"#),
-  (10919, r#"        _21 = discriminant(_20);"#),
-  (10920, r#"        switchInt(move _21) -> [0: bb14, 1: bb13, otherwise: bb12];"#),
-  (10928, r#"        _24 = &((_20 as Err).0: parser::FrontendError);"#),
-  (10929, r#"        _26 = &((*_24).0: parser::FrontendErrorKind);"#),
-  (10930, r#"        _27 = const analysis::analyze_binary_with_backend::promoted[0];"#),
-  (10931, r#"        _25 = <FrontendErrorKind as PartialEq>::eq(move _26, move _27) -> [return: bb15, unwind unreachable];"#),
-  (10935, r#"        _22 = move ((_20 as Ok).0: ast::Expr);"#),
-  (10936, r#"        _19 = move _22;"#),
-  (10937, r#"        _35 = parse(copy _3, copy _4) -> [return: bb21, unwind unreachable];"#),
-  (10952, r#"        _32 = move ((_20 as Err).0: parser::FrontendError);"#),
-  (10953, r#"        _33 = <FrontendError as Into<AnalyzeError>>::into(copy _32) -> [return: bb20, unwind unreachable];"#),
-  (10971, r#"        _36 = discriminant(_35);"#),
-  (10972, r#"        switchInt(move _36) -> [0: bb23, 1: bb22, otherwise: bb12];"#),
-  (10976, r#"        _39 = &((_35 as Err).0: parser::FrontendError);"#),
-  (10977, r#"        _41 = &((*_39).0: parser::FrontendErrorKind);"#),
-  (10978, r#"        _42 = const analysis::analyze_binary_with_backend::promoted[1];"#),
-  (10979, r#"        _40 = <FrontendErrorKind as PartialEq>::eq(move _41, move _42) -> [return: bb24, unwind unreachable];"#),
-  (11001, r#"        _47 = move ((_35 as Err).0: parser::FrontendError);"#),
-  (11002, r#"        _48 = <FrontendError as Into<AnalyzeError>>::into(copy _47) -> [return: bb29, unwind unreachable];"#),
-  (11277, r#"        _6 = parse(copy _1, copy _2) -> [return: bb2, unwind unreachable];"#),
-  (11281, r#"        _7 = discriminant(_6);"#),
-  (11282, r#"        switchInt(move _7) -> [0: bb5, 1: bb4, otherwise: bb3];"#),
-  (11290, r#"        _10 = &((_6 as Err).0: parser::FrontendError);"#),
-  (11291, r#"        _12 = &((*_10).0: parser::FrontendErrorKind);"#),
-  (11292, r#"        _13 = const analysis::analyze_empty_with_backend::promoted[0];"#),
-  (11293, r#"        _11 = <FrontendErrorKind as PartialEq>::eq(move _12, move _13) -> [return: bb6, unwind unreachable];"#),
-  (11316, r#"        _19 = move ((_6 as Err).0: parser::FrontendError);"#),
-  (11317, r#"        _20 = <FrontendError as Into<AnalyzeError>>::into(copy _19) -> [return: bb11, unwind unreachable];"#),
+  (74080, r#"        _20 = parse(copy _2, copy _4) -> [return: bb11, unwind unreachable];"#),
+  (74084, r#"        _21 = discriminant(_20);"#),
+  (74085, r#"        switchInt(move _21) -> [0: bb14, 1: bb13, otherwise: bb12];"#),
+  (74093, r#"        _24 = &((_20 as Err).0: parser::FrontendError);"#),
+  (74094, r#"        _26 = &((*_24).0: parser::FrontendErrorKind);"#),
+  (74095, r#"        _27 = const analysis::analyze_binary_with_backend::promoted[0];"#),
+  (74096, r#"        _25 = <FrontendErrorKind as PartialEq>::eq(move _26, move _27) -> [return: bb15, unwind unreachable];"#),
+  (74100, r#"        _22 = move ((_20 as Ok).0: ast::Expr);"#),
+  (74101, r#"        _19 = move _22;"#),
+  (74102, r#"        _35 = parse(copy _3, copy _4) -> [return: bb21, unwind unreachable];"#),
+  (74117, r#"        _32 = move ((_20 as Err).0: parser::FrontendError);"#),
+  (74118, r#"        _33 = <FrontendError as Into<AnalyzeError>>::into(copy _32) -> [return: bb20, unwind unreachable];"#),
+  (74136, r#"        _36 = discriminant(_35);"#),
+  (74137, r#"        switchInt(move _36) -> [0: bb23, 1: bb22, otherwise: bb12];"#),
+  (74141, r#"        _39 = &((_35 as Err).0: parser::FrontendError);"#),
+  (74142, r#"        _41 = &((*_39).0: parser::FrontendErrorKind);"#),
+  (74143, r#"        _42 = const analysis::analyze_binary_with_backend::promoted[1];"#),
+  (74144, r#"        _40 = <FrontendErrorKind as PartialEq>::eq(move _41, move _42) -> [return: bb24, unwind unreachable];"#),
+  (74166, r#"        _47 = move ((_35 as Err).0: parser::FrontendError);"#),
+  (74167, r#"        _48 = <FrontendError as Into<AnalyzeError>>::into(copy _47) -> [return: bb29, unwind unreachable];"#),
+  (74500, r#"        _6 = parse(copy _1, copy _2) -> [return: bb2, unwind unreachable];"#),
+  (74504, r#"        _7 = discriminant(_6);"#),
+  (74505, r#"        switchInt(move _7) -> [0: bb5, 1: bb4, otherwise: bb3];"#),
+  (74513, r#"        _10 = &((_6 as Err).0: parser::FrontendError);"#),
+  (74514, r#"        _12 = &((*_10).0: parser::FrontendErrorKind);"#),
+  (74515, r#"        _13 = const analysis::analyze_empty_with_backend::promoted[0];"#),
+  (74516, r#"        _11 = <FrontendErrorKind as PartialEq>::eq(move _12, move _13) -> [return: bb6, unwind unreachable];"#),
+  (74539, r#"        _19 = move ((_6 as Err).0: parser::FrontendError);"#),
+  (74540, r#"        _20 = <FrontendError as Into<AnalyzeError>>::into(copy _19) -> [return: bb11, unwind unreachable];"#),
   (16116, r#"        _33 = Duration::as_millis(move _34) -> [return: bb11, unwind unreachable];"#),
   (16120, r#"        _35 = <Timings as Default>::default() -> [return: bb12, unwind unreachable];"#),
   (16125, r#"        _37 = &mut _32;"#),
@@ -83,8 +83,8 @@ def arm (ls : Array String) (pc reg borrowLine ptr : Nat) : Option Arm := do
 def candidate (lib : String) : Option Sites := do
   let ls := (Artifact.rows lib).toArray
   guard (ClockSites.fixed ls anchors)
-  return ⟨← arm ls 11304 11 11311 18, ← arm ls 10941 25 10947 31,
-    ← arm ls 10990 40 10996 46, ← ClockSites.reg ls ⟨16115, "        _34 = &_",";"⟩,
+  return ⟨← arm ls 74527 11 74534 18, ← arm ls 74106 25 74112 31,
+    ← arm ls 74155 40 74161 46, ← ClockSites.reg ls ⟨16115, "        _34 = &_",";"⟩,
     ← ClockSites.reg ls ⟨16124, "        _32 = Timings { parsing_ms: move _",
     ", automata_build_ms: copy (_35.1: u128), backend_ms: copy (_35.2: u128), witness_extraction_ms: copy (_35.3: u128), witness_validation_ms: copy (_35.4: u128), rendering_ms: copy (_35.5: u128), total_ms: copy (_35.6: u128) };"⟩⟩
 
@@ -525,7 +525,7 @@ theorem patch_exact (p : Program pin) (cfg : NativeConfig) (x : Request) (o : Op
     patch p cfg x o side e = some (Diagnostics.unsupportedBytes cfg x side e o) := by
   have select : RenderSites.flag o RenderSites.canonical.selector = some o.json := rfl
   have flag : RenderSites.flag o RenderSites.canonical.text.flag = some o.stats := rfl
-  simp only [patch,(RenderSites.decode_iff.mp p.cmd.text).2.1,select,Bind.bind,
+  simp only [patch,p.cmd.text,select,Bind.bind,
     Option.bind_some,Diagnostics.unsupportedBytes]
   cases h : o.json with
   | false =>

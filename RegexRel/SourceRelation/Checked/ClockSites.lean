@@ -54,8 +54,8 @@ structure Program where
   deriving DecidableEq, Repr
 
 def canonical : Program :=
-  ⟨⟨⟨4,4⟩,⟨23,23⟩,3,⟨3,false⟩,⟨3,false⟩,3,[3,3,3,3],⟨42,42⟩,⟨7,7⟩,4⟩,
-   ⟨⟨18,18⟩,⟨51,51⟩,5,⟨5,false⟩,⟨5,false⟩,5,[5,5,5,5],⟨53,53⟩,⟨9,9⟩,4⟩,
+  ⟨⟨⟨4,4⟩,⟨35,35⟩,3,⟨3,false⟩,⟨3,false⟩,3,[3,3,3,3],⟨42,42⟩,⟨7,7⟩,4⟩,
+   ⟨⟨18,18⟩,⟨73,73⟩,5,⟨5,false⟩,⟨5,false⟩,5,[5,5,5,5],⟨53,53⟩,⟨9,9⟩,4⟩,
    4,⟨⟨174,174⟩,5⟩,⟨⟨137,137⟩,5⟩,Trust.pinnedTimingProgram⟩
 
 /-- A one-based site in the printed MIR. The literal fragments must match
@@ -102,16 +102,16 @@ theorem fixed_exact {ls : Array String} {anchors : List (Nat × String)}
   beq_iff_eq.mp (List.all_eq_true.mp ok (i,line) mem)
 
 def librarySites : List (Nat × String) := [
-  ⟨10718, "fn analyze_binary_with_backend(_1: Query, _2: &str, _3: &str, _4: &Config, _5: &dyn RelationBackend) -> Result<report::Report, AnalyzeError> {"⟩,
-  ⟨10986, "        _49 = Instant::elapsed(move _50) -> [return: bb30, unwind unreachable];"⟩,
-  ⟨11035, "        _56 = Instant::elapsed(move _57) -> [return: bb34, unwind unreachable];"⟩,
-  ⟨11049, "        _63 = report_from_binary_outcome(copy _1, copy _64, copy _65, copy _58, copy _4, copy _49, copy _56, copy _5) -> [return: bb36, unwind unreachable];"⟩,
-  ⟨11056, "        _67 = validate_binary_witness(copy _68, copy _1, copy _69, copy _70) -> [return: bb37, unwind unreachable];"⟩,
-  ⟨11186, "fn analyze_empty_with_backend(_1: &str, _2: &Config, _3: &dyn RelationBackend) -> Result<report::Report, AnalyzeError> {"⟩,
-  ⟨11300, "        _21 = Instant::elapsed(move _22) -> [return: bb12, unwind unreachable];"⟩,
-  ⟨11345, "        _26 = Instant::elapsed(move _27) -> [return: bb15, unwind unreachable];"⟩,
-  ⟨11356, "        _31 = report_from_empty_outcome(copy _32, copy _28, copy _2, copy _21, copy _26, copy _3) -> [return: bb17, unwind unreachable];"⟩,
-  ⟨11362, "        _34 = validate_empty_witness(copy _35, copy _36) -> [return: bb18, unwind unreachable];"⟩,
+  ⟨73830, "fn analyze_binary_with_backend(_1: Query, _2: &str, _3: &str, _4: &Config, _5: &dyn RelationBackend) -> Result<report::Report, AnalyzeError> {"⟩,
+  ⟨74151, "        _49 = Instant::elapsed(move _50) -> [return: bb30, unwind unreachable];"⟩,
+  ⟨74252, "        _78 = Instant::elapsed(move _79) -> [return: bb42, unwind unreachable];"⟩,
+  ⟨74291, "        _95 = report_from_binary_outcome(copy _1, copy _96, copy _97, copy _89, copy _4, copy _49, copy _78, copy _5) -> [return: bb48, unwind unreachable];"⟩,
+  ⟨74298, "        _99 = validate_binary_witness(copy _100, copy _1, copy _101, copy _102) -> [return: bb49, unwind unreachable];"⟩,
+  ⟨74374, "fn analyze_empty_with_backend(_1: &str, _2: &Config, _3: &dyn RelationBackend) -> Result<report::Report, AnalyzeError> {"⟩,
+  ⟨74523, "        _21 = Instant::elapsed(move _22) -> [return: bb12, unwind unreachable];"⟩,
+  ⟨74595, "        _38 = Instant::elapsed(move _39) -> [return: bb19, unwind unreachable];"⟩,
+  ⟨74632, "        _54 = report_from_empty_outcome(copy _55, copy _50, copy _2, copy _21, copy _38, copy _3) -> [return: bb25, unwind unreachable];"⟩,
+  ⟨74638, "        _57 = validate_empty_witness(copy _58, copy _59) -> [return: bb26, unwind unreachable];"⟩,
   ⟨13240, "fn analysis::search_product(_1: Query, _2: &Nfa, _3: &Nfa, _4: &Config) -> BackendResult {"⟩,
   ⟨13458, "        _7 = copy ((*_4).2: u64);"⟩,
   ⟨13459, "        _6 = Duration::from_millis(move _7) -> [return: bb2, unwind unreachable];"⟩,
@@ -188,33 +188,33 @@ def librarySites : List (Nat × String) := [
   ⟨16804, "        _27 = Timings::refresh_total(move _28) -> [return: bb17, unwind unreachable];"⟩]
 
 def cliSites : List (Nat × String) := [
-  ⟨16620, "fn run(_1: Cli) -> Result<u8, (u8, std::string::String)> {"⟩,
-  ⟨17488, "        _135 = copy (((_99.7: regexrel::report::Statistics).7: regexrel::report::Timings).5: u128);"⟩,
-  ⟨17489, "        _136 = copy (((_99.7: regexrel::report::Statistics).7: regexrel::report::Timings).6: u128);"⟩,
-  ⟨17515, "        _148 = Instant::elapsed(move _149) -> [return: bb95, unwind unreachable];"⟩,
-  ⟨17524, "        _147 = &_148;"⟩,
-  ⟨17525, "        _146 = Duration::as_millis(move _147) -> [return: bb96, unwind unreachable];"⟩,
-  ⟨17530, "        _151 = &mut ((_99.7: regexrel::report::Statistics).7: regexrel::report::Timings);"⟩,
-  ⟨17531, "        _150 = Timings::refresh_total(move _151) -> [return: bb97, unwind unreachable];"⟩,
-  ⟨17536, "        _155 = const \"rendering_ms\";"⟩,
-  ⟨17537, "        _156 = copy (((_99.7: regexrel::report::Statistics).7: regexrel::report::Timings).5: u128);"⟩,
-  ⟨17538, "        _153 = patch_json_number(copy _154, move _155, copy _135, move _156) -> [return: bb98, unwind unreachable];"⟩,
-  ⟨17552, "        _162 = const \"total_ms\";"⟩,
-  ⟨17553, "        _163 = copy (((_99.7: regexrel::report::Statistics).7: regexrel::report::Timings).6: u128);"⟩,
-  ⟨17554, "        _160 = patch_json_number(copy _161, move _162, copy _136, move _163) -> [return: bb102, unwind unreachable];"⟩,
-  ⟨17610, "        _180 = Instant::elapsed(move _181) -> [return: bb112, unwind unreachable];"⟩,
-  ⟨17614, "        _179 = &_180;"⟩,
-  ⟨17615, "        _178 = Duration::as_millis(move _179) -> [return: bb113, unwind unreachable];"⟩,
-  ⟨17620, "        _183 = &mut ((_99.7: regexrel::report::Statistics).7: regexrel::report::Timings);"⟩,
-  ⟨17621, "        _182 = Timings::refresh_total(move _183) -> [return: bb114, unwind unreachable];"⟩,
-  ⟨17640, "        _190 = &((_99.7: regexrel::report::Statistics).7: regexrel::report::Timings);"⟩,
-  ⟨17641, "        _189 = render_timing_line(copy _190) -> [return: bb118, unwind unreachable];"⟩]
+  ⟨26049, "fn run(_1: Cli) -> Result<u8, (u8, std::string::String)> {"⟩,
+  ⟨26906, "        _135 = copy (((_99.7: regexrel::report::Statistics).7: regexrel::report::Timings).5: u128);"⟩,
+  ⟨26907, "        _136 = copy (((_99.7: regexrel::report::Statistics).7: regexrel::report::Timings).6: u128);"⟩,
+  ⟨26933, "        _148 = Instant::elapsed(move _149) -> [return: bb95, unwind unreachable];"⟩,
+  ⟨26942, "        _147 = &_148;"⟩,
+  ⟨26943, "        _146 = Duration::as_millis(move _147) -> [return: bb96, unwind unreachable];"⟩,
+  ⟨26948, "        _151 = &mut ((_99.7: regexrel::report::Statistics).7: regexrel::report::Timings);"⟩,
+  ⟨26949, "        _150 = Timings::refresh_total(move _151) -> [return: bb97, unwind unreachable];"⟩,
+  ⟨26954, "        _155 = const \"rendering_ms\";"⟩,
+  ⟨26955, "        _156 = copy (((_99.7: regexrel::report::Statistics).7: regexrel::report::Timings).5: u128);"⟩,
+  ⟨26956, "        _153 = patch_json_number(copy _154, move _155, copy _135, move _156) -> [return: bb98, unwind unreachable];"⟩,
+  ⟨26970, "        _162 = const \"total_ms\";"⟩,
+  ⟨26971, "        _163 = copy (((_99.7: regexrel::report::Statistics).7: regexrel::report::Timings).6: u128);"⟩,
+  ⟨26972, "        _160 = patch_json_number(copy _161, move _162, copy _136, move _163) -> [return: bb102, unwind unreachable];"⟩,
+  ⟨27028, "        _180 = Instant::elapsed(move _181) -> [return: bb112, unwind unreachable];"⟩,
+  ⟨27032, "        _179 = &_180;"⟩,
+  ⟨27033, "        _178 = Duration::as_millis(move _179) -> [return: bb113, unwind unreachable];"⟩,
+  ⟨27038, "        _183 = &mut ((_99.7: regexrel::report::Statistics).7: regexrel::report::Timings);"⟩,
+  ⟨27039, "        _182 = Timings::refresh_total(move _183) -> [return: bb114, unwind unreachable];"⟩,
+  ⟨27054, "        _192 = &((_99.7: regexrel::report::Statistics).7: regexrel::report::Timings);"⟩,
+  ⟨27055, "        _191 = render_timing_line(copy _192) -> [return: bb117, unwind unreachable];"⟩]
 
 def onePath (ls : Array String) : Option Path := do
-  let r11273 ← reg ls ⟨11273, "        _", " = Instant::now() -> [return: bb1, unwind unreachable];"⟩
-  let r11299 ← reg ls ⟨11299, "        _22 = &_", ";"⟩
-  let r11335 ← reg ls ⟨11335, "        _", " = Instant::now() -> [return: bb13, unwind unreachable];"⟩
-  let r11344 ← reg ls ⟨11344, "        _27 = &_", ";"⟩
+  let r11273 ← reg ls ⟨74496, "        _", " = Instant::now() -> [return: bb1, unwind unreachable];"⟩
+  let r11299 ← reg ls ⟨74522, "        _22 = &_", ";"⟩
+  let r11335 ← reg ls ⟨74580, "        _", " = Instant::now() -> [return: bb17, unwind unreachable];"⟩
+  let r11344 ← reg ls ⟨74594, "        _39 = &_", ";"⟩
   let r14085 ← reg ls ⟨14085, "        _", " = Instant::now() -> [return: bb1, unwind unreachable];"⟩
   let r14150 ← reg ls ⟨14150, "        _27 = &_", ";"⟩
   let r14157 ← comparison ls ⟨14157, "        _24 = <Duration as PartialOrd>::", "(move _25, move _28) -> [return: bb14, unwind unreachable];"⟩
@@ -234,10 +234,10 @@ def onePath (ls : Array String) : Option Path := do
     [r14172,r14323,r14384,r14422],⟨r14204,r14217⟩,⟨r16732,r16792⟩,r16802⟩
 
 def twoPath (ls : Array String) : Option Path := do
-  let r10911 ← reg ls ⟨10911, "        _", " = Instant::now() -> [return: bb10, unwind unreachable];"⟩
-  let r10985 ← reg ls ⟨10985, "        _50 = &_", ";"⟩
-  let r11020 ← reg ls ⟨11020, "        _", " = Instant::now() -> [return: bb31, unwind unreachable];"⟩
-  let r11034 ← reg ls ⟨11034, "        _57 = &_", ";"⟩
+  let r10911 ← reg ls ⟨74076, "        _", " = Instant::now() -> [return: bb10, unwind unreachable];"⟩
+  let r10985 ← reg ls ⟨74150, "        _50 = &_", ";"⟩
+  let r11020 ← reg ls ⟨74232, "        _", " = Instant::now() -> [return: bb39, unwind unreachable];"⟩
+  let r11034 ← reg ls ⟨74251, "        _79 = &_", ";"⟩
   let r13454 ← reg ls ⟨13454, "        _", " = Instant::now() -> [return: bb1, unwind unreachable];"⟩
   let r13523 ← reg ls ⟨13523, "        _30 = &_", ";"⟩
   let r13530 ← comparison ls ⟨13530, "        _27 = <Duration as PartialOrd>::", "(move _28, move _31) -> [return: bb15, unwind unreachable];"⟩
@@ -260,12 +260,12 @@ def extract (lib cli : Array String) (timing : Trust.TimingProgram) : Option Pro
   let one ← onePath lib
   let two ← twoPath lib
   let stopped ← reg lib ⟨14493, "        _10 = &_", ";"⟩
-  let r17490 ← reg cli ⟨17490, "        _", " = Instant::now() -> [return: bb89, unwind unreachable];"⟩
-  let r17514 ← reg cli ⟨17514, "        _149 = &_", ";"⟩
-  let r17529 ← reg cli ⟨17529, "        (((_99.7: regexrel::report::Statistics).7: regexrel::report::Timings).", ": u128) = move _146;"⟩
-  let r17599 ← reg cli ⟨17599, "        _", " = Instant::now() -> [return: bb110, unwind unreachable];"⟩
-  let r17609 ← reg cli ⟨17609, "        _181 = &_", ";"⟩
-  let r17619 ← reg cli ⟨17619, "        (((_99.7: regexrel::report::Statistics).7: regexrel::report::Timings).", ": u128) = move _178;"⟩
+  let r17490 ← reg cli ⟨26908, "        _", " = Instant::now() -> [return: bb89, unwind unreachable];"⟩
+  let r17514 ← reg cli ⟨26932, "        _149 = &_", ";"⟩
+  let r17529 ← reg cli ⟨26947, "        (((_99.7: regexrel::report::Statistics).7: regexrel::report::Timings).", ": u128) = move _146;"⟩
+  let r17599 ← reg cli ⟨27017, "        _", " = Instant::now() -> [return: bb110, unwind unreachable];"⟩
+  let r17609 ← reg cli ⟨27027, "        _181 = &_", ";"⟩
+  let r17619 ← reg cli ⟨27037, "        (((_99.7: regexrel::report::Statistics).7: regexrel::report::Timings).", ": u128) = move _178;"⟩
   return ⟨one,two,stopped,⟨⟨r17599,r17609⟩,r17619⟩,⟨⟨r17490,r17514⟩,r17529⟩,timing⟩
 
 def candidate (library cli : String) : Option Program := do

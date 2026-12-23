@@ -20,7 +20,8 @@ open MatchRelG3CliControl (AnalysisError)
 open MatchRelG3Lift (Out Wire)
 open MatchRelG3RawNfa (NativeConfig)
 open PublicMatchExecution (ImageText)
-open PublicPin (Body pin5910 pin14920 pin15145 pin16017 pin52975)
+open PublicPin (Body pin5910 pin15145 pin16017 pin52975)
+open MatchRoute (analyzeBody)
 
 structure Code where
   parseError : Nat
@@ -36,7 +37,7 @@ structure Code where
   inputExit : Nat
   deriving DecidableEq
 
-def canonical : Code := ⟨4,6,8,7,.unsupported,"regex",9,10,11,26,26⟩
+def canonical : Code := ⟨4,6,8,7,.unsupported,"regex",9,10,11,34,34⟩
 
 def readPromoted (blocks : List PublicPin.Block) : Option ErrorKind := do
   let [b] := blocks | none
@@ -164,18 +165,18 @@ theorem report_decoded : readReport pin16017.blocks = some MatchRelA4Unsupported
   repeat first | apply List.Forall₂.cons | apply List.Forall₂.nil | rfl
 
 def pinned : Option (Code × List Block) := do
-  let early ← readArm pin14920.blocks pin15145.blocks pin52975.blocks pin5910.blocks
+  let early ← readArm analyzeBody.blocks pin15145.blocks pin52975.blocks pin5910.blocks
   let report ← readReport pin16017.blocks
   return (early,report)
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 theorem pinned_exact : pinned = some (canonical, MatchRelA4Unsupported.pinnedUnsupported) := by
-  have arm : readArm pin14920.blocks pin15145.blocks pin52975.blocks pin5910.blocks =
+  have arm : readArm analyzeBody.blocks pin15145.blocks pin52975.blocks pin5910.blocks =
       some canonical := by decide +kernel
   simp [pinned, arm, report_decoded]
 
-def bodies : List Body := [pin14920,pin15145,pin52975,pin5910,pin16017]
+def bodies : List Body := [analyzeBody,pin15145,pin52975,pin5910,pin16017]
 
 def decode (mir : String) : Option (Code × List Block) := do
   let rows := Artifact.rows mir
@@ -260,9 +261,10 @@ theorem finish_exact (time : Public.Time) (cfg : NativeConfig) (pattern input : 
   · simp only [kind, decide_false, Bool.false_eq_true, ↓reduceIte]
     rfl
 
-theorem library_code {mir : String} (image : PublicPin.Image mir.toUTF8 PublicPin.pinBodies) :
+set_option maxRecDepth 8192 in
+theorem library_code {mir : String} (image : PublicPin.Image mir.toUTF8 Fix04.PublicPin.pinBodies) :
     decode mir = pinned := by
-  have bound14920 := image.read (List.mem_of_getElem? (i := 30) (a := pin14920) rfl)
+  have bound14920 := image.read (List.mem_of_getElem? (i := 30) (a := analyzeBody) rfl)
   have bound15145 := image.read (List.mem_of_getElem? (i := 31) (a := pin15145) rfl)
   have bound52975 := image.read (List.mem_of_getElem? (i := 119) (a := pin52975) rfl)
   have bound5910 := image.read (List.mem_of_getElem? (i := 4) (a := pin5910) rfl)

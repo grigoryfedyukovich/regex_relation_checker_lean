@@ -53,7 +53,7 @@ structure ReturnCode where
   deriving DecidableEq
 
 def ReturnCode.canonical : ReturnCode :=
-  ⟨Comparator.canonical, .unsupported, .unsupported, .unsupported, 26, 49, 48, 19⟩
+  ⟨Comparator.canonical, .unsupported, .unsupported, .unsupported, 34, 61, 60, 19⟩
 
 def kindAt (rows : Array String) (line : Nat) : Option ErrorKind := do
   match ← rows[line - 1]? with
@@ -75,39 +75,40 @@ def ReturnCode.read (mir : String) : Option ReturnCode := do
       (11146, "const analyze_binary_with_backend::promoted[1]: &FrontendErrorKind = {"),
       (11152, "        _0 = &_1;"),
       (11153, "        return;"),
-      (11308, "        _9 = move ((_6 as Err).0: parser::FrontendError);"),
-      (11310, "        _16 = const \"regex\";"),
-      (11316, "        _19 = move ((_6 as Err).0: parser::FrontendError);"),
-      (11317, "        _20 = <FrontendError as Into<AnalyzeError>>::into(copy _19) -> [return: bb11, unwind unreachable];"),
-      (11321, "        _14 = unsupported_report(move _15, move _16, copy _9, copy _2, move _17, copy _3) -> [return: bb10, unwind unreachable];"),
-      (11325, "        _0 = Result::<report::Report, AnalyzeError>::Ok(move _14);"),
-      (11326, "        goto -> bb§;"),
-      (11330, "        _0 = Result::<report::Report, AnalyzeError>::Err(move _20);"),
-      (11331, "        goto -> bb§;"),
-      (11402, "        return;"),
-      (10945, "        _23 = move ((_20 as Err).0: parser::FrontendError);"),
-      (10946, "        _29 = const \"left\";"),
-      (10952, "        _32 = move ((_20 as Err).0: parser::FrontendError);"),
-      (10953, "        _33 = <FrontendError as Into<AnalyzeError>>::into(copy _32) -> [return: bb20, unwind unreachable];"),
-      (10957, "        _28 = unsupported_report(copy _1, move _29, copy _23, copy _4, move _30, copy _5) -> [return: bb19, unwind unreachable];"),
-      (10961, "        _0 = Result::<report::Report, AnalyzeError>::Ok(move _28);"),
-      (10962, "        goto -> bb§;"),
-      (10966, "        _0 = Result::<report::Report, AnalyzeError>::Err(move _33);"),
-      (10967, "        goto -> bb§;"),
-      (10994, "        _38 = move ((_35 as Err).0: parser::FrontendError);"),
-      (10995, "        _44 = const \"right\";"),
-      (11001, "        _47 = move ((_35 as Err).0: parser::FrontendError);"),
-      (11002, "        _48 = <FrontendError as Into<AnalyzeError>>::into(copy _47) -> [return: bb29, unwind unreachable];"),
-      (11006, "        _43 = unsupported_report(copy _1, move _44, copy _38, copy _4, move _45, copy _5) -> [return: bb28, unwind unreachable];"),
-      (11010, "        _0 = Result::<report::Report, AnalyzeError>::Ok(move _43);"),
-      (11011, "        goto -> bb§;"),
-      (11015, "        _0 = Result::<report::Report, AnalyzeError>::Err(move _48);"),
-      (11016, "        goto -> bb§;"),
-      (11107, "    bb48: {"),
-      (11108, "        drop(_§) -> [return: bb§, unwind unreachable];"),
-      (11111, "    bb49: {"),
-      (11112, "        return;")] | none
-  guard (unaryOk == unaryErr && leftOk == leftErr && rightOk == rightErr && target == 49)
+      (74531, "        _9 = move ((_6 as Err).0: parser::FrontendError);"),
+      (74533, "        _16 = const \"regex\";"),
+      (74539, "        _19 = move ((_6 as Err).0: parser::FrontendError);"),
+      (74540, "        _20 = <FrontendError as Into<AnalyzeError>>::into(copy _19) -> [return: bb11, unwind unreachable];"),
+      (74544, "        _14 = unsupported_report(move _15, move _16, copy _9, copy _2, move _17, copy _3) -> [return: bb10, unwind unreachable];"),
+      (74548, "        _0 = Result::<report::Report, AnalyzeError>::Ok(move _14);"),
+      (74549, "        goto -> bb§;"),
+      (74553, "        _0 = Result::<report::Report, AnalyzeError>::Err(move _20);"),
+      (74554, "        goto -> bb§;"),
+      (74677, "    bb34: {"),
+      (74678, "        return;"),
+      (74110, "        _23 = move ((_20 as Err).0: parser::FrontendError);"),
+      (74111, "        _29 = const \"left\";"),
+      (74117, "        _32 = move ((_20 as Err).0: parser::FrontendError);"),
+      (74118, "        _33 = <FrontendError as Into<AnalyzeError>>::into(copy _32) -> [return: bb20, unwind unreachable];"),
+      (74122, "        _28 = unsupported_report(copy _1, move _29, copy _23, copy _4, move _30, copy _5) -> [return: bb19, unwind unreachable];"),
+      (74126, "        _0 = Result::<report::Report, AnalyzeError>::Ok(move _28);"),
+      (74127, "        goto -> bb§;"),
+      (74131, "        _0 = Result::<report::Report, AnalyzeError>::Err(move _33);"),
+      (74132, "        goto -> bb§;"),
+      (74159, "        _38 = move ((_35 as Err).0: parser::FrontendError);"),
+      (74160, "        _44 = const \"right\";"),
+      (74166, "        _47 = move ((_35 as Err).0: parser::FrontendError);"),
+      (74167, "        _48 = <FrontendError as Into<AnalyzeError>>::into(copy _47) -> [return: bb29, unwind unreachable];"),
+      (74171, "        _43 = unsupported_report(copy _1, move _44, copy _38, copy _4, move _45, copy _5) -> [return: bb28, unwind unreachable];"),
+      (74175, "        _0 = Result::<report::Report, AnalyzeError>::Ok(move _43);"),
+      (74176, "        goto -> bb§;"),
+      (74180, "        _0 = Result::<report::Report, AnalyzeError>::Err(move _48);"),
+      (74181, "        goto -> bb§;"),
+      (74349, "    bb60: {"),
+      (74350, "        drop(_§) -> [return: bb§, unwind unreachable];"),
+      (74353, "    bb61: {"),
+      (74354, "        return;")] | none
+  guard (unaryOk == unaryErr && leftOk == leftErr && rightOk == rightErr && target == 61)
   return ⟨comparator, ← kindAt rows 11415, ← kindAt rows 11140, ← kindAt rows 11151,
     unaryOk, leftOk, rightOk, leftTree⟩
 
@@ -167,14 +168,14 @@ def ReturnCode.resume (code : ReturnCode) (side : Side) (error : FrontendError) 
     if unsupported then some (FrontendFailure.unsupported side error, ResultArm.unsupportedReport)
     else (code.comparator.convert side error).map (·, ResultArm.inputError)
   match join, side with
-  | 26, .regex => return ⟨output, arm, [], 26⟩
-  | 49, .left => return ⟨output, arm, [], 49⟩
-  | 48, .right =>
+  | 34, .regex => return ⟨output, arm, [], 34⟩
+  | 61, .left => return ⟨output, arm, [], 61⟩
+  | 60, .right =>
     let owners := [(19, ())]
     let () ← owners.lookup code.leftTree
     let surviving := owners.filter (fun (slot, _) => slot != code.leftTree)
     guard surviving.isEmpty
-    return ⟨output, arm, [code.leftTree], 49⟩
+    return ⟨output, arm, [code.leftTree], 61⟩
   | _, _ => none
 
 def released : Side → List Nat
@@ -182,8 +183,8 @@ def released : Side → List Nat
   | _ => []
 
 def returnBlock : Side → Nat
-  | .regex => 26
-  | _ => 49
+  | .regex => 34
+  | _ => 61
 
 theorem resume_exact (p : Image pg) (side : Side) (e : FrontendError) :
     p.code.resume side e = some ⟨frontendFailure side e, ResultArm.forKind e.kind,
@@ -212,7 +213,7 @@ theorem first_error (p : Image pg) (ctx : Canonical.Context) (viaCLI : Bool)
     (width : left.utf8ByteSize < 2^64) (e : FrontendError)
     (h : SourceMatch.Parse.run ctx.cfg left = .error e) :
     run p ctx viaCLI (.pair kind left right) = some (.error
-      ⟨frontendFailure .left e, ResultArm.forKind e.kind, [], 49⟩) := by
+      ⟨frontendFailure .left e, ResultArm.forKind e.kind, [], 61⟩) := by
   simp only [run, TextPreparation.first_error p.preparation ctx.route ctx.cfg ctx.first viaCLI
     kind left right ctx.accepted width e h, Bind.bind, Option.bind_some, recheck_exact]
   rfl
@@ -224,7 +225,7 @@ theorem second_error (p : Image pg) (ctx : Canonical.Context) (viaCLI : Bool)
     (parsed : SourceMatch.Parse.run ctx.cfg left = .ok tree)
     (h : SourceMatch.Parse.run ctx.cfg right = .error e) :
     run p ctx viaCLI (.pair kind left right) = some (.error
-      ⟨frontendFailure .right e, ResultArm.forKind e.kind, [19], 49⟩) := by
+      ⟨frontendFailure .right e, ResultArm.forKind e.kind, [19], 61⟩) := by
   simp only [run, TextPreparation.second_error p.preparation ctx viaCLI kind left right width
     pinned tree e parsed h, Bind.bind, Option.bind_some, recheck_exact]
   rfl
@@ -233,7 +234,7 @@ theorem unary_error (p : Image pg) (ctx : Canonical.Context) (viaCLI : Bool)
     (text : String) (width : Observed.InRange (.empty text)) (pinned : ctx.pin = pin)
     (e : FrontendError) (h : SourceMatch.Parse.run ctx.cfg text = .error e) :
     run p ctx viaCLI (.empty text) = some (.error
-      ⟨frontendFailure .regex e, ResultArm.forKind e.kind, [], 26⟩) := by
+      ⟨frontendFailure .regex e, ResultArm.forKind e.kind, [], 34⟩) := by
   rw [run, TextPreparation.run_exact p.preparation ctx viaCLI _ width pinned]
   simp [TextPreparation.readSource, h, Except.map, Except.mapError, recheck_exact, released,
     returnBlock]

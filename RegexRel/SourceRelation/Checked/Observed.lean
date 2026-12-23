@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceRelation.Checked.Clock
 public import RegexRel.SourceRelation.Checked.Process
@@ -129,7 +130,7 @@ theorem publish_exact {ctx : Canonical.Context} {image : Image} {x : Request} {b
       seen.timed.trace.clock = some seen.timed.worker := (RelationEvidence.check_sound checked).2.1
   have validated := validation_projects b.profile seen.timed.worker (fun word found =>
     (RelationEvidence.found_least checked found).1)
-  have check := PinnedValidation.validate_prepared_exact (ProcessPin.nfa_bound ctx.pin.loaded)
+  have check := PinnedValidation.validate_prepared_exact (SourceMatch.Fix04.ProcessPin.nfa_bound ctx.pin.loaded)
     b (beforeValidation seen.timed.worker)
   rw [validated] at check
   unfold publish

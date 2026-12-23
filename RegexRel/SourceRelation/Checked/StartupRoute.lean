@@ -1,6 +1,7 @@
 module
 
 public import RegexRel.SourceRelation.Checked.HeaderRoute
+public import RegexRel.SourceRelation.Checked.CliFix04
 public import RegexRel.SourceMatch.Trust.LexicalRoute
 
 /-! Configuration startup executes first-party file selection, error construction,
@@ -487,7 +488,8 @@ def runShape (rows : List String) : Bool :=
         s!"    bb{returnAt}: " ++ "{", "        return;", "    }"]
       body.take startupRows.length == startupRows &&
         body.drop (body.length - cleanup.length) == cleanup
-    layout 137 138 || layout 138 139
+    layout 137 138 || layout 138 139 ||
+      ((CliFix04.checkedCode rows 26049).isSome && layout 135 136)
 
 def libraryBodies : List Body :=
   [defaultConfig, errorDisplay, loadRaw, readErrorClosure, parseErrorClosure, validateConfig, exitRange]

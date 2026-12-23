@@ -1,6 +1,7 @@
 module
 
 public import RegexRel.SourceRelation.Checked.AnalysisFormatBytes
+public import RegexRel.SourceRelation.Checked.CliFix04
 public import RegexRel.SourceRelation.Checked.ReportContinuation
 
 /-! The reached validators compute the arguments of Internal from the
@@ -162,7 +163,9 @@ def readCli (cli : String) : Option CliFormats := do
   let rows := (Artifact.rows cli).toArray
   return ⟨← AnalysisFormatBytes.read rows 19425 54 68 2,
     ← AnalysisFormatBytes.read rows 19510 9 2 1,
-    ← AnalysisFormatBytes.read rows 16564 35 4 1⟩
+    ← AnalysisFormatBytes.read rows 16564 35 4 1 <|> (do
+      guard ((CliFix04.checkedCode rows.toList 25815).isSome)
+      AnalysisFormatBytes.read rows 26002 37 4 1)⟩
 
 structure Image (mir cli : String) where
   caller : ReportContinuation.Image mir cli
@@ -296,8 +299,9 @@ def CliFormats.diagnostic (formats : CliFormats) (code : ReportContinuation.Erro
 
 def CliFormats.main (formats : CliFormats) (code : ReportContinuation.MainCode)
     (header : ByteArray) (err : UInt8 × String) : Option Delivery.Seen := do
-  guard (code.error == 17 && code.codeField == 0 && code.messageField == 1)
-  guard (CallRoute.release [28,3,1] [23,24,25] code.cleanup)
+  guard (code.codeField == 0 && code.messageField == 1)
+  guard ((code.error == 17 && CallRoute.release [28,3,1] [23,24,25] code.cleanup) ||
+    (code.error == 20 && CallRoute.release [30,1] [26,27] code.cleanup))
   let text ← AnalysisFormatBytes.render formats.stderr [err.2]
   return ⟨.exit err.1,header,text.toUTF8⟩
 
@@ -306,9 +310,10 @@ def handoff (image : Image mir cli) (viaCLI : Bool) (header : ByteArray) (args :
   | .internal _ msg =>
     if !viaCLI then some (.direct (.error msg)) else do
       let code := image.caller.code
-      guard (code.route.error == 87 && code.route.residual == 136)
+      guard (code.route.error == 87 && (code.route.residual == 136 || code.route.residual == 134))
       let err ← image.formats.diagnostic code.diagnostic args msg
-      guard (CallRoute.release [94,1] [137,138] code.route.cleanup)
+      guard (CallRoute.release [94,1] [137,138] code.route.cleanup ||
+        CallRoute.release [94,1] [135,136] code.route.cleanup)
       return .terminate (← image.formats.main code.main header err)
   | .report reply fields => ReportContinuation.handoff image.caller.code viaCLI header args (.report reply fields)
 
@@ -320,12 +325,13 @@ theorem handoff_exact (image : Image mir cli) (viaCLI : Bool) (header : ByteArra
   | internal word msg =>
     cases viaCLI
     · rfl
-    · simp [handoff,ReportContinuation.handoff,image.caller.exactCode,image.formatsExact,
-        CliFormats.diagnostic,ReportContinuation.renderInternal,
-        CliFormats.main,ReportContinuation.mainError,ReportContinuation.canonical,
-        CallRoute.release]
-      rw [cli_arguments_exact]
-      simp [cliExpected,AnalysisFormatBytes.render,String.append_assoc,ByteArray.append_assoc]
+    · rcases image.caller.exactCode with same | same <;>
+        simp [handoff,ReportContinuation.handoff,same,image.formatsExact,
+          CliFormats.diagnostic,ReportContinuation.renderInternal,
+          CliFormats.main,ReportContinuation.mainError,ReportContinuation.canonical,
+          ReportContinuation.canonical04,CallRoute.release] <;>
+        rw [cli_arguments_exact] <;>
+        simp [cliExpected,AnalysisFormatBytes.render,String.append_assoc,ByteArray.append_assoc]
 
 def run (image : Image mir cli) (viaCLI : Bool) (header : ByteArray) (args : List String)
     (x : Request) (cfg : Settings) (built : Prepared) (raw : BackendReport) (times : Phases) :

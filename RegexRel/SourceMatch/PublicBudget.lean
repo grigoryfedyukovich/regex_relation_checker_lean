@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceMatch.Public
 
@@ -34,7 +35,7 @@ theorem Detail.sufficient (d : Detail files.nfa rs t cfg pattern subject tree g 
   rw [count]
   exact room.trans (Nat.le_max_right ..)
 
-theorem sufficient (pin : PublicPin.load files = some p) (domain : Domain rs t cfg pattern subject)
+theorem sufficient (pin : Fix04.PublicPin.load files = some p) (domain : Domain rs t cfg pattern subject)
     (grammar : RegexSourceLanguage.TextAdmission cfg.policy pattern.toList)
     (room : subject.length + 1 ≤ cfg.cap.toNat)
     (timely : ∀ i < subject.length, nanos t.worker i < 1000000 * cfg.deadline.toNat) :
@@ -48,7 +49,7 @@ theorem sufficient (pin : PublicPin.load files = some p) (domain : Domain rs t c
   exact ⟨_,returned,answer.definite.mpr fits,answer.yes.trans (and_iff_right fits),
     answer.no.trans (and_iff_right fits)⟩
 
-theorem Detail.extension (pin : PublicPin.load files = some p)
+theorem Detail.extension (pin : Fix04.PublicPin.load files = some p)
     (d : Detail files.nfa rs t cfg pattern subject tree g r out o)
     (domain : Domain rs u cfg pattern subject)
     (prefixReads : ∀ i < r.polls, nanos t.worker i = nanos u.worker i) :
@@ -67,7 +68,7 @@ theorem Detail.extension (pin : PublicPin.load files = some p)
   subst w
   exact ⟨returned,later,replay,d'⟩
 
-theorem Detail.same_report (pin : PublicPin.load files = some p)
+theorem Detail.same_report (pin : Fix04.PublicPin.load files = some p)
     (d : Detail files.nfa rs t cfg pattern subject tree g r out o)
     (domain : Domain rs u cfg pattern subject)
     (prefixReads : ∀ i < r.polls, nanos t.worker i = nanos u.worker i)
@@ -78,7 +79,7 @@ theorem Detail.same_report (pin : PublicPin.load files = some p)
   rw [(d.extension pin domain prefixReads).1,otherPhases]
   simp only [resultRecord, MatchRelG3RawNfa.observedRaw, terminal]
 
-theorem Detail.replay (pin : PublicPin.load files = some p)
+theorem Detail.replay (pin : Fix04.PublicPin.load files = some p)
     (d : Detail files.nfa rs t cfg pattern subject tree g r out o) :
     ∃ reads : Clock.Reads r.polls, reads.Agrees t.worker ∧
       out.trace.flatMap Timed.Action.reads = reads.events ∧

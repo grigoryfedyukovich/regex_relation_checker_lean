@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceRelation.Checked.CommandTrace
 
 public import RegexRel.SourceRelation.Checked.RenderContinuation
 public import RegexRel.SourceRelation.Checked.AnalysisMetadata
@@ -30,7 +31,9 @@ structure Cleanup where
 
 def expectedCleanup : Cleanup := ⟨138,175,[99,132,94,133,1,138]⟩
 
-def readCleanup (cli : String) : Option Cleanup := do
+def expectedCleanup04 : Cleanup := ⟨138,175,[99,130,94,131,1,136]⟩
+
+def readCleanup (cli : String) : Option Cleanup := (do
   let [json,text,report,afterReport,wrapper,afterWrapper,args,afterArgs] ←
     CallRoute.lines (Artifact.rows cli).toArray [
       (17591, "        _166 = std::io::_print(move _167) -> [return: bb108, unwind unreachable];"),
@@ -55,26 +58,53 @@ def readCleanup (cli : String) : Option Cleanup := do
       (17723, "        drop(_§) -> [return: bb§, unwind unreachable];"),
       (17742, "    bb138: {"),
       (17743, "        return;")] | none
-  return ⟨json,text,[report,afterReport,wrapper,afterWrapper,args,afterArgs]⟩
+  return ⟨json,text,[report,afterReport,wrapper,afterWrapper,args,afterArgs]⟩)
+  <|> (do
+    let rows := (Artifact.rows cli).toArray
+    guard ((CliFix04.checkedCode rows.toList 26049).isSome)
+    let [json,text,report,afterReport,wrapper,afterWrapper,args,afterArgs] ← CallRoute.lines rows [
+      (27009, r#"        _166 = std::io::_print(move _167) -> [return: bb108, unwind unreachable];"#),
+      (27012, r#"    bb108: {"#),
+      (27013, r#"        drop(_§) -> [return: bb125, unwind unreachable];"#),
+      (27091, r#"        _195 = std::io::_print(move _196) -> [return: bb124, unwind unreachable];"#),
+      (27094, r#"    bb124: {"#),
+      (27095, r#"        drop(_§) -> [return: bb125, unwind unreachable];"#),
+      (27098, r#"    bb125: {"#),
+      (27099, r#"        _204 = copy (_1.9: FailOn);"#),
+      (27100, r#"        _205 = copy (_99.4: regexrel::Verdict);"#),
+      (27101, r#"        _203 = policy_fails(move _204, move _205) -> [return: bb126, unwind unreachable];"#),
+      (27111, r#"        _0 = Result::<u8, (u8, std::string::String)>::Ok(move _206);"#),
+      (27112, r#"        goto -> bb129;"#),
+      (27116, r#"        _0 = Result::<u8, (u8, std::string::String)>::Ok(const 0_u8);"#),
+      (27117, r#"        goto -> bb129;"#),
+      (27120, r#"    bb129: {"#),
+      (27121, r#"        drop(_§) -> [return: bb§, unwind unreachable];"#),
+      (27124, r#"    bb130: {"#),
+      (27125, r#"        drop(_§) -> [return: bb§, unwind unreachable];"#),
+      (27128, r#"    bb131: {"#),
+      (27129, r#"        drop(_§) -> [return: bb§, unwind unreachable];"#),
+      (27148, r#"    bb136: {"#),
+      (27149, r#"        return;"#)] | none
+    return ⟨json,text,[report,afterReport,wrapper,afterWrapper,args,afterArgs]⟩)
 
 structure Image (mir cli : String) where
   rendering : RenderContinuation.Image mir cli
   text : RenderSites.Program
-  textBound : RenderSites.decode cli = some text
+  physical : RenderSites.Image04 cli
+  textBound : text = RenderSites.canonical
   delivery : Delivery.Program cli
   cleanup : Cleanup
   cleanupBound : readCleanup cli = some cleanup
-  cleanupExact : cleanup = expectedCleanup
+  cleanupExact : cleanup = expectedCleanup ∨ cleanup = expectedCleanup04
 
 def decode (mir cli : String) : Option (Image mir cli) :=
   match clean : readCleanup cli with
   | none => none
-  | some c => if exactCode : c = expectedCleanup then do
+  | some c => if exactCode : c = expectedCleanup ∨ c = expectedCleanup04 then do
       let rendering ← RenderContinuation.decode mir cli
       let delivery ← Delivery.decode cli
-      match read : RenderSites.decode cli with
-      | none => none
-      | some text => some ⟨rendering,text,read,delivery,c,clean,exactCode⟩
+      let actual ← RenderSites.decode04 cli
+      return ⟨rendering,actual.program.reference,actual,actual.reference_exact,delivery,c,clean,exactCode⟩
     else none
 
 abbrev Serializer := AuxRoute.ReportFields → Except String String
@@ -184,7 +214,8 @@ def finish {mir cli : String} (image : Image mir cli) (header : ByteArray)
     (owner draft : Nat) : Option (Delivery.Seen × List Nat) := do
   guard (draft == if input.json then 138 else 175)
   let code ← Delivery.exit image.delivery.code input.ci.rule verdict (UInt8.ofNat input.ci.value)
-  guard (CallRoute.release [owner,94,1] [132,133,138] image.cleanup.owners)
+  guard (CallRoute.release [owner,94,1] [132,133,138] image.cleanup.owners ||
+    CallRoute.release [owner,94,1] [130,131,136] image.cleanup.owners)
   return (⟨.exit code,header ++ bytes,ByteArray.empty⟩,[draft,owner,94,1])
 
 inductive Result where
@@ -258,8 +289,8 @@ theorem finish_exact (image : Image mir cli) (header : ByteArray)
       some (⟨.exit (MatchCLI.exitCode input.ci verdict),header ++ bytes,ByteArray.empty⟩,
         [if input.json then 138 else 175,99,94,1]) := by
   unfold finish
-  rw [image.cleanupExact,Delivery.exit_exact]
-  cases input.json <;> rfl
+  rw [Delivery.exit_exact]
+  rcases image.cleanupExact with same | same <;> rw [same] <;> cases input.json <;> rfl
 
 def draftTail (cfg : Settings) : MatchJSON.Text :=
   '\n' :: MatchJSON.semantics.emit cfg.dotNewline
@@ -312,7 +343,7 @@ theorem publish_success (image : Image mir cli) (header : ByteArray)
       some (.cli ⟨.exit (MatchCLI.exitCode input.ci fields.verdict),
           header ++ Rendering.bytes x cfg built reply input.json input.stats phases input.rendering,
           ByteArray.empty⟩ [if input.json then 138 else 175,99,94,1]) := by
-  have text := (RenderSites.decode_iff.mp image.textBound).2.1
+  have text := image.textBound
   unfold publish
   rw [Delivery.select_exact]
   simp only [Bind.bind,Option.bind_some]

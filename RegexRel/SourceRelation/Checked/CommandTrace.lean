@@ -11,6 +11,25 @@ owned workers. Its evidence file records the independently replayable
 FIFO steps and binds the actual clock sites. The consumer uses no worker. -/
 
 @[expose] public section
+namespace RegexRel.SourceRelation.Checked.RenderSites
+
+/-- The 4.1 reference formatter is used for the legacy comparison lemmas.
+Its timing-slot controls are abstract. Fix 04 publication consumes the
+separate append and show-statistics branches from the checked image. -/
+def Program04.reference (p : Program04) : Program :=
+  ⟨p.selector,p.choose,p.json,{ p.text with
+    stats := canonical.text.stats
+    unknown := canonical.text.unknown
+    placeholder := canonical.text.placeholder
+    backwards := canonical.text.backwards }⟩
+
+theorem Image04.reference_exact {cli : String} (im : Image04 cli) :
+    im.program.reference = canonical := by
+  rw [im.exactCode]
+  rfl
+
+end RegexRel.SourceRelation.Checked.RenderSites
+
 namespace RegexRel.SourceRelation.Checked.CommandTrace
 
 open SourceMatch RelationEvidence
@@ -28,7 +47,8 @@ structure Program (pin : Canonical.Capture) where
   clock : ClockSites.Program
   sites : ClockSites.decode pin.mir cli = some clock
   render : RenderSites.Program
-  text : RenderSites.decode cli = some render
+  physical : RenderSites.Image04 cli
+  text : render = RenderSites.canonical
   delivery : Delivery.Program cli
 
 def load (pin : Canonical.Capture) (cli : String) : Option (Program pin) := do
@@ -41,9 +61,9 @@ def load (pin : Canonical.Capture) (cli : String) : Option (Program pin) := do
       match c : ClockSites.decode pin.mir cli with
       | none => none
       | some clock =>
-        match t : RenderSites.decode cli with
-        | none => none
-        | some render => some ⟨cli,h,pipeline,entry,a,clock,c,render,t,delivery⟩
+        let actual ← RenderSites.decode04 cli
+        return ⟨cli,h,pipeline,entry,a,clock,c,actual.program.reference,actual,
+          actual.reference_exact,delivery⟩
   else none
 
 variable {ctx : Canonical.Context} {program : Program ctx.pin}

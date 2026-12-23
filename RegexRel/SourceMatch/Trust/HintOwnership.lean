@@ -13,7 +13,7 @@ open MatchRelA4Unsupported (FrontendError)
 open MatchRelG3RawNfa (NativeConfig)
 open RustNfaArena (Resources)
 open RustParserAnchors (eraseAnchors)
-open PublicPin (Block pin53651 pin53713)
+open PublicPin (Block pin53651)
 
 def field := "(_1.4: std::option::Option<std::string::String>)"
 
@@ -47,13 +47,13 @@ theorem pinned_read : read pin53651.blocks = some pinned := by
 structure Certificate (mir : String) where
   program : Program
   body : PublicPin.Bound pin53651 (Artifact.rows mir)
-  caller : PublicPin.Bound pin53713 (Artifact.rows mir)
+  caller : PublicPin.Bound Parser.parseEntry (Artifact.rows mir)
   decoded : read pin53651.blocks = some program
 
 def certify (mir : String) : Option (Certificate mir) := do
   let rows := Artifact.rows mir
   if body : pin53651.check rows = true then
-    if caller : pin53713.check rows = true then
+    if caller : Parser.parseEntry.check rows = true then
       match decoded : read pin53651.blocks with
       | none => none
       | some program => some ⟨program, PublicPin.Body.check_iff.mp body, PublicPin.Body.check_iff.mp caller, decoded⟩

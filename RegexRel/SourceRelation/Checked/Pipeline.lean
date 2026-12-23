@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceMatch.Trust.ClassEscape
 public import RegexRel.SourceMatch.Trust.Outgoing
@@ -86,7 +87,7 @@ theorem finish_exact (ctx : Canonical.Context) (p : Program ctx.pin.mir) (b : Pr
   | some worker =>
     simp only [Bind.bind,Option.bind_some,
       WitnessReplay.validate_run_exact p.validator b p.base.worker ctx.accepted.2.2 ran,
-      WitnessReplay.pinned_exact p.validator (ProcessPin.nfa_bound ctx.pin.loaded)]
+      WitnessReplay.pinned_exact p.validator (SourceMatch.Fix04.ProcessPin.nfa_bound ctx.pin.loaded)]
     rfl
 
 def guarded (ctx : Canonical.Context) (p : Program ctx.pin.mir) (b : Prepared) :=
@@ -104,7 +105,7 @@ theorem guarded_exact (ctx : Canonical.Context) (p : Program ctx.pin.mir) (b : P
 
 def analyze (ctx : Canonical.Context) (p : Program ctx.pin.mir) (x : RelationModel.Request) :
     Option AnalysisReturn := do
-  let selector ← SourceBridgeSelector.decode PublicPin.cli16620
+  let selector ← SourceBridgeSelector.decode SourceMatch.Fix04.runner
   let route ← selector.resolve ctx.route
   if route ≠ canonical then none else
     match ← Trust.ClassEscape.read p.parser ctx.cfg x with

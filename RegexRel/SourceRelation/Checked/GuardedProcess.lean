@@ -35,7 +35,7 @@ theorem linked {pin : Canonical.Capture} (pg : Program pin) :
     (PinDelta.update pin.files pg.candidate.main pg.candidate.cli).builtin.publicFiles.nfa.mir =
       pin.mir.toUTF8 :=
   ⟨GuardSites.delta_exact pg.decoded,pg.candidate.amended,
-    Option.some.inj ((GuardSites.source_exact pg.decoded).symm.trans pg.image.text),pin.same⟩
+    ((RenderSites.decode_iff.mp (GuardSites.source_exact pg.decoded)).2.1).trans pg.image.text.symm,pin.same⟩
 
 def config (pin : Canonical.Capture) (l : Launch) (d : Draft) :=
   Observed.configure (env pin l) d.clock

@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceMatch.Trust.Ownership
 public import RegexRel.SourceMatch.Trust.Frontend
@@ -362,7 +363,7 @@ theorem workers_agree (p : Program mir) (b : Prepared) (cap deadline : Nat)
 context have already passed the pin and domain checks. -/
 def analyze (ctx : Canonical.Context) (p : Program ctx.pin.mir) (x : RelationModel.Request) :
     Option AnalysisReturn := do
-  let selector ← SourceBridgeSelector.decode PublicPin.cli16620
+  let selector ← SourceBridgeSelector.decode SourceMatch.Fix04.runner
   let route ← selector.resolve ctx.route
   if route ≠ canonical then none else
     match ← Trust.Frontend.read p.frontend ctx.cfg x with
@@ -483,7 +484,7 @@ theorem inspected_analysis (width : Observed.InRange context.request)
   have checked := (bound_exact.mp (timed_sound verified).2.2.2).2
   have projected := validation_projects graph.profile timed.worker (fun word found =>
     (RelationEvidence.found_least checked found).1)
-  have validated := PinnedValidation.validate_prepared_exact (ProcessPin.nfa_bound ctx.pin.loaded)
+  have validated := PinnedValidation.validate_prepared_exact (SourceMatch.Fix04.ProcessPin.nfa_bound ctx.pin.loaded)
     graph (beforeValidation timed.worker)
   rw [projected] at validated
   let env := Observed.configure ctx timed.trace

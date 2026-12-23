@@ -3,6 +3,8 @@ module
 public import RegexRel.SourceRelation.Checked.Pipeline
 public import RegexRel.SourceRelation.Diagnostics
 public import RegexRel.SourceMatch.EmitFirst
+public import RegexRel.SourceMatch.Fix04.PublicPinBodies
+public import RegexRel.SourceRelation.Checked.CliFix04
 
 /-! CLI writes and early exits. The interpreter checks the local call and
 return edges from run and main, the rule and verdict switches in policy_fails,
@@ -322,7 +324,10 @@ def jsonFormat : Pin.Body := ⟨18055, "fn run::{closure#3}(_1: {closure@src/mai
 def fixed : List Pin.Body :=
   [entry,runner,policy,yes,no,renderError,configLoad,configCheck,configFormat,jsonFormat]
 
-def shape (lines : List String) := fixed.all (·.check lines)
+def shape (lines : List String) :=
+  fixed.all (·.check lines) ||
+    ((CliFix04.checkedCode lines 25815).isSome && (CliFix04.checkedCode lines 26049).isSome &&
+      (fixed.drop 2).all (·.check lines))
 
 /-- Only the channel varies in this instruction. Register and continuation
 selection are checked for each individual call. -/
@@ -388,22 +393,33 @@ def canonical : Control :=
     [("0",130),("otherwise",129)],[("0",109),("otherwise",88)],
     0,1,false,false,true,true,true,false,true,false,2,3⟩
 
-def operands (ls : List String) : Option Control := do
-  let main := rows (← entry.select ls)
-  let run := rows (← runner.select ls)
-  let test := rows (← policy.select ls)
-  return ⟨← readSwitch test 0 3 ["        _3 = discriminant(_1);"],
-    ← readSwitch test 3 6 ["        _6 = discriminant(_2);"],
-    ← readSwitch run 128 208 [],
-    ← readSwitch run 86 134 [
-      "        _133 = move ((_100 as Continue).0: regexrel::Report);",
-      "        _99 = move _133;","        _134 = copy (_1.6: bool);"],
-    ← readVerdict (rows (← yes.select ls)), ← readVerdict (rows (← no.select ls)),
-    ← readBool test 5, ← readBool test 6, ← readBool test 7,
-    ← readWrite run 107 166 167 108, ← readWrite run 125 200 201 126,
-    ← readWrite main 20 29 30 21, ← readWrite run 21 30 31 22,
-    ← readWrite main 13 15 16 14,
-    ← readConstant ls "INPUT_ERROR_EXIT", ← readConstant ls "INTERNAL_ERROR_EXIT"⟩
+def operands (ls : List String) : Option Control :=
+  let read (main run : List String) (fix04 : Bool) : Option Control := do
+    let test := rows (← policy.select ls)
+    let exitSwitch ← if fix04 then
+      (do
+        let exits ← readSwitch run 126 203 []
+        -- The checked Fix 04 control flow uses the same two exit roles.
+        guard (exits == [("0",128),("otherwise",127)])
+        pure (exits.map (fun (tag, pc) => (tag, pc + 2))))
+      else readSwitch run 128 208 []
+    return ⟨← readSwitch test 0 3 ["        _3 = discriminant(_1);"],
+      ← readSwitch test 3 6 ["        _6 = discriminant(_2);"],
+      exitSwitch,
+      ← readSwitch run 86 134 [
+        "        _133 = move ((_100 as Continue).0: regexrel::Report);",
+        "        _99 = move _133;","        _134 = copy (_1.6: bool);"],
+      ← readVerdict (rows (← yes.select ls)), ← readVerdict (rows (← no.select ls)),
+      ← readBool test 5, ← readBool test 6, ← readBool test 7,
+      ← readWrite run 107 166 167 108,
+      ← if fix04 then readWrite run 123 195 196 124 else readWrite run 125 200 201 126,
+      ← if fix04 then readWrite main 23 31 32 24 else readWrite main 20 29 30 21,
+      ← readWrite run 21 30 31 22,
+      ← if fix04 then readWrite main 16 17 18 17 else readWrite main 13 15 16 14,
+      ← readConstant ls "INPUT_ERROR_EXIT", ← readConstant ls "INTERNAL_ERROR_EXIT"⟩
+
+  (do read (rows (← entry.select ls)) (rows (← runner.select ls)) false)
+  <|> (do read (rows (← CliFix04.checkedCode ls 25815)) (rows (← CliFix04.checkedCode ls 26049)) true)
 
 structure Program (cli : String) where
   code : Control
@@ -437,10 +453,10 @@ theorem decode_iff :
       · grind
     · contradiction
 
-theorem admitted_block (p : Program cli) {site : Pin.Body} (present : site ∈ fixed)
-    {b : Pin.Block} (here : b ∈ site.blocks) :
+theorem admitted_block {cli : String} (legacy : fixed.all (·.check (rows cli)) = true)
+    {site : Pin.Body} (present : site ∈ fixed) {b : Pin.Block} (here : b ∈ site.blocks) :
     ∃ raw, site.select (rows cli) = some raw ∧ b.select (rows raw) = some b.body :=
-  Pin.checked_block (List.all_eq_true.mp p.fixedSites site present) here
+  Pin.checked_block (List.all_eq_true.mp legacy site present) here
 
 def route (edges : List (String × Nat)) (tag : String) : Option Nat :=
   branchTarget edges tag <|> branchTarget edges "otherwise"
@@ -982,7 +998,13 @@ def readSide (lines : List String) (b : Pin.Body) (pc reg : Nat) : Option Side :
 def readLabels (mir : String) : Option Labels := do
   let source := rows mir
   let binary :: unary :: _ := Diagnostics.diagnosticBodies | none
-  return ⟨← readSide source binary 16 29,← readSide source binary 25 44,← readSide source unary 7 16⟩
+  let read (binary unary : Pin.Body) : Option Labels := do
+    return ⟨← readSide source binary 16 29,← readSide source binary 25 44,← readSide source unary 7 16⟩
+  read binary unary <|> (do
+    let bin ← Fix04.PublicPin.pinBodies.find? (·.first == 73830)
+    let one ← Fix04.PublicPin.pinBodies.find? (·.first == 74374)
+    guard (bin.check source && one.check source)
+    read {binary with first := bin.first} {unary with first := one.first})
 
 def Labels.apply (s : Labels) : FrontendFailure → FrontendFailure
   | .input side e => .input side e

@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.RelationModel.Endpoint
 public import RegexRel.SourceMatch.Emit
@@ -15,7 +16,8 @@ namespace RegexRel.SourceRelation.Dispatch
 
 open RelationModel (Request)
 open SourceMatch
-open SourceMatch.PublicPin (Block Body cli16620 Bound)
+open SourceMatch.PublicPin (Block Body Bound)
+open SourceMatch.Fix04 (runner)
 
 def tokens : Request → List String
   | .empty t => ["empty",t]
@@ -110,14 +112,14 @@ def certify (b : Body) (x : Request) : Bool :=
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 4000000 in
-theorem checked (x : Request) : certify cli16620 x = true := by
+theorem checked (x : Request) : certify runner x = true := by
   cases x with
-  | empty => change certify cli16620 (.empty "") = true; decide +kernel
+  | empty => change certify runner (.empty "") = true; decide +kernel
   | pair k =>
     cases k with
-    | overlap => change certify cli16620 (.pair .overlap "" "") = true; decide +kernel
-    | inclusion => change certify cli16620 (.pair .inclusion "" "") = true; decide +kernel
-    | equivalence => change certify cli16620 (.pair .equivalence "" "") = true; decide +kernel
+    | overlap => change certify runner (.pair .overlap "" "") = true; decide +kernel
+    | inclusion => change certify runner (.pair .inclusion "" "") = true; decide +kernel
+    | equivalence => change certify runner (.pair .equivalence "" "") = true; decide +kernel
 
 theorem row_exact {b : Body} {x : Request} (ok : certify b x = true) {pc : Nat}
     {ops : List String} {term : String} (mem : (pc,ops,term) ∈ expected x) :
@@ -133,12 +135,12 @@ theorem row_exact {b : Body} {x : Request} (ok : certify b x = true) {pc : Nat}
     simp [slot] at h
     simp [h.1, h.2]
 
-theorem pinned_dispatch {f : ProcessPin.Files} {p} (pin : ProcessPin.load f = some p)
+theorem pinned_dispatch {f : ProcessPin.Files} {p} (pin : Fix04.ProcessPin.load f = some p)
     {args : List String} {x : Request} (decoded : read args = some x) :
     args = tokens x ∧
-    (∃ text : String, f.builtin.publicFiles.cli = text.toUTF8 ∧ Bound cli16620 (Artifact.rows text)) ∧
-    ∀ pc ops term, (pc,ops,term) ∈ expected x → cli16620.blocks[pc]? = some ⟨ops,term⟩ :=
-  ⟨(read_exact _ _).mp decoded, ProcessPin.run_bound pin,
+    (∃ text : String, f.builtin.publicFiles.cli = text.toUTF8 ∧ Bound runner (Artifact.rows text)) ∧
+    ∀ pc ops term, (pc,ops,term) ∈ expected x → runner.blocks[pc]? = some ⟨ops,term⟩ :=
+  ⟨(read_exact _ _).mp decoded, Fix04.ProcessPin.run_bound pin,
     fun _ _ _ mem => row_exact (checked x) mem⟩
 
 theorem rejects_edit {b : Body} {x : Request} {pc : Nat} {ops : List String} {term : String}

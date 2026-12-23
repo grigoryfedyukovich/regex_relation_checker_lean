@@ -15,7 +15,7 @@ open RustNfaArena (Resources)
 open MatchRelG3RawNfa (NativeConfig)
 open RustParserRecursive (Parsed)
 open MatchRelA4Unsupported (FrontendError)
-open NestedOperandStorage (Phase)
+open NestedOperandStorage (Phase binaryBody)
 open CompilerRefusal (Attempt Policy Reason)
 open SourceMatch.Resource.FrontendLifetime.Compiler (resident)
 open SourceMatch.Resource.FrontendLifetime.Grammar (Meter)
@@ -25,37 +25,39 @@ set_option maxHeartbeats 2000000
 /-- The selected binary caller's two discriminant edges and failure
 continuations, including the sided unsupported-return path. -/
 def errorSites : List (Nat × String) :=
-  [(10920,r###"        switchInt(move _21) -> [0: bb14, 1: bb13, otherwise: bb12];"###),
-   (10927,r###"    bb13: {"###),
-   (10934,r###"    bb14: {"###),
-   (10941,r###"        switchInt(move _25) -> [0: bb17, otherwise: bb16];"###),
-   (10946,r###"        _29 = const "left";"###),
-   (10953,r###"        _33 = <FrontendError as Into<AnalyzeError>>::into(copy _32) -> [return: bb20, unwind unreachable];"###),
-   (10957,r###"        _28 = unsupported_report(copy _1, move _29, copy _23, copy _4, move _30, copy _5) -> [return: bb19, unwind unreachable];"###),
-   (10962,r###"        goto -> bb49;"###),
-   (10967,r###"        goto -> bb49;"###),
-   (10971,r###"        _36 = discriminant(_35);"###),
-   (10972,r###"        switchInt(move _36) -> [0: bb23, 1: bb22, otherwise: bb12];"###),
-   (10982,r###"    bb23: {"###),
-   (10990,r###"        switchInt(move _40) -> [0: bb26, otherwise: bb25];"###),
-   (10995,r###"        _44 = const "right";"###),
-   (11002,r###"        _48 = <FrontendError as Into<AnalyzeError>>::into(copy _47) -> [return: bb29, unwind unreachable];"###),
-   (11006,r###"        _43 = unsupported_report(copy _1, move _44, copy _38, copy _4, move _45, copy _5) -> [return: bb28, unwind unreachable];"###),
-   (11011,r###"        goto -> bb48;"###),
-   (11016,r###"        goto -> bb48;"###),
-   (11107,r###"    bb48: {"###),
-   (11108,r###"        drop(_19) -> [return: bb49, unwind unreachable];"###),
-   (11111,r###"    bb49: {"###),
-   (11112,r###"        return;"###)]
+  [(74085,r###"        switchInt(move _21) -> [0: bb14, 1: bb13, otherwise: bb12];"###),
+   (74092,r###"    bb13: {"###),
+   (74099,r###"    bb14: {"###),
+   (74106,r###"        switchInt(move _25) -> [0: bb17, otherwise: bb16];"###),
+   (74111,r###"        _29 = const "left";"###),
+   (74118,r###"        _33 = <FrontendError as Into<AnalyzeError>>::into(copy _32) -> [return: bb20, unwind unreachable];"###),
+   (74122,r###"        _28 = unsupported_report(copy _1, move _29, copy _23, copy _4, move _30, copy _5) -> [return: bb19, unwind unreachable];"###),
+   (74127,r###"        goto -> bb61;"###),
+   (74132,r###"        goto -> bb61;"###),
+   (74136,r###"        _36 = discriminant(_35);"###),
+   (74137,r###"        switchInt(move _36) -> [0: bb23, 1: bb22, otherwise: bb12];"###),
+   (74147,r###"    bb23: {"###),
+   (74155,r###"        switchInt(move _40) -> [0: bb26, otherwise: bb25];"###),
+   (74160,r###"        _44 = const "right";"###),
+   (74167,r###"        _48 = <FrontendError as Into<AnalyzeError>>::into(copy _47) -> [return: bb29, unwind unreachable];"###),
+   (74171,r###"        _43 = unsupported_report(copy _1, move _44, copy _38, copy _4, move _45, copy _5) -> [return: bb28, unwind unreachable];"###),
+   (74176,r###"        goto -> bb60;"###),
+   (74181,r###"        goto -> bb60;"###),
+   (74349,r###"    bb60: {"###),
+   (74350,r###"        drop(_19) -> [return: bb61, unwind unreachable];"###),
+   (74353,r###"    bb61: {"###),
+   (74354,r###"        return;"###)]
 
 def decodeErrors (mir : String) : Bool :=
-  let rows := (Artifact.rows mir).toArray
-  errorSites.all fun (line,text) => rows[line-1]? == some text
+  let rows := Artifact.rows mir
+  let indexed := rows.toArray
+  binaryBody.check rows && errorSites.all fun (line,text) => indexed[line-1]? == some text
 
 theorem decoded_error_site {mir : String} (checked : decodeErrors mir = true)
     (line : Nat) (text : String) (site : (line,text) ∈ errorSites) :
-    (Artifact.rows mir).toArray[line-1]? = some text :=
-  eq_of_beq (List.all_eq_true.mp checked (line,text) site)
+    (Artifact.rows mir).toArray[line-1]? = some text := by
+  simp only [decodeErrors, Bool.and_eq_true] at checked
+  exact eq_of_beq (List.all_eq_true.mp checked.2 (line,text) site)
 
 structure Certificate (files : PublicPin.Files) where
   caller : NestedOperandStorage.Certificate files

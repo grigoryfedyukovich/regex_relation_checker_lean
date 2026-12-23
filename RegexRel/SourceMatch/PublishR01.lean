@@ -23,6 +23,25 @@ variable {files : BuiltinPin.Files} {p : MatchRelA1MirDecode.Lookup}
   {input : Input} {fs : Services I S} {fmt : Format I S}
   {j : Job} {r : Receipt} {sel : Selection} {ext : RegexConfig.Error → String}
 
+namespace Public
+
+open MatchRelG3Analyze (contract)
+open MatchRelG3ApiEntry (defaultBackend)
+
+/-- The M8 comparison uses the earlier built-in image. Keep its pin
+separate from the guarded public entry and share the execution model. -/
+private theorem reference_eq {files : PublicPin.Files} {p} (pin : PublicPin.load files = some p)
+    (rs : RustNfaArena.Resources) (t : Time) (cfg : NativeConfig) (pattern subject : String)
+    (ready : Parse.Ready pattern) :
+    analyze files rs t cfg pattern subject = run rs t.worker t.measured cfg pattern subject := by
+  rw [analyze, program_exact pin, Option.bind_some, Config.direct_metadata,
+    MatchRelG3Analyze.captured_analyzer_refines, run, MatchRelG3ApiEntry.default_api_contract]
+  simp only [contract, native, calls, Parse.entry_exact _ _ _ ready, defaultBackend, ite_true,
+    workers, Option.bind_eq_bind, Option.bind_some, Option.bind_map, Function.comp_def]
+  rfl
+
+end Public
+
 namespace Publish
 variable {pinFiles : ProcessPin.Files} {svc : Argv.Services} {args : List String}
   {io : Emit.Service} {ans : Reply}
@@ -53,8 +72,12 @@ theorem first (pin : ProcessPin.load pinFiles = some p) (ordinary : Argv.Ordinar
   have b := ProcessPin.builtin_bound pin
   have platform := MatchRelG3CliEndpoint.platform states edges
   have typed := input.job_typed fs states edges
-  obtain ⟨y,got,answer⟩ := forward_automata_source_iff (BuiltinPin.public_bound b)
-    input fs fmt start route domain admitted
+  have pub := BuiltinPin.public_bound b
+  obtain ⟨y,run,answer⟩ := (Public.classify (PublicPin.nfa_bound pub) domain).verdict admitted
+  have got : Public.configured pinFiles.builtin.publicFiles (input.job fs states edges).rs t input fs fmt =
+      .ok (header,some (some (.ok (.inl y), [.graph,.expression]))) := by
+    rw [Public.selected _ _ _ _ _ _ start route, Public.reference_eq pub _ _ _ _ _ domain.parser, run]
+  rw [Public.positive_fit (Config.successful_limits _ _ _ start).2.2.1] at answer
   obtain ⟨r,d,w⟩ := (Builtin.selected_result b start domain).accepted.mp admitted
   have same := got
   rw [first_configured b start route states edges t,Builtin.selected _ _ _ _ start,w] at same

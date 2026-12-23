@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceRelation.Checked.Analysis
 public import RegexRel.SourceRelation.Checked.Preflight
@@ -30,7 +31,7 @@ def route (image : Image) (ctx : Context) (x : Request) : Option Command.Exit :=
       (Dispatch.tokens x) ctx.options ctx.io).map Command.Exit.diagnostic
   | .invalidWitness _ => none
   | .success reply =>
-    if !Dispatch.certify PublicPin.cli16620 x then none else
+    if !Dispatch.certify SourceMatch.Fix04.runner x then none else
       let built ← Canonical.preflight ctx x
       let bytes := Canonical.output ctx x built reply
       return .analyzed ⟨x, built, reply, Emit.play ctx.io (Publication.script ctx.options reply bytes)⟩

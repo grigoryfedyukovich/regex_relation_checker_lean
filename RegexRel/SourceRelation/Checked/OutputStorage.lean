@@ -357,7 +357,7 @@ are borrowed. Orientation and unsupported failures are separate routes. -/
 def assumptionLines (s : Settings) : List Text := [
   lit "regexes use full-string matching semantics",
   lit (if s.ascii then "alphabet mode is ascii" else "alphabet mode is unicode"),
-  lit ("product-state limit is " ++ toString s.cap),
+  lit ("NFA and product-state limit is " ++ toString s.cap),
   lit ("timeout is " ++ toString s.timeout ++ " ms"),
   lit ("max_repeat is " ++ toString s.repeatBound),
   lit ("dot_matches_newline is " ++ toString s.dotNewline)]

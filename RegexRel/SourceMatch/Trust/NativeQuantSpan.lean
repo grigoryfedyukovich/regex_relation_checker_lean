@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceMatch.Trust.NativeQuantBounds
 
@@ -34,7 +35,7 @@ theorem pinned_code (im : Image mir)
   ⟨make,join,bodies PublicPin.pin54657 (by simp [Repetition.bodies]),
     bodies PublicPin.pin55151 (by simp [Repetition.bodies])⟩
 
-theorem checked (im : Image mir) (pin : PublicPin.Image mir.toUTF8 PublicPin.pinBodies) :
+theorem checked (im : Image mir) (pin : PublicPin.Image mir.toUTF8 Fix04.PublicPin.pinBodies) :
     Code mir := by
   obtain ⟨make,join⟩ := BranchSpanJoins.constructors_bound mir pin
   exact pinned_code im make join

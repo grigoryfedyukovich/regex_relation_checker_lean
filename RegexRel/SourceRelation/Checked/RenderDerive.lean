@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceRelation.Checked.AnalysisRender
 public import RegexRel.SourceMatch.JsonOutBinding
@@ -12,7 +13,8 @@ command, on the report that reached the CLI borrow. -/
 namespace RegexRel.SourceRelation.Checked.RenderDerive
 
 open SourceMatch
-open PublicPin (Body Bound cli16620 pin33070)
+open PublicPin (Body Bound pin33070)
+open SourceMatch.Fix04 (runner)
 open ProcessPin (pin5478 pin64115 pin64308 pin64676 pin65335 pin66000 pin66629 pin68483 pin69034)
 open MatchRelA4PrettyJson (JsonValue pack pretty)
 open MatchRelA4CliJson (Schema Field reportFields backendFields witnessFields diagnosticFields
@@ -28,20 +30,20 @@ def bodies : List Body :=
 
 structure Image (mir cli : String) : Type where
   lib : ∀ body ∈ bodies, Bound body (Artifact.rows mir)
-  cliMain : Bound cli16620 (Artifact.rows cli)
+  cliMain : Bound runner (Artifact.rows cli)
 
 def decode (mir cli : String) : Option (Image mir cli) :=
   let library := Artifact.rows mir
   let command := Artifact.rows cli
-  if h : bodies.all (·.check library) ∧ cli16620.check command then
+  if h : bodies.all (·.check library) ∧ runner.check command then
     some ⟨fun b hb => PublicPin.Body.check_iff.mp (List.all_eq_true.mp h.1 b hb),
       PublicPin.Body.check_iff.mp h.2⟩
   else none
 
 theorem serializer_borrow {mir cli : String} (im : Image mir cli) :
-    cli16620.codeAt (Artifact.rows cli) = cli16620.program ∧
-    JsonOut.statement cli16620 89 0 = some "_142 = &_99;" ∧
-    term cli16620 89 =
+    runner.codeAt (Artifact.rows cli) = runner.program ∧
+    JsonOut.statement runner 89 0 = some "_142 = &_99;" ∧
+    term runner 89 =
       some "_141 = serde_json::to_string_pretty::<regexrel::Report>(copy _142) -> [return: bb90, unwind unreachable];" :=
   ⟨im.cliMain.code,rfl,rfl⟩
 

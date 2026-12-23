@@ -28,11 +28,11 @@ private theorem decimal_three : dec 3 = ['3'] := by
 
 theorem assumption_mutations_distinguished :
     let cfg : Settings := ⟨true, 2, 1, 3, false⟩
-    (runAssumptions pinnedAssumptions cfg)[2]? = some "product-state limit is 2" ∧
-    (runAssumptions wrongAssumptionField cfg)[2]? = some "product-state limit is 3" ∧
+    (runAssumptions pinnedAssumptions cfg)[2]? = some "NFA and product-state limit is 2" ∧
+    (runAssumptions wrongAssumptionField cfg)[2]? = some "NFA and product-state limit is 3" ∧
     (runAssumptions wrongAssumptionOrder cfg)[2]? = some "max_repeat is 3" := by
-  change some (String.ofList ((lit "product-state limit is " ++ dec 2) ++ lit "")) = _ ∧
-    some (String.ofList ((lit "product-state limit is " ++ dec 3) ++ lit "")) = _ ∧
+  change some (String.ofList ((lit "NFA and product-state limit is " ++ dec 2) ++ lit "")) = _ ∧
+    some (String.ofList ((lit "NFA and product-state limit is " ++ dec 3) ++ lit "")) = _ ∧
     some (String.ofList ((lit "max_repeat is " ++ dec 3) ++ lit "")) = _
   rw [decimal_two, decimal_three]
   decide +kernel

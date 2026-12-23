@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceMatch.Trust.WorkerResult
 public import RegexRel.SourceMatch.Trust.Timings
@@ -19,7 +20,7 @@ open MatchJSON (Measured)
 admitted capture that provides the canonical public program. -/
 structure CanonicalReportCertificate (files : PublicPin.Files) where
   lookup : MatchRelA1MirDecode.Lookup
-  pinned : PublicPin.load files = some lookup
+  pinned : Fix04.PublicPin.load files = some lookup
   text : String
   captured : String.fromUTF8? files.nfa.mir = some text
   worker : WorkerResultCertificate (Artifact.rows text)
@@ -28,7 +29,7 @@ structure CanonicalReportCertificate (files : PublicPin.Files) where
   timings : TimingCertificate (Artifact.rows text)
 
 def certifyCanonicalReport (files : PublicPin.Files) : Option (CanonicalReportCertificate files) :=
-  match pinned : PublicPin.load files with
+  match pinned : Fix04.PublicPin.load files with
   | none => none
   | some lookup =>
     match captured : String.fromUTF8? files.nfa.mir with
@@ -42,7 +43,7 @@ def certifyCanonicalReport (files : PublicPin.Files) : Option (CanonicalReportCe
       return ⟨lookup, pinned, text, captured, worker, validator, report, timings⟩
 
 theorem certify_canonical_report_rejects_pin (files : PublicPin.Files)
-    (rejected : PublicPin.load files = none) : certifyCanonicalReport files = none := by
+    (rejected : Fix04.PublicPin.load files = none) : certifyCanonicalReport files = none := by
   unfold certifyCanonicalReport
   split <;> simp_all
 
@@ -131,7 +132,7 @@ theorem canonical_report_of_worker {files : PublicPin.Files} {f : Service}
   rw [canonicalReport, backend]
   simp only [decoded_validation_eq_captured,
     certified_report_with_refresh cert.validator cert.timings (Edges.methods f mem) x.slots timing]
-  exact source_report_validation (PublicPin.nfa_bound cert.pinned) cfg timing width worker
+  exact source_report_validation (Fix04.PublicPin.nfa_bound cert.pinned) cfg timing width worker
 
 /-- The checked final worker constructor and validator/report fragments
 compose on the same worker result and subject as the completed public run. -/
@@ -150,7 +151,7 @@ theorem checked_public_match_report_refines {files : PublicPin.Files} {rs : Reso
       Public.Answer (Public.Fit rs t cfg pattern subject) (Public.Member cfg pattern subject) record := by
   obtain ⟨tree, g, r, out, o, detail, reported, answer⟩ :=
     ((analyze_match_source_complete cert.pinned domain).admitted).mp admitted
-  have pin := PublicPin.nfa_bound cert.pinned
+  have pin := Fix04.PublicPin.nfa_bound cert.pinned
   obtain ⟨other, ⟨replayed, returned, _, _, _⟩, _⟩ :=
     matches_source_trace pin binary_valid (Edges.packed_valid detail.layout.wf false)
       detail.layout.wf detail.layout.slots subject

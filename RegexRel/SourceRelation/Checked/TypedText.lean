@@ -379,7 +379,7 @@ theorem execute_exact {mir original guarded : String} (image : Image mir origina
   have timings : f.baseTimings = timingFields o.phases 0 (sum o.phases 0) := rfl
   have upd := (TimedJsonDraft.certified_refresh_same image.timing f o.phases o.rendering _ timings).trans
     (TimedJsonDraft.refresh_report f o.phases o.rendering _ timings fits)
-  have old := (RenderSites.decode_iff.mp image.before.textBound).2.1
+  have old := image.before.textBound
   have new := GuardSites.canonical_program image.patched
   have stat : RenderSites.flag o RenderSites.canonical.text.flag = some o.stats := rfl
   have render := finalize_exact repair o r.verdict (RenderSites.before x s b r o.stats)

@@ -69,39 +69,39 @@ def read (mir : String) : Option Code := do
   let rows := (Artifact.rows mir).toArray
   let [overlap,includes,equivalent,fallback,stop,parse,emptyDbg,overlapDbg,includesDbg,equivDbg,matchDbg] ←
     CallRoute.lines rows [
-      (10718,"fn analyze_binary_with_backend(_1: Query, _2: &str, _3: &str, _4: &Config, _5: &dyn RelationBackend) -> Result<report::Report, AnalyzeError> {"),
-      (10863,"    bb0: {"),
-      (10864,"        _7 = discriminant(_1);"),
-      (10865,"        switchInt(move _7) -> [1: bb§, 2: bb§, 3: bb§, otherwise: bb§];"),
-      (10868,"    bb1: {"),
-      (10870,"        goto -> bb3;"),
-      (10873,"    bb2: {"),
-      (10875,"        goto -> bb3;"),
-      (10878,"    bb3: {"),
-      (10879,"        switchInt(move _6) -> [0: bb§, otherwise: bb§];"),
-      (10882,"    bb4: {"),
-      (10883,"        _13 = &_1;"),
-      (10884,"        _12 = (move _13,);"),
-      (10885,"        _74 = no_retag copy (_12.0: &analysis::Query);"),
-      (10886,"        _15 = core::fmt::rt::Argument::<'_>::new_debug::<Query>(copy _74) -> [return: bb5, unwind unreachable];"),
-      (10889,"    bb5: {"),
-      (10890,"        _14 = [move _15];"),
-      (10892,"        _17 = &_14;"),
-      (10893,"        _11 = Arguments::<'_>::new::<123, 1>(move _16, copy _17) -> [return: bb6, unwind unreachable];"),
-      (10896,"    bb6: {"),
-      (10897,"        _10 = format(move _11) -> [return: bb7, unwind unreachable];"),
-      (10900,"    bb7: {"),
-      (10901,"        _9 = must_use::<std::string::String>(move _10) -> [return: bb8, unwind unreachable];"),
-      (10904,"    bb8: {"),
-      (10905,"        _8 = AnalyzeError::Internal(move _9);"),
-      (10906,"        _0 = Result::<report::Report, AnalyzeError>::Err(move _8);"),
-      (10907,"        goto -> bb49;"),
-      (10910,"    bb9: {"),
-      (10911,"        _18 = Instant::now() -> [return: bb10, unwind unreachable];"),
-      (10914,"    bb10: {"),
-      (10915,"        _20 = parse(copy _2, copy _4) -> [return: bb11, unwind unreachable];"),
-      (11111,"    bb49: {"),
-      (11112,"        return;"),
+      (73830,"fn analyze_binary_with_backend(_1: Query, _2: &str, _3: &str, _4: &Config, _5: &dyn RelationBackend) -> Result<report::Report, AnalyzeError> {"),
+      (74028,"    bb0: {"),
+      (74029,"        _7 = discriminant(_1);"),
+      (74030,"        switchInt(move _7) -> [1: bb§, 2: bb§, 3: bb§, otherwise: bb§];"),
+      (74033,"    bb1: {"),
+      (74035,"        goto -> bb3;"),
+      (74038,"    bb2: {"),
+      (74040,"        goto -> bb3;"),
+      (74043,"    bb3: {"),
+      (74044,"        switchInt(move _6) -> [0: bb§, otherwise: bb§];"),
+      (74047,"    bb4: {"),
+      (74048,"        _13 = &_1;"),
+      (74049,"        _12 = (move _13,);"),
+      (74050,"        _106 = no_retag copy (_12.0: &analysis::Query);"),
+      (74051,"        _15 = core::fmt::rt::Argument::<'_>::new_debug::<Query>(copy _106) -> [return: bb5, unwind unreachable];"),
+      (74054,"    bb5: {"),
+      (74055,"        _14 = [move _15];"),
+      (74057,"        _17 = &_14;"),
+      (74058,"        _11 = Arguments::<'_>::new::<123, 1>(move _16, copy _17) -> [return: bb6, unwind unreachable];"),
+      (74061,"    bb6: {"),
+      (74062,"        _10 = format(move _11) -> [return: bb7, unwind unreachable];"),
+      (74065,"    bb7: {"),
+      (74066,"        _9 = must_use::<std::string::String>(move _10) -> [return: bb8, unwind unreachable];"),
+      (74069,"    bb8: {"),
+      (74070,"        _8 = AnalyzeError::Internal(move _9);"),
+      (74071,"        _0 = Result::<report::Report, AnalyzeError>::Err(move _8);"),
+      (74072,"        goto -> bb61;"),
+      (74075,"    bb9: {"),
+      (74076,"        _18 = Instant::now() -> [return: bb10, unwind unreachable];"),
+      (74079,"    bb10: {"),
+      (74080,"        _20 = parse(copy _2, copy _4) -> [return: bb11, unwind unreachable];"),
+      (74353,"    bb61: {"),
+      (74354,"        return;"),
       (5391,"fn analysis::<impl at src/analysis.rs:15:23: 15:28>::fmt(_1: &Query, _2: &mut Formatter<'_>) -> Result<(), std::fmt::Error> {"),
       (5398,"    bb0: {"),
       (5399,"        _4 = discriminant((*_1));"),
@@ -122,10 +122,10 @@ def read (mir : String) : Option Code := do
       (5433,"        _0 = Formatter::<'_>::write_str(copy _2, move _3) -> [return: bb8, unwind unreachable];"),
       (5436,"    bb8: {"),
       (5437,"        return;"),
-      (11272,"    bb0: {"),
-      (11273,"        _4 = Instant::now() -> [return: bb1, unwind unreachable];"),
-      (11276,"    bb1: {"),
-      (11277,"        _6 = parse(copy _1, copy _2) -> [return: bb2, unwind unreachable];")] | none
+      (74495,"    bb0: {"),
+      (74496,"        _4 = Instant::now() -> [return: bb1, unwind unreachable];"),
+      (74499,"    bb1: {"),
+      (74500,"        _6 = parse(copy _1, copy _2) -> [return: bb2, unwind unreachable];")] | none
   let readBit := fun (line : Nat) => do
     let data ← rows[line - 1]?
     match data with
@@ -136,7 +136,7 @@ def read (mir : String) : Option Code := do
     let text ← rows[line - 1]?
     AuxRoute.between text "        _3 = const \"" "\";"
   return ⟨[overlap,includes,equivalent],fallback,stop,parse,
-    ← readBit 10869,← readBit 10874,← AnalysisFormatBytes.read rows 10891 16 123 1,
+    ← readBit 74034,← readBit 74039,← AnalysisFormatBytes.read rows 74056 16 123 1,
     [emptyDbg,overlapDbg,includesDbg,equivDbg,matchDbg],
     ← [5408,5413,5418,5423,5428].mapM getName⟩
 
@@ -173,7 +173,7 @@ def Code.binary (code : Code) (q : Query) : Option Enter := do
   | 4 => do
     let name ← code.debug q
     let detail ← AnalysisFormatBytes.render code.guardFormat [name]
-    return .internal detail 49
+    return .internal detail 61
   | _ => none
 
 theorem debug_exact {mir : String} (p : Image mir) (q : Query) :
@@ -184,7 +184,7 @@ theorem debug_exact {mir : String} (p : Image mir) (q : Query) :
 theorem binary_exact {mir : String} (p : Image mir) (q : Query) :
     p.code.binary q = some (match q.pair with
       | some _ => .parse 9
-      | none => .internal (message q.name) 49) := by
+      | none => .internal (message q.name) 61) := by
   rw [p.expectedCode]
   cases q <;> rfl
 

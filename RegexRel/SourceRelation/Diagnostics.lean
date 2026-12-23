@@ -22,7 +22,7 @@ open MatchJSON (Phases Text Fragment lit dec sum fixed stringField marker render
 open Publication (Options)
 
 def diagnosticBodies : List Pin.Body := [
-  ⟨10718, "fn analyze_binary_with_backend(_1: Query, _2: &str, _3: &str, _4: &Config, _5: &dyn RelationBackend) -> Result<report::Report, AnalyzeError> {", [
+  ⟨73830, "fn analyze_binary_with_backend(_1: Query, _2: &str, _3: &str, _4: &Config, _5: &dyn RelationBackend) -> Result<report::Report, AnalyzeError> {", [
     ⟨16, r###"        _23 = move ((_20 as Err).0: parser::FrontendError);
         _29 = const "left";
         _31 = &_18;
@@ -31,10 +31,10 @@ def diagnosticBodies : List Pin.Body := [
     ⟨18, r###"        _28 = unsupported_report(copy _1, move _29, copy _23, copy _4, move _30, copy _5) -> [return: bb19, unwind unreachable];
 "###⟩,
     ⟨19, r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _28);
-        goto -> bb49;
+        goto -> bb61;
 "###⟩,
     ⟨20, r###"        _0 = Result::<report::Report, AnalyzeError>::Err(move _33);
-        goto -> bb49;
+        goto -> bb61;
 "###⟩,
     ⟨25, r###"        _38 = move ((_35 as Err).0: parser::FrontendError);
         _44 = const "right";
@@ -44,13 +44,13 @@ def diagnosticBodies : List Pin.Body := [
     ⟨27, r###"        _43 = unsupported_report(copy _1, move _44, copy _38, copy _4, move _45, copy _5) -> [return: bb28, unwind unreachable];
 "###⟩,
     ⟨28, r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _43);
-        goto -> bb48;
+        goto -> bb60;
 "###⟩,
     ⟨29, r###"        _0 = Result::<report::Report, AnalyzeError>::Err(move _48);
-        goto -> bb48;
+        goto -> bb60;
 "###⟩
   ]⟩,
-  ⟨11186, "fn analyze_empty_with_backend(_1: &str, _2: &Config, _3: &dyn RelationBackend) -> Result<report::Report, AnalyzeError> {", [
+  ⟨74374, "fn analyze_empty_with_backend(_1: &str, _2: &Config, _3: &dyn RelationBackend) -> Result<report::Report, AnalyzeError> {", [
     ⟨7, r###"        _9 = move ((_6 as Err).0: parser::FrontendError);
         _15 = Query::Empty;
         _16 = const "regex";
@@ -60,10 +60,10 @@ def diagnosticBodies : List Pin.Body := [
     ⟨9, r###"        _14 = unsupported_report(move _15, move _16, copy _9, copy _2, move _17, copy _3) -> [return: bb10, unwind unreachable];
 "###⟩,
     ⟨10, r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _14);
-        goto -> bb26;
+        goto -> bb34;
 "###⟩,
     ⟨11, r###"        _0 = Result::<report::Report, AnalyzeError>::Err(move _20);
-        goto -> bb26;
+        goto -> bb34;
 "###⟩
   ]⟩,
   ⟨11135, "const analyze_binary_with_backend::promoted[0]: &FrontendErrorKind = {", [

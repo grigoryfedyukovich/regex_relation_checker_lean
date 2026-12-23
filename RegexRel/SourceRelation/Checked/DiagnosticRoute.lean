@@ -193,6 +193,8 @@ def tail (dropPc returnPc : Nat) : List String :=
 def admitted (run : List String) : Bool :=
   let original := (Artifact.rows runPrefix).dropLast
   let guarded := ((Artifact.rows ((runPrefix.replace "bb137" "bb138").replace "_213" "_217")).dropLast)
+  let fixed := (Artifact.rows ((runPrefix.replace "bb137" "bb135").replace "_213" "_208")).dropLast
+  (fixed.isPrefixOf run && (run.drop (run.length - 7)) == tail 135 136) ||
   (original.isPrefixOf run && (run.drop (run.length - 7)) == tail 137 138) ||
     (guarded.isPrefixOf run && (run.drop (run.length - 7)) == tail 138 139)
 
@@ -208,6 +210,8 @@ def expected : Code := ⟨missingMessage,2⟩
 def operands (rows : List String) : Option Code := do
   let run ← runner.select rows
   guard (admitted run)
+  if run.drop (run.length - 7) == tail 135 136 then
+    guard ((CliFix04.checkedCode rows 26049).isSome)
   let message ← StartupRoute.operand run "        _46 = const \"" "\";"
   return ⟨message, ← Delivery.readConstant rows "INPUT_ERROR_EXIT"⟩
 

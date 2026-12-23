@@ -54,25 +54,25 @@ def literal (rows : Array String) (line slot : Nat) : Option String := do
 
 def readCode (rows : Array String) : Option Code := do
   let _ ← CallRoute.lines rows [
-    (10941, r###"        switchInt(move _25) -> [0: bb17, otherwise: bb16];"###),
-    (10953, r###"        _33 = <FrontendError as Into<AnalyzeError>>::into(copy _32) -> [return: bb20, unwind unreachable];"###),
-    (10961, r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _28);"###),
-    (10962, r###"        goto -> bb49;"###),
-    (10966, r###"        _0 = Result::<report::Report, AnalyzeError>::Err(move _33);"###),
-    (10967, r###"        goto -> bb49;"###),
-    (10990, r###"        switchInt(move _40) -> [0: bb26, otherwise: bb25];"###),
-    (11002, r###"        _48 = <FrontendError as Into<AnalyzeError>>::into(copy _47) -> [return: bb29, unwind unreachable];"###),
-    (11010, r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _43);"###),
-    (11011, r###"        goto -> bb48;"###),
-    (11015, r###"        _0 = Result::<report::Report, AnalyzeError>::Err(move _48);"###),
-    (11016, r###"        goto -> bb48;"###),
-    (11304, r###"        switchInt(move _11) -> [0: bb8, otherwise: bb7];"###),
-    (11309, r###"        _15 = Query::Empty;"###),
-    (11317, r###"        _20 = <FrontendError as Into<AnalyzeError>>::into(copy _19) -> [return: bb11, unwind unreachable];"###),
-    (11325, r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _14);"###),
-    (11326, r###"        goto -> bb26;"###),
-    (11330, r###"        _0 = Result::<report::Report, AnalyzeError>::Err(move _20);"###),
-    (11331, r###"        goto -> bb26;"###),
+    (74106, r###"        switchInt(move _25) -> [0: bb17, otherwise: bb16];"###),
+    (74118, r###"        _33 = <FrontendError as Into<AnalyzeError>>::into(copy _32) -> [return: bb20, unwind unreachable];"###),
+    (74126, r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _28);"###),
+    (74127, r###"        goto -> bb61;"###),
+    (74131, r###"        _0 = Result::<report::Report, AnalyzeError>::Err(move _33);"###),
+    (74132, r###"        goto -> bb61;"###),
+    (74155, r###"        switchInt(move _40) -> [0: bb26, otherwise: bb25];"###),
+    (74167, r###"        _48 = <FrontendError as Into<AnalyzeError>>::into(copy _47) -> [return: bb29, unwind unreachable];"###),
+    (74175, r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _43);"###),
+    (74176, r###"        goto -> bb60;"###),
+    (74180, r###"        _0 = Result::<report::Report, AnalyzeError>::Err(move _48);"###),
+    (74181, r###"        goto -> bb60;"###),
+    (74527, r###"        switchInt(move _11) -> [0: bb8, otherwise: bb7];"###),
+    (74532, r###"        _15 = Query::Empty;"###),
+    (74540, r###"        _20 = <FrontendError as Into<AnalyzeError>>::into(copy _19) -> [return: bb11, unwind unreachable];"###),
+    (74548, r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _14);"###),
+    (74549, r###"        goto -> bb34;"###),
+    (74553, r###"        _0 = Result::<report::Report, AnalyzeError>::Err(move _20);"###),
+    (74554, r###"        goto -> bb34;"###),
     (16017, r###"fn unsupported_report(_1: Query, _2: &str, _3: FrontendError, _4: &Config, _5: Duration, _6: &dyn RelationBackend) -> report::Report {"###),
     (16061, r###"    bb0: {"###),
     (16063, r###"    }"###),
@@ -147,16 +147,16 @@ def readCode (rows : Array String) : Option Code := do
     (16136, r###"        _0 = report::Report { schema_version: const "1", tool_version: const "0.1.2", backend: move _7, query: copy _1, verdict: move _15, witness: move _16, diagnostic: move _17, statistics: move _26, semantics: move _38 };"###),
     (16137, r###"        return;"###)]
   let [left, right, one, n, v, o, w] ← CallRoute.lines rows [
-    (10957, r###"        _28 = unsupported_report(copy _1, move _29, copy _23, copy _4, move _30, copy _§) -> [return: bb19, unwind unreachable];"###),
-    (11006, r###"        _43 = unsupported_report(copy _1, move _44, copy _38, copy _4, move _45, copy _§) -> [return: bb28, unwind unreachable];"###),
-    (11321, r###"        _14 = unsupported_report(move _15, move _16, copy _9, copy _2, move _17, copy _§) -> [return: bb10, unwind unreachable];"###),
+    (74122, r###"        _28 = unsupported_report(copy _1, move _29, copy _23, copy _4, move _30, copy _§) -> [return: bb19, unwind unreachable];"###),
+    (74171, r###"        _43 = unsupported_report(copy _1, move _44, copy _38, copy _4, move _45, copy _§) -> [return: bb28, unwind unreachable];"###),
+    (74544, r###"        _14 = unsupported_report(move _15, move _16, copy _9, copy _2, move _17, copy _§) -> [return: bb10, unwind unreachable];"###),
     (16062, r###"        _9 = <dyn RelationBackend as RelationBackend>::name(copy _§) -> [return: bb1, unwind unreachable];"###),
     (16070, r###"        _11 = <dyn RelationBackend as RelationBackend>::version(copy _§) -> [return: bb3, unwind unreachable];"###),
     (16078, r###"        _13 = <dyn RelationBackend as RelationBackend>::orientation(copy _§) -> [return: bb5, unwind unreachable];"###),
     (16132, r###"        _38 = semantics(copy _4, copy _§) -> [return: bb14, unwind unreachable];"###)] | none
-  let l ← literal rows 10946 29
-  let r ← literal rows 10995 44
-  let u ← literal rows 11310 16
+  let l ← literal rows 74111 29
+  let r ← literal rows 74160 44
+  let u ← literal rows 74533 16
   let id ← literal rows 16090 19
   return ⟨⟨left,l⟩,⟨right,r⟩,⟨one,u⟩,⟨n,v,o,w⟩,id⟩
 

@@ -1,5 +1,7 @@
 # Proof guide
 
+This guide covers the reference proofs. The [Fix 04 rebase](Fix04Rebase.md) specifies the versioned certificates and the guarded entry points. Its command publication theorem uses the Fix 04 formatter. Timing marker collisions below apply to the legacy comparison model.
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.

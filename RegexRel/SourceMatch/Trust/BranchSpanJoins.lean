@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceMatch.Trust.QuantFrames
 public import RegexRel.SourceMatch.Trust.ChildExtents
@@ -36,11 +37,11 @@ theorem new_admitted (mir : String) (start stop : Nat)
   simp [newChecked,PublicPin.Body.check_iff.mpr checked]
 
 /-- The existing admitted library image includes both span bodies. -/
-theorem constructors_bound (mir : String) (image : PublicPin.Image mir.toUTF8 PublicPin.pinBodies) :
+theorem constructors_bound (mir : String) (image : PublicPin.Image mir.toUTF8 Fix04.PublicPin.pinBodies) :
     PublicPin.Bound PublicPin.pin27974 (Artifact.rows mir) ∧
     PublicPin.Bound PublicPin.pin27985 (Artifact.rows mir) :=
-  ⟨image.read (List.mem_of_getElem? (rfl : PublicPin.pinBodies[40]? = some PublicPin.pin27974)),
-    image.read (List.mem_of_getElem? (rfl : PublicPin.pinBodies[41]? = some PublicPin.pin27985))⟩
+  ⟨image.read (List.mem_of_getElem? (rfl : Fix04.PublicPin.pinBodies[40]? = some PublicPin.pin27974)),
+    image.read (List.mem_of_getElem? (rfl : Fix04.PublicPin.pinBodies[41]? = some PublicPin.pin27985))⟩
 
 
 open ParserFrames (Image)

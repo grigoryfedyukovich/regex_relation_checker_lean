@@ -4527,3 +4527,49 @@ private def attempt (bytes : Nat) : Journal.Receipt Bool :=
   | _ => false
 
 end RegexRel.Regression
+
+
+-- The guarded API and its concrete boundary cases.
+#check RegexRel.MatchRelG3Admitted.match_release_complete_fix04
+#check RegexRel.RelationModel.release_complete_fix04
+#check RegexRel.SourceMatch.Trust.NestedOwnership.entry_fix04
+#check RegexRel.SourceMatch.Trust.NestedMatch.full_return_fix04
+#check RegexRel.SourceMatch.Trust.LeafReachedParser.full_return_fix04
+#check RegexRel.SourceRelation.Checked.NestedAnalysis.full_return_fix04
+#check RegexRel.SourceRelation.Checked.NestedPublication.full_return_fix04
+#check RegexRel.SourceMatch.Trust.JournalMatch.outcome_fix04
+#check RegexRel.SourceMatch.Trust.OnlinePair.right_refusal_fix04
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.right_builder_refusal_fix04
+
+namespace RegexRel.Fix04Regression
+
+open SourceMatch
+
+#guard Nesting.deepest (String.ofList (List.replicate 128 '(')) == 128
+#guard Nesting.deepest (String.ofList (List.replicate 129 '(')) == 129
+#guard Nesting.deepest "(a[^(]b)\\(" == 1
+#guard Nesting.deepest "[]((](a(b))" == 2
+#guard Nesting.deepest "[^]((](a(b))" == 2
+#guard Nesting.deepest "))(a|(b))" == 2
+#guard Nesting.deepest "[(]\\(\\)(🦀)" == 1
+
+example : Guarded.Budget 1 0 := Guarded.budget (by decide)
+example : Guarded.Budget 17 16 := Guarded.budget (by decide)
+example : ¬Guarded.Budget 1 1 := fun h => (by decide : ¬0 < 1 - 1) h.1
+
+
+end RegexRel.Fix04Regression
+
+namespace Fix04MarkerRegression
+
+open RegexRel.SourceRelation.Checked.RenderSites
+
+example (opts : RegexRel.SourceRelation.Publication.Options) (s : RegexRel.MatchJSON.Settings) (b : RegexRel.RegexAbsenceCertificate.Prepared)
+    (compact : opts.stats = false) :
+    textCall04 canonical04 opts RenderSites.literal s b sample (RegexRel.MatchJSON.sum opts.phases opts.rendering) =
+      some (RegexRel.MatchCLI.utf (RegexRel.MatchJSON.lit "NO\nwitness in language: \"__REGEXREL_TIMING_LINE__\"\n")) := by
+  rw [text_call04, compact]
+  have verdict : sample.verdict.isSome = true := rfl
+  simp only [verdict, Bool.not_false, Bool.and_self, ↓reduceIte, sample_heading]
+
+end Fix04MarkerRegression

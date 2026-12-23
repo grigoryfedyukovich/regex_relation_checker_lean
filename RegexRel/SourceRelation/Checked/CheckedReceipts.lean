@@ -7,7 +7,7 @@ public import RegexRel.SourceRelation.Checked.GuardedProcess
 
 /-! Same-input composition for the guarded CLI. The admission test checks
 the second CLI's own receiver, arguments, calls and continuations. Its
-residual return target moves from bb136 to bb137. Only then may the
+conditional one-block shift maps the Fix 04 residual site bb134 to bb135. Only then may the
 call interpreter use the original numbering. Heap and stack preflight
 is independent of the untrusted observations, file and proposed output. -/
 @[expose] public section
@@ -26,10 +26,10 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 1600000
 
 def relocate (p : CallRoute.Program) : CallRoute.Program :=
-  { p with resume := p.resume.take 11 ++ [137] }
+  { p with resume := p.resume.take 11 ++ [GuardSites.blockId 134] }
 
 def normalized (p : CallRoute.Program) : CallRoute.Program :=
-  { p with resume := p.resume.take 11 ++ [136] }
+  { p with resume := p.resume.take 11 ++ [134] }
 
 def extract (lib cli : String) : Option CallRoute.Program :=
   CallRoute.candidate (Artifact.rows lib).toArray (GuardSites.aligned (Artifact.rows cli).toArray)
@@ -58,8 +58,8 @@ variable {pin : Canonical.Capture} {pg : Program pin} {p : Policy} {f : Fees}
     {q : QueryInput} {b : Prepared}
 
 theorem restored (pg : Program pin) :
-    normalized pg.actual = pg.base ∧ pg.actual.resume.drop 10 = [132,137] ∧
-    pg.base.resume.drop 10 = [132,136] := by
+    normalized pg.actual = pg.base ∧ pg.actual.resume.drop 10 = [132,135] ∧
+    pg.base.resume.drop 10 = [132,134] := by
   rw [pg.relocated,(CallRoute.decode_iff.mp pg.source).2]
   exact ⟨rfl,rfl,rfl⟩
 

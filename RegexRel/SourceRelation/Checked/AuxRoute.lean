@@ -1,5 +1,6 @@
 module
 
+public import RegexRel.SourceMatch.Fix04.PublicPinBodies
 public import RegexRel.SourceRelation.Checked.CallRoute
 public import RegexRel.SourceRelation.Checked.KeyRoute
 public import RegexRel.MatchRelA4Assumptions
@@ -68,11 +69,11 @@ structure Assumptions where
 Full block binding also checks the format trait and the intermediate
 register assignments that lead to the output array. -/
 def formatSites : List (Nat × String × Nat × String) := [
-  (16265, "        _12 = &((*_1).§: config::Alphabet);", 16273, "15"),
-  (16296, "        _21 = &((*_1).§: usize);", 16304, "24"),
-  (16318, "        _30 = &((*_1).§: u64);", 16326, "33"),
-  (16340, "        _39 = &((*_1).§: usize);", 16348, "42"),
-  (16362, "        _48 = &((*_1).§: bool);", 16370, "51")
+  (76742, "        _12 = &((*_1).§: config::Alphabet);", 76750, "15"),
+  (76773, "        _21 = &((*_1).§: usize);", 76781, "24"),
+  (76795, "        _30 = &((*_1).§: u64);", 76803, "33"),
+  (76817, "        _39 = &((*_1).§: usize);", 76825, "42"),
+  (76839, "        _48 = &((*_1).§: bool);", 76847, "51")
 ]
 
 def readFormat (ls : Array String) (site : Nat × String × Nat × String) :
@@ -85,9 +86,9 @@ def readFormat (ls : Array String) (site : Nat × String × Nat × String) :
   return ⟨field, left, right⟩
 
 def readAssumptions (ls : Array String) : Option Assumptions := do
-  let first ← ls[16260 - 1]? >>= fun line => between line "        _4 = const \"" "\";"
+  let first ← ls[76737 - 1]? >>= fun line => between line "        _4 = const \"" "\";"
   let formats ← formatSites.mapM (readFormat ls)
-  let order ← CallRoute.lines ls [(16412,
+  let order ← CallRoute.lines ls [(76889,
     "        (((*_58).1: std::mem::ManuallyDrop<[std::string::String; 6]>).0: [std::string::String; 6]) = [move _§, move _§, move _§, move _§, move _§, move _§];")]
   return ⟨first, formats, order⟩
 
@@ -98,7 +99,7 @@ def assumptionCode (p : Assumptions) : Option (List AssumptionLine) :=
 
 def expectedAssumptions : Assumptions :=
   ⟨"regexes use full-string matching semantics", [
-    ⟨0, "alphabet mode is ", ""⟩, ⟨1, "product-state limit is ", ""⟩,
+    ⟨0, "alphabet mode is ", ""⟩, ⟨1, "NFA and product-state limit is ", ""⟩,
     ⟨2, "timeout is ", " ms"⟩, ⟨3, "max_repeat is ", ""⟩,
     ⟨4, "dot_matches_newline is ", ""⟩], [3, 5, 17, 26, 35, 44]⟩
 
@@ -165,7 +166,7 @@ None. Forward never updates it. The relation callers are admitted separately. -/
 def bodies : List PublicPin.Body :=
   [PublicPin.pin6485, PublicPin.pin6509, PublicPin.pin7015, PublicPin.pin7030,
    PublicPin.pin7247, PublicPin.pin8599, PublicPin.pin8614, PublicPin.pin8629,
-   PublicPin.pin8672, PublicPin.pin8703, PublicPin.pin15872, PublicPin.pin16153,
+   PublicPin.pin8672, PublicPin.pin8703, PublicPin.pin15872, Fix04.PublicPin.pinBodies[37]'(by decide),
    PublicPin.pin16448, PublicPin.pin64521, PublicPin.pin65289, PublicPin.pin65743]
 
 /-- The outcome switches and constructor calls supplement the selected

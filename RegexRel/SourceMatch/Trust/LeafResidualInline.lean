@@ -94,27 +94,27 @@ def checkBody (preamble : List String) (blocks : List Block) (codes : List Code)
   codes.all (Code.check blocks)
 
 def catalogue : List (List Code) := [
-  [⟨5, 9, 5, 55, 57, 56, "Expr", .jump 14⟩,
-   ⟨12, 34, 30, 120, 122, 121, "Expr", .jump 13⟩],
-  [⟨4, 10, 7, 84, 86, 85, "Expr", .drop 6 19⟩,
-   ⟨13, 20, 17, 134, 136, 135, "Expr", .drop 4 19⟩],
-  [⟨10, 14, 11, 95, 97, 96, "Expr", .drop 4 17⟩],
-  [⟨4, 6, 3, 104, 106, 105, "Expr", .jump 33⟩,
-   ⟨17, 30, 27, 171, 173, 172, "Expr", .jump 36⟩],
-  [⟨4, 12, 9, 190, 192, 191, "(usize, std::option::Option<usize>, usize)", .jump 39⟩,
-   ⟨6, 18, 7, 211, 213, 212, "(usize, std::option::Option<usize>, usize)", .jump 39⟩,
-   ⟨14, 27, 24, 244, 246, 245, "(usize, std::option::Option<usize>, usize)", .jump 39⟩,
-   ⟨20, 56, 50, 334, 336, 335, "(usize, std::option::Option<usize>, usize)", .jump 39⟩],
-  [⟨6, 26, 14, 153, 155, 154, "std::option::Option<usize>", .jump 8⟩],
-  [⟨3, 9, 4, 132, 134, 133, "Expr", .jump 38⟩,
-   ⟨25, 32, 29, 194, 196, 195, "Expr", .jump 38⟩],
-  [⟨22, 37, 33, 189, 191, 190, "Expr", .jump 53⟩,
-   ⟨35, 55, 52, 235, 237, 236, "Expr", .jump 52⟩],
-  [⟨3, 12, 6, 84, 86, 85, "ClassAtom", .jump 24⟩,
-   ⟨13, 25, 22, 91, 93, 92, "ClassAtom", .jump 24⟩,
-   ⟨20, 42, 38, 107, 109, 108, "ClassAtom", .jump 24⟩],
-  [⟨17, 28, 25, 68, 70, 69, "()", .jump 18⟩],
-  [⟨13, 17, 14, 56, 58, 57, "()", .jump 14⟩]]
+  [⟨5, 9, 5, 40, 42, 41, "Expr", .jump 16⟩,
+   ⟨14, 33, 29, 61, 63, 62, "Expr", .jump 15⟩],
+  [⟨5, 10, 7, 58, 60, 59, "Expr", .drop 6 24⟩,
+   ⟨16, 21, 18, 66, 68, 67, "Expr", .drop 4 24⟩],
+  [⟨12, 14, 11, 44, 46, 45, "Expr", .drop 4 23⟩],
+  [⟨4, 6, 3, 91, 93, 92, "Expr", .jump 46⟩,
+   ⟨21, 33, 30, 98, 100, 99, "Expr", .jump 49⟩],
+  [⟨5, 12, 9, 136, 138, 137, "(usize, std::option::Option<usize>, usize)", .jump 47⟩,
+   ⟨7, 18, 7, 143, 145, 144, "(usize, std::option::Option<usize>, usize)", .jump 47⟩,
+   ⟨17, 28, 25, 156, 158, 157, "(usize, std::option::Option<usize>, usize)", .jump 47⟩,
+   ⟨25, 56, 50, 197, 199, 198, "(usize, std::option::Option<usize>, usize)", .jump 47⟩],
+  [⟨9, 26, 14, 57, 59, 58, "std::option::Option<usize>", .jump 11⟩],
+  [⟨4, 9, 4, 117, 119, 118, "Expr", .jump 53⟩,
+   ⟨28, 32, 29, 139, 141, 140, "Expr", .jump 53⟩],
+  [⟨29, 39, 35, 112, 114, 113, "Expr", .jump 64⟩,
+   ⟨45, 57, 54, 121, 123, 122, "Expr", .jump 63⟩],
+  [⟨4, 12, 6, 71, 73, 72, "ClassAtom", .jump 26⟩,
+   ⟨15, 25, 22, 78, 80, 79, "ClassAtom", .jump 26⟩,
+   ⟨22, 42, 38, 94, 96, 95, "ClassAtom", .jump 26⟩],
+  [⟨16, 28, 25, 62, 64, 63, "()", .jump 17⟩],
+  [⟨12, 17, 14, 69, 71, 70, "()", .jump 13⟩]]
 
 abbrev Pairs := List (Nat × List (Nat × Code))
 

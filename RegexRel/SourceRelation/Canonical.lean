@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceRelation.Publication
 public import RegexRel.SourceRelation.AnalysisCorrect
@@ -24,7 +25,7 @@ structure Capture where
   files : ProcessPin.Files
   mir : String
   lookup : MatchRelA1MirDecode.Lookup
-  loaded : ProcessPin.load files = some lookup
+  loaded : SourceMatch.Fix04.ProcessPin.load files = some lookup
   same : files.builtin.publicFiles.nfa.mir = mir.toUTF8
   checked : Pin.check mir = true
 
@@ -54,7 +55,7 @@ def output (ctx : Context) (x : Request) (b : Prepared) (out : BackendReport) : 
 of the reviewed gated analysis, including validation and replayed direction. -/
 def run (ctx : Context) (args : List String) : Option Publication.Result := do
   let x ← Dispatch.read args
-  if !Dispatch.certify PublicPin.cli16620 x then none else
+  if !Dispatch.certify SourceMatch.Fix04.runner x then none else
     let .success reply ← analyze ctx x | none
     let b ← preflight ctx x
     pure ⟨x,b,reply, Emit.play ctx.io (script ctx.options reply (output ctx x b reply))⟩
@@ -115,9 +116,9 @@ theorem published (ctx : Context) (x : Request) (ready : Admitted ctx x) (room :
       SoundReport (Request.target ctx.cfg.policy x) x.onWitness r.reply ∧
       Emit.observe r.trace = some ⟨code ctx.options r.reply,output ctx x r.built r.reply,.empty⟩ ∧
       (∃ text : String, ctx.pin.files.builtin.publicFiles.cli = text.toUTF8 ∧
-        PublicPin.Bound PublicPin.cli16620 (Artifact.rows text)) ∧
+        PublicPin.Bound SourceMatch.Fix04.runner (Artifact.rows text)) ∧
       (∀ pc ops term, (pc,ops,term) ∈ Dispatch.expected x →
-        PublicPin.cli16620.blocks[pc]? = some ⟨ops,term⟩) := by
+        SourceMatch.Fix04.runner.blocks[pc]? = some ⟨ops,term⟩) := by
   obtain ⟨r,ran,_,call,fit,ok,tr⟩ := linked ctx x ready room
   obtain ⟨_,binding,rows⟩ := Dispatch.pinned_dispatch ctx.pin.loaded (Dispatch.read_tokens x)
   refine ⟨r,ran,call,fit,ok,?_,binding,rows⟩

@@ -56,9 +56,10 @@ def readTables (rows : List String) : Tables :=
 def expectedTables : Tables :=
   ⟨ReceiverRoute.expectedMethods,
     ["name","version","orientation","orientation_selection","witness_order",
-      "analyze_binary","analyze_empty","analyze_binary_expr","analyze_empty_expr","match_input"],
+      "analyze_binary","analyze_binary_expr","match_input","analyze_empty","analyze_empty_expr"],
     ["orientation","orientation_selection","witness_order","reversed_witness_order",
-      "analyze_binary_reversed_nfa","analyze_binary_expr","analyze_empty_expr","match_input"]⟩
+      "analyze_binary_reversed_nfa","analyze_binary_expr","analyze_empty_expr","match_input",
+      "analyze_empty_reversed_nfa"]⟩
 
 def Tables.select (tables : Tables) (receiver : Receiver) (symbol : String) : Option Body :=
   let (supplied, body) := match receiver with

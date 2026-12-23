@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceMatch.Trust.Canonical
 public import RegexRel.SourceMatch.Trust.Start
@@ -23,7 +24,7 @@ theorem replace_validator {files : PublicPin.Files} (report : CanonicalReportCer
     execute report.validator.program m g slots (sourceWord subject) =
       execute report.validator.program Public.methods g slots (sourceWord subject) := by
   have p : CallsAgree Public.methods g slots :=
-    (NfaPin.methods_linked (PublicPin.nfa_bound report.pinned) binary_valid
+    (NfaPin.methods_linked (Fix04.PublicPin.nfa_bound report.pinned) binary_valid
       (Edges.packed_valid wf false) slots).2
   rw [certified_program report.validator,
     execute_matches_canonical wf room m agree.start agree.advance agree.accept,

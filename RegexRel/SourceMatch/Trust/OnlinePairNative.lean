@@ -25,7 +25,7 @@ variable {pin : Canonical.Capture} {program : CommandTrace.Program pin}
 def callerSlot : OperandRefusal.Slot → Option Nat
   | .leftTree => some 19
   | .rightTree => some 34
-  | .leftGraph => some 52
+  | .leftGraph => some 74
   | .argument | .arenaPrefix => none
 
 def callerReleases (events : List Event) : List Nat :=
@@ -35,7 +35,7 @@ def callerReleases (events : List Event) : List Nat :=
 
 theorem builder_arguments {mir cli : String} {caller : CallRoute.Program}
     (checked : CallRoute.decode mir cli = some caller) :
-    caller.entryB.drop 20 = [53,55] := by
+    caller.entryB.drop 20 = [75,77] := by
   rw [(CallRoute.decode_iff.mp checked).2]
   rfl
 
@@ -44,7 +44,7 @@ left graph, the right tree and the left tree. The injected right-builder
 resource stop unwinds those objects in the same relative order. -/
 theorem builder_caller_drops {mir cli : String} {caller : CallRoute.Program}
     (checked : CallRoute.decode mir cli = some caller) :
-    CallRoute.release [52,34,19] [47,48,49] (caller.errB.drop 5) = true := by
+    CallRoute.release [74,34,19] [59,60,61] (caller.errB.drop 5) = true := by
   rw [(CallRoute.decode_iff.mp checked).2]
   rfl
 
@@ -57,7 +57,7 @@ theorem left_return (c : FrameMatch.Certificate files) (d : Certificate files)
     let audit := run c d cfg left right rl rr room
     FrontendReturn.recheck native (SourceRelation.frontendFailure .left error) =
       some ⟨SourceRelation.frontendFailure .left error,
-        FrontendReturn.ResultArm.forKind error.kind,callerReleases audit.events,49⟩ := by
+        FrontendReturn.ResultArm.forKind error.kind,callerReleases audit.events,61⟩ := by
   rw [(left_source_error c d cfg left right rl rr room width paid bad).1]
   exact FrontendReturn.recheck_exact native .left error
 
@@ -71,7 +71,7 @@ theorem right_return (c : FrameMatch.Certificate files) (d : Certificate files)
     let audit := run c d cfg left right rl rr room
     FrontendReturn.recheck native (SourceRelation.frontendFailure .right error) =
       some ⟨SourceRelation.frontendFailure .right error,
-        FrontendReturn.ResultArm.forKind error.kind,callerReleases audit.events,49⟩ := by
+        FrontendReturn.ResultArm.forKind error.kind,callerReleases audit.events,61⟩ := by
   rw [(right_source_error c d cfg left right rl rr room first width paid bad).1]
   exact FrontendReturn.recheck_exact native .right error
 
@@ -88,7 +88,7 @@ theorem right_builder_caller_drops (c : FrameMatch.Certificate files) (d : Certi
     {mir cli : String} {caller : CallRoute.Program}
     (checked : CallRoute.decode mir cli = some caller) :
     CallRoute.release (callerReleases (run c d cfg left right rl rr room).events)
-      [47,48,49] (caller.errB.drop 5) = true := by
+      [59,60,61] (caller.errB.drop 5) = true := by
   rw [(right_builder_failure c d cfg left right rl rr room first second built failed).1]
   have order := builder_caller_drops checked
   cases fault with

@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceRelation.EndToEnd
 public import RegexRel.SourceRelation.SourceBridgeSelector
@@ -26,8 +27,8 @@ def operands (ctx : Context) : Request → Input
 failures, rather than only the verdict projection of successful calls. -/
 theorem source_calls (ctx : Context) (x : Request) :
     (∃ text : String, ctx.pin.files.builtin.publicFiles.cli = text.toUTF8 ∧
-      PublicPin.Bound PublicPin.cli16620 (Artifact.rows text)) ∧
-    SourceBridgeSelector.run PublicPin.cli16620 ctx.pin.mir ctx.route ctx.cfg ctx.clock
+      PublicPin.Bound SourceMatch.Fix04.runner (Artifact.rows text)) ∧
+    SourceBridgeSelector.run SourceMatch.Fix04.runner ctx.pin.mir ctx.route ctx.cfg ctx.clock
       (operands ctx x) = Canonical.analyze ctx x ∧
     runWrapper ctx.pin.mir ctx.cfg ctx.clock (operands ctx x) = Canonical.analyze ctx x := by
   obtain ⟨bytes,selection⟩ := SourceBridgeSelector.pinned_selector ctx.pin.loaded
@@ -43,7 +44,7 @@ result bytes and exit policy agree on this particular command. The compiler,
 remaining Rust operations and native service contracts are external. -/
 structure Qualified (ctx : Context) (x : Request) (q : QueryInput) (b : Prepared)
     (r : Publication.Result) : Prop extends Decision ctx x q b r where
-  selector : SourceBridgeSelector.run PublicPin.cli16620 ctx.pin.mir ctx.route ctx.cfg ctx.clock
+  selector : SourceBridgeSelector.run SourceMatch.Fix04.runner ctx.pin.mir ctx.route ctx.cfg ctx.clock
     (operands ctx x) = some (.success r.reply)
   wrapper : runWrapper ctx.pin.mir ctx.cfg ctx.clock (operands ctx x) = some (.success r.reply)
   compare : SourceBridgeSearch.decode ctx.pin.mir = some SourceBridgeSearch.canonical

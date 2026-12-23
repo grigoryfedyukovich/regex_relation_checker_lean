@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceRelation.Correspondence
 public import RegexRel.SourceRelation.PinnedSearch
@@ -35,7 +36,7 @@ def finish (ctx : Context) (built : Prepared) : Option AnalysisReturn := do
 
 theorem finish_exact (ctx : Context) (built : Prepared) :
     finish ctx built = SourceRelation.finish ctx.cfg ctx.clock built := by
-  have nfa := ProcessPin.nfa_bound ctx.pin.loaded
+  have nfa := SourceMatch.Fix04.ProcessPin.nfa_bound ctx.pin.loaded
   unfold finish SourceRelation.finish attemptPrepared
   rw [PinnedSearch.run_prepared_exact ctx.pin.checked]
   cases Search.run built.profile ctx.cfg.cap.toNat ctx.cfg.deadline.toNat ctx.clock with
@@ -45,7 +46,7 @@ theorem finish_exact (ctx : Context) (built : Prepared) :
     rfl
 
 def analyze (ctx : Context) (x : Request) : Option AnalysisReturn := do
-  let selector ← SourceBridgeSelector.decode PublicPin.cli16620
+  let selector ← SourceBridgeSelector.decode SourceMatch.Fix04.runner
   let route ← selector.resolve ctx.route
   if gate ctx.pin.mir route ctx.cfg then
     match x with
@@ -74,7 +75,7 @@ theorem analyze_exact (ctx : Context) (x : Request) :
 
 def run (ctx : Context) (args : List String) : Option Publication.Result := do
   let x ← Dispatch.read args
-  if !Dispatch.certify PublicPin.cli16620 x then none else
+  if !Dispatch.certify SourceMatch.Fix04.runner x then none else
     let .success reply ← analyze ctx x | none
     let b ← Canonical.preflight ctx x
     pure ⟨x,b,reply,

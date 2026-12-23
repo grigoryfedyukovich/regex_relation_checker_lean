@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceRelation.Canonical
 public import RegexRel.SourceRelation.AnalysisModel
@@ -68,9 +69,9 @@ structure Decision (ctx : Context) (x : Request) (q : QueryInput) (b : Prepared)
     some ⟨code ctx.options r.reply,output ctx x b r.reply,ByteArray.empty⟩
   exit : code ctx.options r.reply ≠ 0 ↔ MatchCLI.fails ctx.options.ci.rule (status r.reply.verdict) = true
   captured : (∃ text : String, ctx.pin.files.builtin.publicFiles.cli = text.toUTF8 ∧
-      PublicPin.Bound PublicPin.cli16620 (Artifact.rows text)) ∧
+      PublicPin.Bound SourceMatch.Fix04.runner (Artifact.rows text)) ∧
     (∀ pc ops term, (pc,ops,term) ∈ Dispatch.expected x →
-      PublicPin.cli16620.blocks[pc]? = some ⟨ops,term⟩)
+      SourceMatch.Fix04.runner.blocks[pc]? = some ⟨ops,term⟩)
 
 /-- Ordinary post-configuration CLI. The theorem quantifies over the
 delivery of the one computed body only. Prior parsing and preparation

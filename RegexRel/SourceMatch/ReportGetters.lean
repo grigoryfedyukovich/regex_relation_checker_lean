@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceMatch.ReportPhases
 public import RegexRel.SourceMatch.PublicPin
@@ -14,7 +15,8 @@ are string constants. These bodies have no other calls or branches.
 @[expose] public section
 namespace RegexRel.SourceMatch.Report
 
-open PublicPin (pin6485 pin6499 pin6509 pin7015 pin7030 pinBodies)
+open PublicPin (pin6485 pin6499 pin6509 pin7015 pin7030)
+open Fix04.PublicPin (pinBodies)
 open MatchRelA4BaseReport (Runtime invocationRuntime runAssumptions pinnedAssumptions
   runBase pinnedBase)
 open MatchRelG3RawNfa (NativeConfig)
@@ -79,16 +81,16 @@ variable {files : PublicPin.Files} {p : MatchRelA1MirDecode.Lookup} {f : Service
   {mem : Edges.Memory} {hash : Seen.Hash} {x : MatchRelC3Timed.Invocation} {stride : Nat}
   {r : RustNfaMatch.Report} {out : Timed.Output Seen.Table} {o : MatchRelA4.Observation}
 
-theorem source_base (pin : PublicPin.load files = some p) (cfg : NativeConfig)
+theorem source_base (pin : Fix04.PublicPin.load files = some p) (cfg : NativeConfig)
     (timing : MatchJSON.Measured) (width : PhasesFit timing)
     (e : NfaEvidence files.nfa f mem hash x stride r out o) :
     ∃ text : String, files.nfa.mir = text.toUTF8 ∧
       (readRuntime cfg (Artifact.rows text)).bind (fun svc =>
         runBase pinnedBase svc (baseArgs cfg timing x.graph out.live.report)) =
           some (baseRow cfg timing x.graph out.live.report) := by
-  have image := PublicPin.library_bound pin
+  have image := Fix04.PublicPin.library_bound pin
   obtain ⟨text, encoding, _⟩ := image
-  have bound := PublicPin.library_bound pin
+  have bound := Fix04.PublicPin.library_bound pin
   rw [encoding] at bound
   refine ⟨text, encoding, ?_⟩
   rw [metadata_from_mir bound, Option.bind_some]

@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceMatch.Trust.PublicMatchExecution
 public import RegexRel.SourceMatch.Trust.GraphServices
@@ -30,7 +31,7 @@ structure Certificate (files : PublicPin.Files) where
   interval : PackedLabel.Certificate (ImageText base.charset)
   text : ReportText.Certificate (ImageText base.charset)
   dispatch : DefaultMatchCall.Certificate (ImageText base.charset)
-  entry : Public.Entry.code (Artifact.rows (ImageText base.charset)) captured = some captured
+  entry : MatchRoute.decode (Artifact.rows (ImageText base.charset)) = some MatchRoute.reference
 
 def certify (files : PublicPin.Files) : Option (Certificate files) := do
   let base ← PublicMatchExecution.certify files
@@ -39,7 +40,7 @@ def certify (files : PublicPin.Files) : Option (Certificate files) := do
   let interval ← PackedLabel.certify mir
   let text ← ReportText.certify mir
   let dispatch ← DefaultMatchCall.certify mir
-  if entry : Public.Entry.code (Artifact.rows mir) captured = some captured then
+  if entry : MatchRoute.decode (Artifact.rows mir) = some MatchRoute.reference then
     return ⟨base, hint, interval, text, dispatch, entry⟩
   else none
 
@@ -48,15 +49,15 @@ variable {files : PublicPin.Files}
 def route (c : Certificate files) := c.base.charset.base.decoded.base.prior
 
 theorem library_image (c : Certificate files) :
-    PublicPin.Image (ImageText c.base.charset).toUTF8 PublicPin.pinBodies := by
+    PublicPin.Image (ImageText c.base.charset).toUTF8 Fix04.PublicPin.pinBodies := by
   let cert := (route c).base.shared.outer.core.exec.base.report
-  have pin := PublicPin.library_bound cert.pinned
+  have pin := Fix04.PublicPin.library_bound cert.pinned
   obtain ⟨text, bytes, proof⟩ := pin
   have decoded := cert.captured
   rw [bytes] at decoded
   rw [String.fromUTF8?, dite_eq_left (show text.toUTF8.IsValidUTF8 from text.isValidUTF8)] at decoded
   have same := Option.some.inj decoded
-  change PublicPin.Image cert.text.toUTF8 PublicPin.pinBodies
+  change PublicPin.Image cert.text.toUTF8 Fix04.PublicPin.pinBodies
   rw [← same]
   exact ⟨text, rfl, proof⟩
 

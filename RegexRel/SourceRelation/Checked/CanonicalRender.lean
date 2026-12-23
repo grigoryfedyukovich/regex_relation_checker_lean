@@ -29,7 +29,7 @@ def loadGuard {pin : Canonical.Capture} (command : CommandTrace.Program pin)
   | some program => some (.guarded candidate program h)
 
 def Mode.repaired {pin : Canonical.Capture} {command : CommandTrace.Program pin} : Mode command → Bool
-  | .original => false
+  | .original => true
   | .guarded .. => true
 
 structure Program {pin : Canonical.Capture} (command : CommandTrace.Program pin) where
@@ -51,7 +51,7 @@ def text {pin : Canonical.Capture} {command : CommandTrace.Program pin}
     (kind : Mode command) (cfg : MatchJSON.Settings) (opts : Publication.Options)
     (x : Request) (b : Prepared) (reply : BackendReport) (total : Nat) : Option ByteArray :=
   match kind with
-  | .original => RenderSites.textCall command.render.text opts x cfg b reply total
+  | .original => RenderSites.textCall04 command.physical.program opts x cfg b reply total
   | .guarded _ p _ => GuardSites.textCall p.predicate p.source.text opts x cfg b reply total
 
 def script {pin : Canonical.Capture} {command : CommandTrace.Program pin}
@@ -112,9 +112,11 @@ theorem frame_exact (p : Program command) (cfg : MatchJSON.Settings) (opts : Pub
     simp only [Bool.false_eq_true,↓reduceIte]
     cases kind : p.mode with
     | original =>
-      simp only [text,bytes,Mode.repaired,Bool.false_and,mode,Bool.false_eq_true,↓reduceIte]
-      rw [(RenderSites.decode_iff.mp command.text).2.1]
-      exact RenderSites.text_call opts x cfg b reply
+      simp only [text,command.physical.exactCode]
+      rw [RenderSites.text_call04]
+      unfold bytes Mode.repaired
+      simp only [mode,Bool.not_false,Bool.and_true,Bool.true_and,Rendering.bytes]
+      cases o : opts.stats <;> cases v : reply.verdict <;> rfl
     | guarded candidate g binding =>
       simp only [text,GuardSites.canonical_program binding,GuardSites.canonical]
       rw [GuardSites.text_call]

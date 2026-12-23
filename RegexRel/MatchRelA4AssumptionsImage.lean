@@ -31,7 +31,7 @@ def runAssumptions (image : List AssumptionLine) (cfg : Settings) : List String 
 def pinnedAssumptions : List AssumptionLine := [
   .fixed "regexes use full-string matching semantics",
   .formats 0 "alphabet mode is " "",
-  .formats 1 "product-state limit is " "",
+  .formats 1 "NFA and product-state limit is " "",
   .formats 2 "timeout is " " ms",
   .formats 3 "max_repeat is " "",
   .formats 4 "dot_matches_newline is " ""
@@ -40,7 +40,7 @@ def pinnedAssumptions : List AssumptionLine := [
 def wrongAssumptionField : List AssumptionLine := [
   .fixed "regexes use full-string matching semantics",
   .formats 0 "alphabet mode is " "",
-  .formats 3 "product-state limit is " "",
+  .formats 3 "NFA and product-state limit is " "",
   .formats 2 "timeout is " " ms",
   .formats 3 "max_repeat is " "",
   .formats 4 "dot_matches_newline is " ""
@@ -51,7 +51,7 @@ def wrongAssumptionOrder : List AssumptionLine := [
   .formats 0 "alphabet mode is " "",
   .formats 3 "max_repeat is " "",
   .formats 2 "timeout is " " ms",
-  .formats 1 "product-state limit is " "",
+  .formats 1 "NFA and product-state limit is " "",
   .formats 4 "dot_matches_newline is " ""
 ]
 

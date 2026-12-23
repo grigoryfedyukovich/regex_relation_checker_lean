@@ -1,6 +1,7 @@
 module
 
 public import RegexRel.SourceMatch.Trust.Frontend
+public import RegexRel.SourceMatch.Fix04.PublicPinBodies
 
 /-!
 # Executing the canonical Match entry from the same capture
@@ -25,6 +26,29 @@ open MatchRelA4Unsupported (pinnedGate rejectResult)
 open RustNfaArena (Resources Nfa)
 
 abbrev Rows := Array String
+
+set_option maxRecDepth 8192 in
+def analyzeBody : PublicPin.Body := Fix04.PublicPin.pinBodies[30]'(by decide)
+
+/-- Block numbers in the conditional machine. Both guard-success paths
+contract to their continuation. The refusal blocks have no Step projection. -/
+def projectedLabel : Nat → Option Nat
+  | 12 | 15 => some 12
+  | 17 => some 13
+  | 18 => some 14
+  | 19 | 22 => some 15
+  | 24 => some 16
+  | 25 => some 17
+  | 26 => some 18
+  | 27 => some 19
+  | 28 => some 20
+  | 29 => some 21
+  | 30 => some 22
+  | 31 => some 23
+  | 32 => some 24
+  | 33 => some 25
+  | 34 => some 26
+  | n => if n < 12 then some n else none
 
 def line (rows : Rows) (n : Nat) : Option String := do
   guard (0 < n)
@@ -53,7 +77,7 @@ def subject (rows : Rows) (n : Nat) (op : String) (arg : Nat) : Option Subject :
 def stamp (text : String) : Option Phase :=
   match text with
   | "_5" | "_22" | "_18" => some .parse
-  | "_24" | "_27" => some .build
+  | "_36" | "_39" => some .build
   | _ => none
 
 def clock (rows : Rows) (n : Nat) : Option Phase := do
@@ -61,59 +85,64 @@ def clock (rows : Rows) (n : Nat) : Option Phase := do
   stamp dst
 
 def duration (rows : Rows) (arg : Nat) : Option Phase := do
-  let r ← register (← line rows 15091) "report_from_match_outcome" arg
+  let r ← register (← line rows 76206) "report_from_match_outcome" arg
   let ["",src] := r.splitOn "copy " | none
   stamp src
 
 def cleanup (rows : Rows) (n : Nat) : Option Cleanup := do
   match ← register (← line rows n) "drop" 0 with
-  | "_25" => some .graph
+  | "_37" => some .graph
   | "_6" => some .expression
-  | "_32" => some .report
+  | "_55" => some .report
   | _ => none
 
 def literal (rows : Rows) (n : Nat) : Option String := do
   let [_,s,";"] := (← line rows n).splitOn "\"" | none
   return s
 
-/-- Labels remain in rustc order. The switch operands are decoded in the
-printed order including the invalid discriminant. The reverse encoder below
-also checks reference aliases, move/copy distinctions and otherwise paths. -/
+/-- Decode the parse exits and the observation path that passes each guard.
+The complete body check includes the guard calls, their operands, the selected
+continuations and both refusal arms. On the dispatch edge the native call
+uses the remaining configuration. The projection keeps dispatch as a
+service call; it does not compute the remaining budget. -/
 def analyzer (rows : Rows) : Option (Array MatchRelG3Analyze.Step) := do
-  let [ok,bad,invalid] ← targets rows 15017 "switchInt(move _8)" | none
-  let [ordinary,declined] ← targets rows 15039 "switchInt(move _12)" | none
-  let [pass,fail,dead] ← targets rows 15106 "switchInt(move _38)" | none
-  guard ((← line rows 15021) == "unreachable;")
-  guard ((← line rows 15044) == "_16 = Query::Match;")
-  guard ((← line rows 15137) == "return;")
+  guard (analyzeBody.check rows.toList)
+  let edge (n : Nat) (op : String) := (next rows n op).bind projectedLabel
+  let arms (n : Nat) (op : String) := (targets rows n op).bind (·.mapM projectedLabel)
+  let [ok,bad,invalid] ← arms 76079 "switchInt(move _8)" | none
+  let [ordinary,declined] ← arms 76101 "switchInt(move _12)" | none
+  let [pass,fail,dead] ← arms 76221 "switchInt(move _61)" | none
+  guard ((← line rows 76083) == "unreachable;")
+  guard ((← line rows 76106) == "_16 = Query::Match;")
+  guard ((← line rows 76252) == "return;")
   return #[
-    .start (← clock rows 15008) (← next rows 15008 "Instant::now"),
-    .parse (← subject rows 15012 "parse" 0) (← next rows 15012 "parse("),
+    .start (← clock rows 76070) (← edge 76070 "Instant::now"),
+    .parse (← subject rows 76074 "parse" 0) (← edge 76074 "parse("),
     .parseBranch ok bad invalid,
     .unreachable,
-    .classify (← next rows 15028 "PartialEq>::eq"),
-    .readTime (← clock rows 15035) (← next rows 15035 "Instant::elapsed"),
+    .classify (← edge 76090 "PartialEq>::eq"),
+    .readTime (← clock rows 76097) (← edge 76097 "Instant::elapsed"),
     .classifyBranch ordinary declined,
-    .readTime (← clock rows 15047) (← next rows 15047 "Instant::elapsed"),
-    .convertError (← next rows 15052 ">::into"),
-    .unsupported .matchQuery (← literal rows 15045) (← next rows 15056 "unsupported_report"),
-    .success (← next rows 15061 "goto"),
-    .jump (← next rows 15066 "goto"),
-    .start (← clock rows 15070) (← next rows 15070 "Instant::now"),
-    .compile (← next rows 15075 "Nfa::from_expr"),
-    .readTime (← clock rows 15080) (← next rows 15080 "Instant::elapsed"),
-    .dispatch (← subject rows 15086 "match_input" 3) (← next rows 15086 "match_input"),
-    .report (← subject rows 15091 "report_from_match_outcome" 1)
-      (← duration rows 4) (← duration rows 5) (← next rows 15091 "report_from_match_outcome"),
-    .validate (← subject rows 15097 "validate_match_witness" 2) (← next rows 15097 "validate_match_witness"),
-    .tryBranch (← next rows 15101 "Try>::branch"),
+    .readTime (← clock rows 76109) (← edge 76109 "Instant::elapsed"),
+    .convertError (← edge 76114 ">::into"),
+    .unsupported .matchQuery (← literal rows 76107) (← edge 76118 "unsupported_report"),
+    .success (← edge 76123 "goto"),
+    .jump (← edge 76128 "goto"),
+    .start (← clock rows 76154) (← edge 76154 "Instant::now"),
+    .compile (← edge 76164 "Nfa::from_expr"),
+    .readTime (← clock rows 76169) (← edge 76169 "Instant::elapsed"),
+    .dispatch (← subject rows 76191 "match_input" 3) (← edge 76191 "match_input"),
+    .report (← subject rows 76206 "report_from_match_outcome" 1)
+      (← duration rows 4) (← duration rows 5) (← edge 76206 "report_from_match_outcome"),
+    .validate (← subject rows 76212 "validate_match_witness" 2) (← edge 76212 "validate_match_witness"),
+    .tryBranch (← edge 76216 "Try>::branch"),
     .checkBranch pass fail dead,
-    .successCleanup (← cleanup rows 15112) (← next rows 15112 "drop"),
-    .residual (← next rows 15117 "from_residual"),
-    .cleanup (← cleanup rows 15121) (← next rows 15121 "drop"),
-    .cleanup (← cleanup rows 15125) (← next rows 15125 "drop"),
-    .cleanup (← cleanup rows 15129) (← next rows 15129 "drop"),
-    .cleanup (← cleanup rows 15133) (← next rows 15133 "drop"),
+    .successCleanup (← cleanup rows 76227) (← edge 76227 "drop"),
+    .residual (← edge 76232 "from_residual"),
+    .cleanup (← cleanup rows 76236) (← edge 76236 "drop"),
+    .cleanup (← cleanup rows 76240) (← edge 76240 "drop"),
+    .cleanup (← cleanup rows 76244) (← edge 76244 "drop"),
+    .cleanup (← cleanup rows 76248) (← edge 76248 "drop"),
     .finish]
 
 def verdict (rows : Rows) (n : Nat) : Option MatchCLI.Status := do
@@ -279,10 +308,11 @@ def reference : Program := ⟨captured,capturedReport,MatchRelA4BaseReport.pinne
   MatchRelA4Unsupported.pinnedUnsupported⟩
 
 def bodies := [PublicPin.pin15156,PublicPin.pin15354,PublicPin.pin15365,
-  PublicPin.pin15872,PublicPin.pin16017]
+  PublicPin.pin15872,PublicPin.pin16017,PublicPin.pin14890,PublicPin.pin14909,
+  PublicPin.pin15145,PublicPin.pin6592,analyzeBody]
 
 def intact (rows : List String) (program : Program) : Bool :=
-  (Public.Entry.code rows program.entry).isSome && bodies.all (·.check rows)
+  decide (analyzer rows.toArray = some program.entry) && bodies.all (·.check rows)
 
 def decode (rows : List String) : Option Program := do
   let program ← project rows.toArray

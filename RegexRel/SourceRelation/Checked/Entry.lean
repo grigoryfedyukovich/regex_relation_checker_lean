@@ -1,6 +1,8 @@
 module
 
 public import RegexRel.SourceRelation.Checked.QualifiedProcess
+public import RegexRel.SourceRelation.Checked.CliFix04
+public import RegexRel.SourceMatch.Fix04.Route
 
 /-! The ordinary entry projection executes the no-draw loop, the last
 argument file guard, the chosen configuration load, six optional stores,
@@ -220,13 +222,18 @@ def bodies := [cli16388,cli16620,cli18639,cli18704]
 def fixedAt (image : List String) (part : Nat × List String) : Bool :=
   ((image.drop (part.1 - 1)).take part.2.length) == part.2
 
+def bound04 (image : List String) : Bool :=
+  [24831,25455,25815,26049].all (fun first => (CliFix04.checkedCode image first).isSome) &&
+    cli18639.check image && cli18704.check image
+
 def bound (image : List String) : Bool :=
-  bodies.all (·.check image) && fixed.all (fixedAt image)
+  (bodies.all (·.check image) && fixed.all (fixedAt image)) || bound04 image
 
 theorem bound_iff (image : List String) :
-    bound image = true ↔ (∀ body ∈ bodies, Bound body image) ∧
-      ∀ part ∈ fixed, (image.drop (part.1 - 1)).take part.2.length = part.2 := by
-  simp only [bound,Bool.and_eq_true,List.all_eq_true,Body.check_iff,fixedAt,beq_iff_eq]
+    bound image = true ↔ ((∀ body ∈ bodies, Bound body image) ∧
+      (∀ part ∈ fixed, (image.drop (part.1 - 1)).take part.2.length = part.2)) ∨
+      bound04 image = true := by
+  simp only [bound,Bool.or_eq_true,Bool.and_eq_true,List.all_eq_true,Body.check_iff,fixedAt,beq_iff_eq]
 
 structure Choice where
   absent : Nat
@@ -292,7 +299,7 @@ def expected : Program :=
    ⟨⟨2,1⟩,"regexrel.toml",⟨6,5⟩,⟨3,1⟩,⟨5,4⟩,⟨7,6⟩,⟨9,8⟩,⟨11,10⟩,⟨13,12⟩⟩,
    ⟨6,12,⟨23,14⟩,32,33,40,41,73,71,70,69⟩⟩
 
-def readGuards (ls : List String) : Option Guards := do
+def readGuards (ls : List String) : Option Guards := (do
   let draw := (ls.drop 15768).take 105
   let bare := (ls.drop 15987).take 10
   let probe := (ls.drop 15304).take 62
@@ -303,7 +310,29 @@ def readGuards (ls : List String) : Option Guards := do
   let arg ← literal bare "        _1 = const \"" "\";"
   let n ← literal probe "        _2 = Lt(move _3, const " "_usize);"
   return ⟨eq,arg,← edge draw 18 "0",← edge draw 29 "0",← n.toNat?,← edge probe 7 "0",
-    ← edge probe 13 "0",← edge main 11 "0",← edge main 10 "0"⟩
+    ← edge probe 13 "0",← edge main 11 "0",← edge main 10 "0"⟩)
+  <|> (do
+    let draw := rows (← CliFix04.checkedCode ls 25455)
+    let probe := rows (← CliFix04.checkedCode ls 24831)
+    let main := rows (← CliFix04.checkedCode ls 25815)
+    let eq ← literal draw
+      "        _26 = core::str::<impl str>::strip_prefix::<&str>(copy _27, const \""
+      "\") -> [return: bb13, unwind unreachable];"
+    let bare := (ls.drop 15987).take 10
+    let arg ← literal bare "        _1 = const \"" "\";"
+    let n ← literal probe "        _2 = Lt(move _3, const " "_usize);"
+    let joined ← edge draw 28 "0"
+    let separate ← edge draw 39 "0"
+    let unreserved ← edge probe 9 "0"
+    let noFile ← edge probe 31 "0"
+    let noExpansion ← edge main 7 "0"
+    let expanded ← edge main 7 "1"
+    -- The model labels these paths by role. Verify the emitted labels
+    -- before transporting the witnesses into the model's numbering.
+    guard (joined == 22 && separate == 39 && unreserved == 10 && noFile == 31 &&
+      noExpansion == 8 && expanded == 9)
+    return ⟨eq,arg,joined - 5,separate - 5,← n.toNat?,unreserved - 2,noFile - 19,
+      noExpansion,expanded + 1⟩)
 
 def readStores (ls : List String) : Option Stores := do
   let file := rows (cli18639.codeAt ls)
@@ -313,7 +342,8 @@ def readStores (ls : List String) : Option Stores := do
     ← choice edits 6,← choice edits 8,← choice edits 10,← choice edits 12,← choice edits 14⟩
 
 def readDispatch (ls : List String) : Option DispatchSites := do
-  let run := rows (cli16620.codeAt ls)
+  let code ← (CliFix04.checkedCode ls Fix04.runner.first) <|> some (cli16620.codeAt ls)
+  let run := rows code
   return ⟨← edge run 8 "0",← edge run 18 "0",← choice run 21 "otherwise",
     ← edge run 48 "1",← edge run 51 "otherwise",← edge run 49 "0",← edge run 60 "otherwise",
     ← edge run 103 "0",← edge run 103 "2",← edge run 103 "3",← edge run 103 "4"⟩
@@ -345,12 +375,14 @@ theorem decode_iff :
     simp [a,b]
 
 theorem covered (loaded : decode cli = some p) :
-    Bound cli16388 (rows cli) ∧ Bound cli16620 (rows cli) ∧ Bound cli18639 (rows cli) ∧
-    Bound cli18704 (rows cli) ∧
-    ∀ part ∈ fixed, ((rows cli).drop (part.1 - 1)).take part.2.length = part.2 := by
-  obtain ⟨bods,parts⟩ := (bound_iff _).mp (decode_iff.mp loaded).2.1
-  exact ⟨bods _ (by simp [bodies]),bods _ (by simp [bodies]),bods _ (by simp [bodies]),
-    bods _ (by simp [bodies]),parts⟩
+    (Bound cli16388 (rows cli) ∧ Bound cli16620 (rows cli) ∧ Bound cli18639 (rows cli) ∧
+      Bound cli18704 (rows cli) ∧
+      (∀ part ∈ fixed, ((rows cli).drop (part.1 - 1)).take part.2.length = part.2)) ∨
+    bound04 (rows cli) = true := by
+  rcases (bound_iff _).mp (decode_iff.mp loaded).2.1 with ⟨bods,parts⟩ | fix04
+  · exact .inl ⟨bods _ (by simp [bodies]),bods _ (by simp [bodies]),bods _ (by simp [bodies]),
+      bods _ (by simp [bodies]),parts⟩
+  · exact .inr fix04
 
 def native (argv : List String) : Bool :=
   !argv.isEmpty && decide ((argv.length + 1) * 24 < 2^63) &&
@@ -579,7 +611,7 @@ def dispatch (s : DispatchSites) (x : Request) : Bool :=
      | .pair .overlap .. => s.overlap == 71
      | .pair .inclusion .. => s.includes == 70
      | .pair .equivalence .. => s.equivalent == 69) &&
-    Dispatch.certify cli16620 x
+    Dispatch.certify Fix04.runner x
 
 theorem dispatch_exact (loaded : decode cli = some p) (x : Request) : dispatch p.sites x = true := by
   rw [(decode_iff.mp loaded).2.2,dispatch.eq_def,Dispatch.checked]

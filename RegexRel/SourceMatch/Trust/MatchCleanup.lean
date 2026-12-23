@@ -17,7 +17,7 @@ open MatchRelG3RawNfa (NativeConfig)
 open RustNfaArena (Nfa Resources)
 open RustParserRecursive (Parsed)
 open ParserCleanup (Drop readDrop)
-open PublicPin (pin14920)
+open MatchRoute (analyzeBody)
 
 structure Program where
   passedGraph : Drop
@@ -27,22 +27,22 @@ structure Program where
   rejectedExpr : Drop
   deriving DecidableEq, Repr
 
-def canonical : Program := ⟨⟨25,23⟩,⟨6,26⟩,⟨32,24⟩,⟨25,25⟩,⟨6,26⟩⟩
+def canonical : Program := ⟨⟨37,31⟩,⟨6,34⟩,⟨55,32⟩,⟨37,33⟩,⟨6,34⟩⟩
 
 def candidate (mir : String) : Option Program := do
-  let code ← stripSuffix "\n}\n" (pin14920.codeAt (Artifact.rows mir))
+  let code ← stripSuffix "\n}\n" (analyzeBody.codeAt (Artifact.rows mir))
   let bs ← (code.splitOn "\n\n").zipIdx.mapM fun (raw, pc) => MatchExecution.readBlock raw pc
-  guard ((← bs[20]?).statements ==
-    ["_40 = move _32;", "_0 = Result::<report::Report, AnalyzeError>::Ok(move _40);"])
-  return ⟨← readDrop bs 20, ← readDrop bs 23, ← readDrop bs 22,
-    ← readDrop bs 24, ← readDrop bs 25⟩
+  guard ((← bs[28]?).statements ==
+    ["_63 = move _55;", "_0 = Result::<report::Report, AnalyzeError>::Ok(move _63);"])
+  return ⟨← readDrop bs 28, ← readDrop bs 31, ← readDrop bs 30,
+    ← readDrop bs 32, ← readDrop bs 33⟩
 
 def decode (mir : String) : Option Program := do
   let p ← candidate mir
-  if pin14920.check (Artifact.rows mir) && decide (p = canonical) then some p else none
+  if analyzeBody.check (Artifact.rows mir) && decide (p = canonical) then some p else none
 
 theorem admitted {mir : String} {p : Program} (ok : decode mir = some p) :
-    PublicPin.Bound pin14920 (Artifact.rows mir) ∧ p = canonical := by
+    PublicPin.Bound analyzeBody (Artifact.rows mir) ∧ p = canonical := by
   obtain ⟨q,_,checked⟩ := Option.bind_eq_some_iff.mp ok
   split at checked
   · rename_i accepted
@@ -64,8 +64,8 @@ def Frame.release (s : Frame X G R) (op : Drop) (target : Nat) : Option (Frame X
   guard (op.next == target)
   match op.localId with
   | 6 => s.expression.map fun _ => {s with expression := none, released := s.released ++ [.expression]}
-  | 25 => s.graph.map fun _ => {s with graph := none, released := s.released ++ [.graph]}
-  | 32 => s.report.map fun _ => {s with report := none, released := s.released ++ [.report]}
+  | 37 => s.graph.map fun _ => {s with graph := none, released := s.released ++ [.graph]}
+  | 55 => s.report.map fun _ => {s with report := none, released := s.released ++ [.report]}
   | _ => none
 
 def Frame.finish (s : Frame X G R) (ret : Except E R) :
@@ -78,13 +78,13 @@ def cleanup (p : Program) (s : Frame X G R) (validation : Except E Unit) :
   match validation with
   | .ok () =>
     let (moved,after) ← s.takeReport
-    let after ← after.release p.passedGraph 23
-    let after ← after.release p.passedExpr 26
+    let after ← after.release p.passedGraph 31
+    let after ← after.release p.passedExpr 34
     after.finish (.ok moved)
   | .error e =>
-    let after ← s.release p.rejectedReport 24
-    let after ← after.release p.rejectedGraph 25
-    let after ← after.release p.rejectedExpr 26
+    let after ← s.release p.rejectedReport 32
+    let after ← after.release p.rejectedGraph 33
+    let after ← after.release p.rejectedExpr 34
     after.finish (.error e)
 
 theorem moved_report (expression : X) (graph : G) (report : R) :
@@ -97,7 +97,7 @@ theorem failed_validation (expression : X) (graph : G) (report : R) (why : E) :
 
 theorem moved_report_unavailable (expression : X) (graph : G) (report : R) :
     (do let (_, after) ← (⟨some expression,some graph,some report,[]⟩ : Frame X G R).takeReport
-        after.release ⟨32,23⟩ 23) = none := rfl
+        after.release ⟨55,31⟩ 31) = none := rfl
 
 theorem missing_report_refuses_failure (expression : X) (graph : G) (e : E) :
     cleanup canonical (R := R) ⟨some expression,some graph,none,[]⟩ (.error e) = none := rfl

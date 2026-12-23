@@ -4,11 +4,11 @@ RegexRel is a Lean 4 library for bounded regular-expression matching and languag
 
 ## Model and source results
 
-The model covers whole-string Match, Empty, Includes, Overlap, and Equivalent. The source proofs connect selected executions of the [Rust checker](https://github.com/grigoryfedyukovich/regex_relation_checker) to the Lean model under explicit assumptions.
+The model covers whole-string Match, Empty, Includes, Overlap, and Equivalent. The source proofs connect selected executions of the [Rust checker](https://github.com/grigoryfedyukovich/regex_relation_checker) to the Lean model under explicit assumptions. The reference proofs use the earlier compiler layout. The guarded results use certificates for the pinned Rust compiler output.
 
 ## Recursive parsing and command results
 
-Consider the Unicode pattern `^(a|🦀){1,3}[^x]*$`, where the crab is U+1F980. It accepts `🦀aé` (ending in U+00E9, e with acute) and rejects `🦀ax`. To account for either result, the parser must close a group, build an alternative, apply a bounded repetition and read a negated character class. The proofs start with the pattern text and derive the recursive calls, the returned tree or diagnostic, and the order of releases.
+Consider the Unicode pattern `^(a|🦀){1,3}[^x]*$`. It accepts `🦀aé` and rejects `🦀ax`. To account for either result, the parser must close a group, build an alternative, apply a bounded repetition and read a negated character class. The proofs start with the pattern text and derive the recursive calls, the returned tree or diagnostic, and the order of releases.
 
 | Entry point | What it proves |
 |---|---|
@@ -32,6 +32,8 @@ Use [Lean 4.37.1](lean-toolchain) and the [locked mathlib revision](lake-manifes
 
 ```sh
 lake exe cache get
+LEAN_NUM_THREADS=1 lake build +RegexRel.SourceMatch.BuiltinPinCoverage
+LEAN_NUM_THREADS=1 lake build +RegexRel.SourceMatch.ProcessPinCoverage
 lake build RegexRel
 lake env lean -j1 -s65536 test/Public.lean
 lake env lean -j1 -s65536 RegexRel/Audit.lean
@@ -49,19 +51,21 @@ python3 -B scripts/replay.py
 
 ## Using the library
 
+The first two guarded theorems concern the specifications. The remaining eight give operation-specific guarantees and identify the public or process files they admit. The original theorem names identify the reference results.
+
 ```lean
 import RegexRel
 
-#check RegexRel.MatchRelG3Admitted.match_release_complete
-#check RegexRel.RelationModel.release_complete
-#check RegexRel.SourceMatch.Trust.NestedOwnership.entry
-#check RegexRel.SourceMatch.Trust.NestedMatch.full_return
-#check RegexRel.SourceMatch.Trust.LeafReachedParser.full_return
-#check RegexRel.SourceRelation.Checked.NestedAnalysis.full_return
-#check RegexRel.SourceRelation.Checked.NestedPublication.full_return
-#check RegexRel.SourceMatch.Trust.JournalMatch.outcome
-#check RegexRel.SourceMatch.Trust.OnlinePair.right_refusal
-#check RegexRel.SourceMatch.Trust.OnlinePairAudit.right_builder_refusal
+#check RegexRel.MatchRelG3Admitted.match_release_complete_fix04
+#check RegexRel.RelationModel.release_complete_fix04
+#check RegexRel.SourceMatch.Trust.NestedOwnership.entry_fix04
+#check RegexRel.SourceMatch.Trust.NestedMatch.full_return_fix04
+#check RegexRel.SourceMatch.Trust.LeafReachedParser.full_return_fix04
+#check RegexRel.SourceRelation.Checked.NestedAnalysis.full_return_fix04
+#check RegexRel.SourceRelation.Checked.NestedPublication.full_return_fix04
+#check RegexRel.SourceMatch.Trust.JournalMatch.outcome_fix04
+#check RegexRel.SourceMatch.Trust.OnlinePair.right_refusal_fix04
+#check RegexRel.SourceMatch.Trust.OnlinePairAudit.right_builder_refusal_fix04
 ```
 
 ## When does a search decide?
@@ -78,6 +82,8 @@ Syntax errors, unsupported input and construction failures are separate outcomes
 
 ## Related results
 
+The built-in analysis and publication results below use their original compiler image assumptions. The guarded theorems above specify the pinned image they require.
+
 | Scope | Starting point |
 |---|---|
 | Match with Thompson, Brzozowski and Antimirov workers | [Decision rule](RegexRel/MatchRelG3Admitted.lean) and [agreement](RegexRel/MatchRelG3Agreement.lean) |
@@ -93,11 +99,13 @@ The allocation journal models a preflight check. Successful execution may evalua
 
 Full correspondence with the Rust implementation remains open.
 
-## Pinned source and instruction checks
+## Guarded entry points for pinned Rust
 
-The source and instruction checks target a locked x86-64 Linux debug build with rustc 1.100.1 and `panic=abort`. The [source pins](RegexRel/SourceMatch/Fix04/BuiltinPinFiles.lean) and [body pins](RegexRel/SourceMatch/Fix04/BuiltinPinBodies.lean) record the inputs to those checks.
+The ten guarded theorems target a pinned debug build of Rust RegexRel 0.1.2 on x86-64 Linux, compiled with rustc 1.100.1 and `panic=abort`. The Rust source archive is an external input. The cap applies separately to each automaton and to search. See the [guarded theorem statements](RegexRel/Fix04Release.lean).
 
-The theorem links above describe the reference results. Semantic correspondence for the relocated bodies remains open.
+The reproduction materials record the source and compiler output hashes, repaired readers, remaining assumptions, and validation cases. They also explain how the decoder inventory was reconstructed from the available artifacts.
+
+The results retain the service assumptions of the reference theorems and assume the stated depth, size, and time bounds. Explicit refusal paths and discharge of the clock and resource assumptions remain open. Memory validity and sufficient native stack space remain external obligations. See the [guard conditions](RegexRel/SourceMatch/Guarded.lean).
 
 ## License
 

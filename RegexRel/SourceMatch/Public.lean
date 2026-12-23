@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceMatch.PublicLink
 public import RegexRel.SourceMatch.PublicProof
@@ -27,13 +28,13 @@ variable {files : PublicPin.Files} {p : MatchRelA1MirDecode.Lookup}
 
 /-- All three parse outcomes and a nonempty typed return for every in-domain
 raw request. This includes an invalid CI value or zero cap or deadline. -/
-theorem analyze_match_source_complete (pin : PublicPin.load files = some p)
+theorem analyze_match_source_complete (pin : Fix04.PublicPin.load files = some p)
     (domain : Domain rs t cfg pattern subject) :
     Result files.nfa rs t cfg pattern subject (analyze files rs t cfg pattern subject) := by
   rw [Public.analyze_eq pin _ _ _ _ _ domain.parser]
-  exact Public.classify (PublicPin.nfa_bound pin) domain
+  exact Public.classify (Fix04.PublicPin.nfa_bound pin) domain
 
-theorem analyze_match_source_iff (pin : PublicPin.load files = some p)
+theorem analyze_match_source_iff (pin : Fix04.PublicPin.load files = some p)
     (domain : Domain rs t cfg pattern subject)
     (admitted : RegexSourceLanguage.TextAdmission cfg.policy pattern.toList) :
     ∃ y, analyze files rs t cfg pattern subject = some (.ok (.inl y), [.graph,.expression]) ∧
@@ -107,7 +108,7 @@ end Public
 
 /-- Total typed startup and analysis. No success, parse, compilation,
 time budget success, or report agreement is assumed. -/
-theorem forward_automata_source_complete (pin : PublicPin.load files = some p)
+theorem forward_automata_source_complete (pin : Fix04.PublicPin.load files = some p)
     (input : Input) (fs : Services I S) (fmt : Format I S)
     (ready : Public.Ready rs t input fs fmt) :
     Public.Outcome files rs t input fs fmt (Public.configured files rs t input fs fmt) := by
@@ -125,7 +126,7 @@ theorem forward_automata_source_complete (pin : PublicPin.load files = some p)
     · rw [Public.configured, Config.forward_other _ _ _ _ start sel]
       exact .outside _ _ start sel
 
-theorem forward_automata_source_iff (pin : PublicPin.load files = some p)
+theorem forward_automata_source_iff (pin : Fix04.PublicPin.load files = some p)
     (input : Input) (fs : Services I S) (fmt : Format I S) {header}
     (start : Config.startup input fs fmt = .ok (cfg, header)) (sel : Public.Canonical input cfg)
     (domain : Domain rs t cfg input.pattern input.subject)

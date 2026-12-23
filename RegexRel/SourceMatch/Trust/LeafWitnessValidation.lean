@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceMatch.Trust.LeafAnalyzeValidation
 
@@ -253,7 +254,7 @@ theorem run_exact {rows : List String} (edit : WitnessEdit) (branches : ReportBr
   rw [pinned_exact]
   exact execute_exact edit branches replay svc report graph input
 
-theorem library_code {mir : String} (image : PublicPin.Image mir.toUTF8 PublicPin.pinBodies) :
+theorem library_code {mir : String} (image : PublicPin.Image mir.toUTF8 Fix04.PublicPin.pinBodies) :
     decode mir = pinned := by
   have validator := image.read (List.mem_of_getElem? (i := 26) (a := pin14671) rfl)
   have promotion := image.read (List.mem_of_getElem? (i := 27) (a := pin14879) rfl)
@@ -325,7 +326,7 @@ theorem mismatch_residual {rows : List String} (edit : WitnessEdit) (branches : 
     ((run edit branches replay svc report graph input).bind fun receipt =>
       LeafAnalyzeValidation.run receipt.result.status) =
       some ⟨.error (LeafAnalyzeValidation.encode (MatchRelA4ValidateRefine.mismatch svc input claimed actual)),
-        [18,19,21],22⟩ := by
+        [26,27,29],30⟩ := by
   rw [mismatch_retains edit branches replay svc report graph input claimed actual started
     verdict now observed different, Option.bind_some, LeafAnalyzeValidation.run_exact]
 

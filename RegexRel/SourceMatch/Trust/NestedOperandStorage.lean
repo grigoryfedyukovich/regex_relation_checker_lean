@@ -1,6 +1,7 @@
 module
 
 public import RegexRel.SourceMatch.Trust.NestedParserStorage
+public import RegexRel.SourceMatch.Fix04.PublicPinBodies
 
 /-! Ordered parser/compiler storage through the binary caller. Compilation replays
 the selected builder and prices its primitive trace in execution order. Both ASTs
@@ -20,44 +21,57 @@ open SourceMatch.Resource.FrontendLifetime.Grammar (Meter)
 
 set_option maxHeartbeats 3000000
 
+set_option maxRecDepth 8192 in
+def binaryBody : PublicPin.Body := Fix04.PublicPin.pinBodies[171]'(by decide)
+
 def callerSites : List (Nat × String) :=
-  [(10718,r###"fn analyze_binary_with_backend(_1: Query, _2: &str, _3: &str, _4: &Config, _5: &dyn RelationBackend) -> Result<report::Report, AnalyzeError> {"###),
-   (10915,r###"        _20 = parse(copy _2, copy _4) -> [return: bb11, unwind unreachable];"###),
-   (10919,r###"        _21 = discriminant(_20);"###),
-   (10935,r###"        _22 = move ((_20 as Ok).0: ast::Expr);"###),
-   (10936,r###"        _19 = move _22;"###),
-   (10937,r###"        _35 = parse(copy _3, copy _4) -> [return: bb21, unwind unreachable];"###),
-   (10975,r###"    bb22: {"###),
-   (10983,r###"        _37 = move ((_35 as Ok).0: ast::Expr);"###),
-   (10984,r###"        _34 = move _37;"###),
-   (11024,r###"        _53 = &_19;"###),
-   (11025,r###"        _52 = Nfa::from_expr(copy _53) -> [return: bb32, unwind unreachable];"###),
-   (11029,r###"        _55 = &_34;"###),
-   (11030,r###"        _54 = Nfa::from_expr(copy _55) -> [return: bb33, unwind unreachable];"###),
-   (11039,r###"        _59 = &_19;"###),
-   (11040,r###"        _60 = &_34;"###),
-   (11041,r###"        _61 = &_52;"###),
-   (11042,r###"        _62 = &_54;"###),
-   (11043,r###"        _58 = <dyn RelationBackend as RelationBackend>::analyze_binary_expr(copy _5, copy _1, copy _59, copy _60, copy _61, copy _62, copy _4) -> [return: bb35, unwind unreachable];"###),
-   (11071,r###"        drop(_54) -> [return: bb42, unwind unreachable];"###),
-   (11080,r###"        drop(_63) -> [return: bb45, unwind unreachable];"###),
-   (11084,r###"        drop(_52) -> [return: bb43, unwind unreachable];"###),
-   (11088,r###"        drop(_34) -> [return: bb44, unwind unreachable];"###),
-   (11092,r###"        drop(_19) -> [return: bb49, unwind unreachable];"###),
-   (11096,r###"        drop(_54) -> [return: bb46, unwind unreachable];"###),
-   (11100,r###"        drop(_52) -> [return: bb47, unwind unreachable];"###),
-   (11104,r###"        drop(_34) -> [return: bb48, unwind unreachable];"###),
-   (11108,r###"        drop(_19) -> [return: bb49, unwind unreachable];"###)]
+  [(73830,r###"fn analyze_binary_with_backend(_1: Query, _2: &str, _3: &str, _4: &Config, _5: &dyn RelationBackend) -> Result<report::Report, AnalyzeError> {"###),
+   (74080,r###"        _20 = parse(copy _2, copy _4) -> [return: bb11, unwind unreachable];"###),
+   (74084,r###"        _21 = discriminant(_20);"###),
+   (74100,r###"        _22 = move ((_20 as Ok).0: ast::Expr);"###),
+   (74101,r###"        _19 = move _22;"###),
+   (74102,r###"        _35 = parse(copy _3, copy _4) -> [return: bb21, unwind unreachable];"###),
+   (74140,r###"    bb22: {"###),
+   (74148,r###"        _37 = move ((_35 as Ok).0: ast::Expr);"###),
+   (74149,r###"        _34 = move _37;"###),
+   (74187,r###"        _51 = required_states(copy _52, move _53) -> [return: bb31, unwind unreachable];"###),
+   (74192,r###"        switchInt(move _54) -> [0: bb33, 1: bb32, otherwise: bb12];"###),
+   (74208,r###"        _62 = required_states(copy _63, move _64) -> [return: bb35, unwind unreachable];"###),
+   (74218,r###"        switchInt(move _65) -> [0: bb37, 1: bb36, otherwise: bb12];"###),
+   (74241,r###"        _75 = &_19;"###),
+   (74242,r###"        _74 = Nfa::from_expr(copy _75) -> [return: bb40, unwind unreachable];"###),
+   (74246,r###"        _77 = &_34;"###),
+   (74247,r###"        _76 = Nfa::from_expr(copy _77) -> [return: bb41, unwind unreachable];"###),
+   (74256,r###"        _87 = remaining_budget(copy _4, copy _78) -> [return: bb44, unwind unreachable];"###),
+   (74266,r###"        switchInt(move _88) -> [1: bb45, 0: bb46, otherwise: bb12];"###),
+   (74270,r###"        _86 = move ((_87 as Some).0: config::Config);"###),
+   (74271,r###"        _90 = &_19;"###),
+   (74272,r###"        _91 = &_34;"###),
+   (74273,r###"        _92 = &_74;"###),
+   (74274,r###"        _93 = &_76;"###),
+   (74275,r###"        _94 = &_86;"###),
+   (74276,r###"        _89 = <dyn RelationBackend as RelationBackend>::analyze_binary_expr(copy _5, copy _1, copy _90, copy _91, copy _92, copy _93, copy _94) -> [return: bb47, unwind unreachable];"###),
+   (74313,r###"        drop(_76) -> [return: bb54, unwind unreachable];"###),
+   (74322,r###"        drop(_95) -> [return: bb57, unwind unreachable];"###),
+   (74326,r###"        drop(_74) -> [return: bb55, unwind unreachable];"###),
+   (74330,r###"        drop(_34) -> [return: bb56, unwind unreachable];"###),
+   (74334,r###"        drop(_19) -> [return: bb61, unwind unreachable];"###),
+   (74338,r###"        drop(_76) -> [return: bb58, unwind unreachable];"###),
+   (74342,r###"        drop(_74) -> [return: bb59, unwind unreachable];"###),
+   (74346,r###"        drop(_34) -> [return: bb60, unwind unreachable];"###),
+   (74350,r###"        drop(_19) -> [return: bb61, unwind unreachable];"###)]
 
 def decodeCaller (mir : String) : Bool :=
-  let rows := (Artifact.rows mir).toArray
-  callerSites.all fun (line, text) => rows[line-1]? == some text
+  let rows := Artifact.rows mir
+  let indexed := rows.toArray
+  binaryBody.check rows && callerSites.all fun (line, text) => indexed[line-1]? == some text
 
 theorem decoded_caller {mir : String} (checked : decodeCaller mir = true) :
     ∀ (line : Nat) (text : String), (line,text) ∈ callerSites →
       (Artifact.rows mir).toArray[line-1]? = some text := by
   intro line text present
-  exact eq_of_beq (List.all_eq_true.mp checked (line,text) present)
+  simp only [decodeCaller, Bool.and_eq_true] at checked
+  exact eq_of_beq (List.all_eq_true.mp checked.2 (line,text) present)
 
 structure Certificate (files : PublicPin.Files) where
   parser : NestedParserStorage.Certificate files

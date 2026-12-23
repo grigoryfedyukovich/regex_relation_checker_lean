@@ -74,8 +74,10 @@ def admits (cli : String) : Bool := Id.run do
   let some run := runner.select rows | return false
   let afterMissing := run.dropWhile (· != "    bb32: {")
   let reached := afterMissing.takeWhile (· != "    bb40: {")
+  let fix04Branch := branch.replace "_214" "_209" |>.replace "_215" "_210" |>.replace "bb137" "bb135"
   return DiagnosticRoute.admitted run && promoted.check rows &&
-    (reached == Artifact.rows branch || reached == Artifact.rows guardedBranch) &&
+    (reached == Artifact.rows branch || reached == Artifact.rows guardedBranch ||
+      ((CliFix04.checkedCode rows 26049).isSome && reached == Artifact.rows fix04Branch)) &&
     afterMissing.contains "    bb40: {"
 
 def help (lib : String) : Option ByteArray := do

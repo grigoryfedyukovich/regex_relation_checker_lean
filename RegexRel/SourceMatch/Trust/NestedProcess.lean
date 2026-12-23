@@ -34,7 +34,7 @@ theorem forward_analysis (files : BuiltinPin.Files) (states edges : Nat) (time :
     (input : Input) (fs : Services I S) (cfg : NativeConfig)
     {p : MatchRelA1MirDecode.Lookup} {c : FrameMatch.Certificate files.publicFiles}
     (forward : NestedBuiltin.selected input.options.selection)
-    (pin : BuiltinPin.load files = some p)
+    (pin : Fix04.BuiltinPin.load files = some p)
     (certified : FrameMatch.certify files.publicFiles = some c)
     (domain : Public.Domain (input.job fs states edges).rs time cfg input.pattern input.subject) :
     analyze files states edges time input fs cfg =

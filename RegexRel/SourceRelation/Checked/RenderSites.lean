@@ -1,5 +1,7 @@
 module
 
+public import RegexRel.SourceRelation.Checked.CliFix04
+
 public import RegexRel.SourceRelation.Publication
 public import RegexRel.SourceMatch.JsonOut
 public import RegexRel.MatchRelA4ReportLeaves
@@ -223,6 +225,91 @@ def decode (cli : String) : Option Program :=
   match candidate ls with
   | none => none
   | some p => if p = canonical ∧ promotions ls ∧ selected.all (·.check raw) then some p else none
+
+/-- Fix 04 formats the same relation witnesses and uses a separate timing
+field emitted after the draft. No text search is used in this route. -/
+def readFormats04 (ls : Input) : Option Formats := do
+  let [overlap,""] ← formatsAt ls 27744 "_22" | none
+  let [includes,""] ← formatsAt ls 27759 "_30" | none
+  let [left,""] ← formatsAt ls 27813 "_42" | none
+  let [right,""] ← formatsAt ls 27828 "_50" | none
+  let [pre,post,""] ← formatsAt ls 27848 "_61" | none
+  let [empty,""] ← formatsAt ls 27863 "_69" | none
+  let dash ← stringArg (← row ls 20685)
+  let reason ← formatsAt ls 27961 "_100"
+  let states ← formatsAt ls 28143 "_169"
+  let timer ← formatsAt ls 19140 "_20"
+  let fields ← (List.range 7).mapM fun i => do number (← row ls (19096+i)) "(*_1)."
+  let last ← timer.getLast?
+  return ⟨overlap,includes,left,right,pre,post,empty,dash,reason,states,timer.zip fields,last⟩
+
+def promotions04 (ls : Input) : Bool :=
+  let definition := fun name ty literal =>
+    [name ++ ": &" ++ ty ++ " = {", "    let mut _0: &regexrel::" ++ ty ++ ";",
+      "    let mut _1: regexrel::" ++ ty ++ ";", "    bb0: {", "        _1 = " ++ literal ++ ";",
+      "        _0 = &_1;", "        return;", "    }", "}"]
+  (ls.extract 27294 27303).toList ==
+      definition "const shows_statistics::promoted[0]" "Verdict" "regexrel::Verdict::Unknown" &&
+    (ls.extract 28342 28351).toList ==
+      definition "const render_text::promoted[0]" "Verdict" "No" &&
+    (ls.extract 28351 28360).toList ==
+      definition "const render_text::promoted[1]" "Query" "regexrel::Query::Match"
+
+structure Program04 where
+  selector : Nat
+  choose : Branch
+  json : JsonCode
+  text : TextCode
+  append : Branch
+  showSwitch : Branch
+  deriving DecidableEq, Repr
+
+def canonical04 : Program04 :=
+  ⟨canonical.selector,canonical.choose,canonical.json,
+    { canonical.text with
+      stats := ⟨109,81⟩
+      unknown := ⟨2,1⟩
+      placeholder := ""
+      backwards := false },
+    ⟨121,116⟩,⟨2,1⟩⟩
+
+/-- Capture the relation formats, the statistics guard and the true/false
+append edges directly from the new control flow. -/
+def candidate04 (ls : Input) : Option Program04 := do
+  let w ← row ls 27687
+  let q ← row ls 27702
+  let json : JsonCode :=
+    ⟨← number (← row ls 26906) "Timings).",← number (← row ls 26907) "Timings).",
+      ← readPatch ls 26954 26965, ← readPatch ls 26970 26986, ← order (← row ls 18988),
+      ← printSuffix (← row ls 27003)⟩
+  let text : TextCode :=
+    ⟨← readFormats04 ls,← branch (← row ls 27808),← branch (← row ls 27804),
+      ← number (← row ls 27022) "(_1.",← number w "1: bb",← number w "0: bb",
+      ← number q "0: bb",← number q "1: bb",← number q "2: bb",← number q "3: bb",
+      ← stringArg (← row ls 27773),← stringArg (← row ls 27793),
+      ← number (← row ls 27903) "2: bb",← branch (← row ls 28091),
+      ← branch (← row ls 27276),"",false,← printSuffix (← row ls 27085)⟩
+  return ⟨← number (← row ls 26896) "(_1.",← branch (← row ls 26897),json,text,
+    ← branch (← row ls 27049),← branch (← row ls 27276)⟩
+
+def imageBound04 (ls : Input) : Bool :=
+  let lines := ls.toList
+  [26049,27268,27304,18819,19058,20643,20665,20680].all
+    (fun first => (CliFix04.checkedCode lines first).isSome) && promotions04 ls
+
+structure Image04 (cli : String) where
+  program : Program04
+  selected : candidate04 (rows cli).toArray = some program
+  bound : imageBound04 (rows cli).toArray = true
+  exactCode : program = canonical04
+
+def decode04 (cli : String) : Option (Image04 cli) :=
+  if bound : imageBound04 (rows cli).toArray then
+    match selected : candidate04 (rows cli).toArray with
+    | some program =>
+      if exactCode : program = canonical04 then some ⟨program,selected,bound,exactCode⟩ else none
+    | none => none
+  else none
 
 variable {cli : String} {program : Program}
 
@@ -452,6 +539,68 @@ theorem text_call (o : Options) (x : Request) (s : Settings) (b : Prepared) (out
   simp only [textCall,sel,Bind.bind,Option.bind_some,draft_exact,text_finish]
   rfl
 
+def shows04 (p : Program04) (stats unknown : Bool) : Option Bool :=
+  match p.showSwitch.go stats with
+  | 1 => some true
+  | 2 => some unknown
+  | _ => none
+
+/-- The timing line is appended only when the verified statistics path is
+taken. The quoted witness and diagnostic text are never scanned for a marker. -/
+def textCall04 (p : Program04) (o : Options) (x : Request) (s : Settings) (b : Prepared)
+    (out : BackendReport) (full : Nat) : Option ByteArray := do
+  let stats ← flag o p.text.flag
+  let witness ← witnessRows p.text x out
+  let pre := [lit (Rendering.verdict out.verdict)] ++ witness ++ diagnosticRows p.text x out
+  let verbose ← shows04 p stats out.verdict.isNone
+  let line : MatchRelA4CliTiming.TimingLine := ⟨p.text.formats.timer,p.text.formats.trailing⟩
+  let timing := line.render (timingInputs o.phases o.rendering full)
+  let frame ← match p.text.stats.go verbose, p.append.go verbose with
+    | 81,116 => some (printRows (pre ++ [stateRow p.text s b out,timing]))
+    | 109,121 => some (printRows pre)
+    | _,_ => none
+  return suffix p.text.lineFeed (utf frame)
+
+theorem text_call04 (o : Options) (x : Request) (s : Settings) (b : Prepared)
+    (out : BackendReport) :
+    textCall04 canonical04 o x s b out (sum o.phases o.rendering) =
+      some (utf (if !o.stats && out.verdict.isSome then Rendering.heading x out
+        else Rendering.text x s b out o.stats o.phases o.rendering)) := by
+  let verbose := o.stats || out.verdict.isNone
+  let pre := [lit (Rendering.verdict out.verdict)] ++
+    (out.witness.map fun word => lit (Rendering.witnessLine x out.relation) ++ quoted word).toList ++
+    diagnosticRows canonical.text x out
+  have head : printRows pre = Rendering.heading x out := heading_rows x out
+  have finish :
+      printRows (pre ++ [stateRow canonical.text s b out, MatchText.timing o.phases o.rendering]) =
+        (Rendering.heading x out ++ Rendering.statistics s b out) ++
+          (MatchText.timing o.phases o.rendering ++ ['\n']) := by
+    rw [print_rows, List.flatMap_append, ← print_rows, head]
+    simp only [List.flatMap_cons,List.flatMap_nil,List.append_nil,List.append_assoc,← state_row s b out]
+  have selector : flag o canonical04.text.flag = some o.stats := rfl
+  have witness : witnessRows canonical04.text x out = witnessRows canonical.text x out := rfl
+  have diagnostic : diagnosticRows canonical04.text x out = diagnosticRows canonical.text x out := rfl
+  have states : stateRow canonical04.text s b out = stateRow canonical.text s b out := rfl
+  have time : (⟨canonical04.text.formats.timer,canonical04.text.formats.trailing⟩ :
+      MatchRelA4CliTiming.TimingLine).render
+      (timingInputs o.phases o.rendering (sum o.phases o.rendering)) =
+      MatchText.timing o.phases o.rendering :=
+    MatchRelA4CliTiming.pinned_timing_line_exact ..
+  have showStats : shows04 canonical04 o.stats out.verdict.isNone = some verbose := by
+    cases stat : o.stats <;> simp [shows04,canonical04,Branch.go,stat,verbose]
+  have compact : (!o.stats && out.verdict.isSome) = !verbose := by
+    cases stat : o.stats <;> cases answer : out.verdict <;> simp [stat,answer,verbose]
+  simp only [textCall04,selector,Bind.bind,Option.bind_some,witness,witness_rows,diagnostic,
+    showStats,states,time,compact]
+  cases shows : verbose
+  · change some (utf (printRows pre)) = some (utf (Rendering.heading x out))
+    rw [head]
+  · have detailed := Rendering.detailed x s b out o.stats o.phases o.rendering shows
+    change some (utf (printRows (pre ++ [stateRow canonical.text s b out,
+      MatchText.timing o.phases o.rendering]))) =
+      some (utf (Rendering.text x s b out o.stats o.phases o.rendering))
+    rw [finish,detailed]
+
 /-! Timings fields 5 and 6 are read after refresh. The old operands
 are the saved locals, and the second call reads the result of the first. -/
 open MatchJSON (assembled marker dec gap total semantics)
@@ -529,12 +678,12 @@ def call (program : Program) (o : Options) (x : Request) (s : Settings) (b : Pre
   | 109 => textCall program.text o x s b out full
   | _ => none
 
-theorem call_exact (ok : decode cli = some program)
+theorem call_exact (ok : program = canonical)
     (o : Options) (x : Request) (s : Settings) (b : Prepared)
     (out : BackendReport) (old prior : Nat) :
     call program o x s b out old prior (sum o.phases o.rendering) =
       some (Rendering.bytes x s b out o.json o.stats o.phases o.rendering) := by
-  obtain rfl := (decode_iff.mp ok).2.1
+  obtain rfl := ok
   have sel : flag o canonical.selector = some o.json := rfl
   simp only [call,sel,Bind.bind,Option.bind_some]
   cases h : o.json with
@@ -550,14 +699,14 @@ def frame (program : Program) (p : Policy) (cap deadline : Nat) (opts : Options)
     (x : Request) (b : Prepared) (out : BackendReport) : Option ByteArray :=
   frameFrom program p cap deadline opts x b out 0
 
-theorem frame_from_exact (ok : decode cli = some program)
+theorem frame_from_exact (ok : program = canonical)
     (p : Policy) (cap deadline : Nat) (opts : Options)
     (x : Request) (b : Prepared) (out : BackendReport) (old : Nat) :
     frameFrom program p cap deadline opts x b out old =
       some (Publication.frame p cap deadline opts x b out) :=
   call_exact ok opts x _ b out old _
 
-theorem frame_exact (ok : decode cli = some program)
+theorem frame_exact (ok : program = canonical)
     (p : Policy) (cap deadline : Nat) (opts : Options)
     (x : Request) (b : Prepared) (out : BackendReport) :
     frame program p cap deadline opts x b out =
@@ -573,7 +722,7 @@ def checkedFrame (program : Program) (p : Policy) (cap deadline : Nat) (opts : O
   let full ← refreshTotal opts.phases opts.rendering prior
   call program opts x (Rendering.settings p cap deadline) b out old prior full
 
-theorem checked_frame (ok : decode cli = some program)
+theorem checked_frame (ok : program = canonical)
     (p : Policy) (cap deadline : Nat) (opts : Options)
     (x : Request) (b : Prepared) (out : BackendReport) (old prior : Nat) :
     checkedFrame program p cap deadline opts x b out old prior =
@@ -584,7 +733,7 @@ theorem checked_frame (ok : decode cli = some program)
   · exact call_exact ok opts x _ b out old prior
   · rfl
 
-theorem checked_frame_exact (ok : decode cli = some program)
+theorem checked_frame_exact (ok : program = canonical)
     (p : Policy) (cap deadline : Nat) (opts : Options)
     (x : Request) (b : Prepared) (out : BackendReport) (old prior : Nat)
     (fits : sum opts.phases opts.rendering < 2^128) :
@@ -599,7 +748,7 @@ for every direction, including a witness with escaped content. -/
 open MatchText (Absent slot display)
 open MatchJSON (clear clear_append)
 
-theorem detailed_frame (ok : decode cli = some program)
+theorem detailed_frame (ok : program = canonical)
     (p : Policy) (cap deadline : Nat) (opts : Options) (x : Request) (b : Prepared)
     (out : BackendReport) (plain : opts.json = false) (detailed : opts.stats || out.verdict.isNone) :
     frame program p cap deadline opts x b out = some (utf
@@ -608,7 +757,7 @@ theorem detailed_frame (ok : decode cli = some program)
   rw [frame_exact ok,Publication.frame,plain,← Rendering.detailed _ _ _ _ _ _ _ detailed]
   rfl
 
-theorem compact_unchanged_iff (ok : decode cli = some program)
+theorem compact_unchanged_iff (ok : program = canonical)
     (p : Policy) (cap deadline : Nat) (opts : Options)
     (x : Request) (b : Prepared) (out : BackendReport)
     (plain : opts.json = false) (concise : opts.stats = false) (done : out.verdict.isSome = true) :
@@ -655,7 +804,7 @@ theorem heading_injective (x : Request) (out : BackendReport) (u v : String) :
   simp only [witnessHeading,List.append_cancel_left_eq,List.append_cancel_right_eq]
   exact ⟨MatchJSON.quoted_injective,congrArg quoted⟩
 
-theorem compact_witness_bytes (ok : decode cli = some program)
+theorem compact_witness_bytes (ok : program = canonical)
     (p : Policy) (cap deadline : Nat) (opts : Options)
     (x : Request) (b : Prepared) (out : BackendReport) (word : String)
     (plain : opts.json = false) (concise : opts.stats = false)
@@ -673,7 +822,7 @@ theorem compact_witness_bytes (ok : decode cli = some program)
 
 /-- Exact fidelity criterion expressed on the original witness, before
 quoting, formatting and UTF-8 encoding. -/
-theorem compact_witness_iff (ok : decode cli = some program)
+theorem compact_witness_iff (ok : program = canonical)
     (p : Policy) (cap deadline : Nat) (opts : Options)
     (x : Request) (b : Prepared) (out : BackendReport) (word : String)
     (plain : opts.json = false) (concise : opts.stats = false)
@@ -684,7 +833,7 @@ theorem compact_witness_iff (ok : decode cli = some program)
     intended_heading x out word done found,Option.some.injEq,MatchCLI.utf_inj,
     heading_injective,MatchText.display_iff]
 
-theorem compact_no_witness (ok : decode cli = some program)
+theorem compact_no_witness (ok : program = canonical)
     (p : Policy) (cap deadline : Nat) (opts : Options)
     (x : Request) (b : Prepared) (out : BackendReport)
     (plain : opts.json = false) (concise : opts.stats = false)
@@ -700,7 +849,7 @@ theorem compact_no_witness (ok : decode cli = some program)
 
 /-- The JSON value field contains the full Serde-quoted word after both
 numeric edits, including words with the text-mode placeholder. -/
-theorem json_witness_bytes (ok : decode cli = some program)
+theorem json_witness_bytes (ok : program = canonical)
     (p : Policy) (cap deadline : Nat) (opts : Options)
     (x : Request) (b : Prepared) (out : BackendReport) (word : String)
     (json : opts.json = true) (found : out.witness = some word) :
@@ -732,14 +881,14 @@ theorem sample_heading :
     Rendering.heading literal sample = lit "NO\nwitness in language: \"__REGEXREL_TIMING_LINE__\"\n" := by
   decide +kernel
 
-theorem compact_collision (ok : decode cli = some program)
+theorem compact_collision (ok : program = canonical)
     (p : Policy) (cap deadline : Nat) (opts : Options) (b : Prepared)
     (plain : opts.json = false) (concise : opts.stats = false) :
     frame program p cap deadline opts literal b sample ≠ some (utf (Rendering.heading literal sample)) := by
   rw [ne_eq,compact_witness_iff ok p cap deadline opts literal b sample sentinel plain concise rfl rfl]
   exact fun absent => absent [] [] rfl
 
-theorem compact_collision_bytes (ok : decode cli = some program)
+theorem compact_collision_bytes (ok : program = canonical)
     (p : Policy) (cap deadline : Nat) (opts : Options) (b : Prepared)
     (plain : opts.json = false) (concise : opts.stats = false) :
     frame program p cap deadline opts literal b sample =

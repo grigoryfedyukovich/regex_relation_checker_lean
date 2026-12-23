@@ -36,7 +36,10 @@ structure Code where
 def canonical : Code :=
   ⟨99,93,94,138,138,100,101,104,105,135,134,134,[138,135,99,136]⟩
 
-def read (cli : String) : Option Code := do
+def canonical04 : Code :=
+  ⟨99,93,94,138,138,100,101,104,105,133,132,132,[138,133,99,134]⟩
+
+def read (cli : String) : Option Code := (do
   let rows := (Artifact.rows cli).toArray
   let [source,serialOK,serialError,draft,draftBorrow,firstOK,firstError,lastOK,lastError,
       serialCleanup,firstCleanup,lastCleanup,draftDrop,next,reportDrop,tail] ←
@@ -90,19 +93,74 @@ def read (cli : String) : Option Code := do
       (18099, "        drop(_2) -> [return: bb5, unwind unreachable];"),
       (18103, "        return;")] | none
   return ⟨source,serialOK,serialError,draft,draftBorrow,firstOK,firstError,lastOK,lastError,
-    serialCleanup,firstCleanup,lastCleanup,[draftDrop,next,reportDrop,tail]⟩
+    serialCleanup,firstCleanup,lastCleanup,[draftDrop,next,reportDrop,tail]⟩)
+  <|> (do
+    let rows := (Artifact.rows cli).toArray
+    guard ((CliFix04.checkedCode rows.toList 26049).isSome)
+    let [source,serialOK,serialError,draft,draftBorrow,firstOK,firstError,lastOK,lastError,
+        serialCleanup,firstCleanup,lastCleanup,draftDrop,next,reportDrop,tail] ← CallRoute.lines rows [
+      (26912, r#"        _142 = &_§;"#),
+      (26913, r#"        _141 = serde_json::to_string_pretty::<regexrel::Report>(copy _142) -> [return: bb90, unwind unreachable];"#),
+      (26917, r#"        _140 = Result::<std::string::String, serde_json::Error>::map_err::<(u8, std::string::String), {closure@src/main.rs:554:70: 554:77}>(move _141, const ZeroSized: {closure@src/main.rs:554:70: 554:77}) -> [return: bb91, unwind unreachable];"#),
+      (26921, r#"        _139 = <Result<std::string::String, (u8, std::string::String)> as Try>::branch(move _140) -> [return: bb92, unwind unreachable];"#),
+      (26925, r#"        _143 = discriminant(_139);"#),
+      (26926, r#"        switchInt(move _143) -> [0: bb§, 1: bb§, otherwise: bb5];"#),
+      (26929, r#"    bb93: {"#),
+      (26930, r#"        _145 = move ((_139 as Continue).0: std::string::String);"#),
+      (26931, r#"        _§ = move _145;"#),
+      (26953, r#"        _154 = &mut _§;"#),
+      (26954, r#"        _155 = const "rendering_ms";"#),
+      (26956, r#"        _153 = patch_json_number(copy _154, move _155, copy _135, move _156) -> [return: bb98, unwind unreachable];"#),
+      (26960, r#"        _152 = <Result<(), (u8, std::string::String)> as Try>::branch(move _153) -> [return: bb99, unwind unreachable];"#),
+      (26964, r#"        _157 = discriminant(_152);"#),
+      (26965, r#"        switchInt(move _157) -> [0: bb§, 1: bb§, otherwise: bb5];"#),
+      (26969, r#"        _161 = &mut _138;"#),
+      (26970, r#"        _162 = const "total_ms";"#),
+      (26972, r#"        _160 = patch_json_number(copy _161, move _162, copy _136, move _163) -> [return: bb102, unwind unreachable];"#),
+      (26981, r#"        _159 = <Result<(), (u8, std::string::String)> as Try>::branch(move _160) -> [return: bb103, unwind unreachable];"#),
+      (26985, r#"        _164 = discriminant(_159);"#),
+      (26986, r#"        switchInt(move _164) -> [0: bb§, 1: bb§, otherwise: bb5];"#),
+      (26936, r#"    bb94: {"#),
+      (26937, r#"        _144 = move ((_139 as Break).0: std::result::Result<!, (u8, std::string::String)>);"#),
+      (26938, r#"        _0 = <Result<u8, (u8, std::string::String)> as FromResidual<Result<!, (u8, std::string::String)>>>::from_residual(copy _144) -> [return: bb§, unwind unreachable];"#),
+      (26975, r#"    bb101: {"#),
+      (26976, r#"        _158 = move ((_152 as Break).0: std::result::Result<!, (u8, std::string::String)>);"#),
+      (26977, r#"        _0 = <Result<u8, (u8, std::string::String)> as FromResidual<Result<!, (u8, std::string::String)>>>::from_residual(copy _158) -> [return: bb§, unwind unreachable];"#),
+      (26996, r#"    bb105: {"#),
+      (26997, r#"        _165 = move ((_159 as Break).0: std::result::Result<!, (u8, std::string::String)>);"#),
+      (26998, r#"        _0 = <Result<u8, (u8, std::string::String)> as FromResidual<Result<!, (u8, std::string::String)>>>::from_residual(copy _165) -> [return: bb§, unwind unreachable];"#),
+      (27132, r#"    bb132: {"#),
+      (27133, r#"        drop(_§) -> [return: bb§, unwind unreachable];"#),
+      (27136, r#"    bb133: {"#),
+      (27137, r#"        drop(_§) -> [return: bb§, unwind unreachable];"#),
+      (18055, "fn run::{closure#3}(_1: {closure@src/main.rs:554:70: 554:77}, _2: serde_json::Error) -> (u8, std::string::String) {"),
+      (18076, "        _7 = &_2;"),
+      (18077, "        _6 = (move _7,);"),
+      (18078, "        _12 = no_retag copy (_6.0: &serde_json::Error);"),
+      (18079, "        _9 = core::fmt::rt::Argument::<'_>::new_display::<serde_json::Error>(copy _12) -> [return: bb1, unwind unreachable];"),
+      (18083, "        _8 = [move _9];"),
+      (18084, r#"        _10 = const b"%internal error while rendering JSON: \xc0\x00";"#),
+      (18085, "        _11 = &_8;"),
+      (18086, "        _5 = Arguments::<'_>::new::<40, 1>(move _10, copy _11) -> [return: bb2, unwind unreachable];"),
+      (18090, "        _4 = format(move _5) -> [return: bb3, unwind unreachable];"),
+      (18094, "        _3 = must_use::<std::string::String>(move _4) -> [return: bb4, unwind unreachable];"),
+      (18098, "        _0 = (const INTERNAL_ERROR_EXIT, move _3);"),
+      (18099, "        drop(_2) -> [return: bb5, unwind unreachable];"),
+      (18103, "        return;")] | none
+    return ⟨source,serialOK,serialError,draft,draftBorrow,firstOK,firstError,lastOK,lastError,
+        serialCleanup,firstCleanup,lastCleanup,[draftDrop,next,reportDrop,tail]⟩)
 
 structure Image (mir cli : String) where
   returnCode : ReportContinuation.Image mir cli
   code : Code
   source : read cli = some code
-  exactCode : code = canonical
+  exactCode : code = canonical ∨ code = canonical04
 
 def decode (mir cli : String) : Option (Image mir cli) :=
   match h : read cli with
   | none => none
   | some code =>
-    if same : code = canonical then do
+    if same : code = canonical ∨ code = canonical04 then do
       let returnCode ← ReportContinuation.decode mir cli
       return ⟨returnCode,code,h,same⟩
     else none
@@ -125,9 +183,12 @@ def cleanup (code : Code) (outer : ReportContinuation.Code)
   let (live, nexts, steps) ← match pc, draft with
     | 134, some slot => some ([slot,owner],[135,136],code.cleanup)
     | 135, none => some ([owner],[136],code.cleanup.drop 2)
+    | 132, some slot => some ([slot,owner],[133,134],code.cleanup)
+    | 133, none => some ([owner],[134],code.cleanup.drop 2)
     | _, _ => none
   guard (CallRoute.release live nexts steps)
-  guard (CallRoute.release [94,1] [137,138] outer.route.cleanup)
+  guard (CallRoute.release [94,1] [137,138] outer.route.cleanup ||
+    CallRoute.release [94,1] [135,136] outer.route.cleanup)
   let seen ← ReportContinuation.mainError outer.main header error
   return .terminated seen (live ++ [94,1])
 
@@ -167,8 +228,8 @@ theorem serializer_residual {mir cli : String} (image : Image mir cli) (header :
     execute image.code image.returnCode.code header 99 (.error msg) times =
       some (.terminated ⟨.exit 3,header,("internal error while rendering JSON: " ++ msg ++ "\n").toUTF8⟩
         [99,94,1]) := by
-  rw [image.exactCode,image.returnCode.exactCode]
-  rfl
+  rcases image.exactCode with first | first <;>
+    rcases image.returnCode.exactCode with second | second <;> rw [first,second] <;> rfl
 
 theorem first_patch_residual {mir cli : String} (image : Image mir cli) (header : ByteArray)
     (times : Times) (bytes : ByteArray) (err : MatchRelG3CliControl.RunError)
@@ -176,9 +237,10 @@ theorem first_patch_residual {mir cli : String} (image : Image mir cli) (header 
     execute image.code image.returnCode.code header 99 (.ok bytes) times =
       some (.terminated ⟨.exit err.code,header,(String.ofList err.message ++ "\n").toUTF8⟩
         [138,99,94,1]) := by
-  rw [image.exactCode,image.returnCode.exactCode]
-  simp only [execute,canonical,guard,beq_self_eq_true,↓reduceIte,Bind.bind,Option.bind_some,failed]
-  rfl
+  rcases image.exactCode with first | first <;>
+    rcases image.returnCode.exactCode with second | second <;> rw [first,second] <;>
+    simp only [execute,canonical,canonical04,guard,beq_self_eq_true,↓reduceIte,
+      Bind.bind,Option.bind_some,failed] <;> rfl
 
 theorem last_patch_residual {mir cli : String} (image : Image mir cli) (header : ByteArray)
     (times : Times) (bytes first : ByteArray) (err : MatchRelG3CliControl.RunError)
@@ -187,9 +249,10 @@ theorem last_patch_residual {mir cli : String} (image : Image mir cli) (header :
     execute image.code image.returnCode.code header 99 (.ok bytes) times =
       some (.terminated ⟨.exit err.code,header,(String.ofList err.message ++ "\n").toUTF8⟩
         [138,99,94,1]) := by
-  rw [image.exactCode,image.returnCode.exactCode]
-  simp only [execute,canonical,guard,beq_self_eq_true,↓reduceIte,Bind.bind,Option.bind_some,edited,failed]
-  rfl
+  rcases image.exactCode with first | first <;>
+    rcases image.returnCode.exactCode with second | second <;> rw [first,second] <;>
+    simp only [execute,canonical,canonical04,guard,beq_self_eq_true,↓reduceIte,
+      Bind.bind,Option.bind_some,edited,failed] <;> rfl
 
 theorem json_ready {mir cli : String} (image : Image mir cli) (header : ByteArray)
     (times : Times) (bytes first final : ByteArray)
@@ -197,8 +260,9 @@ theorem json_ready {mir cli : String} (image : Image mir cli) (header : ByteArra
     (complete : JsonOut.edit "total_ms" times.oldTotal times.newTotal first = some (.ok final)) :
     execute image.code image.returnCode.code header 99 (.ok bytes) times =
       some (.ready (final ++ "\n".toUTF8) 99) := by
-  rw [image.exactCode,image.returnCode.exactCode]
-  simp only [execute,canonical,guard,beq_self_eq_true,↓reduceIte,Bind.bind,Option.bind_some,edited,complete]
-  rfl
+  rcases image.exactCode with first | first <;>
+    rcases image.returnCode.exactCode with second | second <;> rw [first,second] <;>
+    simp only [execute,canonical,canonical04,guard,beq_self_eq_true,↓reduceIte,
+      Bind.bind,Option.bind_some,edited,complete] <;> rfl
 
 end RegexRel.SourceRelation.Checked.RenderContinuation

@@ -1,6 +1,7 @@
 module
 
 public import RegexRel.SourceRelation.Checked.ReportReturn
+public import RegexRel.SourceRelation.Checked.CliFix04
 public import RegexRel.SourceRelation.Checked.ReceiverSelection
 
 /-! The final relation-analysis continuation consumes the returned Report
@@ -30,7 +31,7 @@ structure RouteCode where
   cleanup : List Nat
   deriving DecidableEq, Repr
 
-def readRoute (rows : Array String) : Option RouteCode := do
+def readRoute (rows : Array String) : Option RouteCode := (do
   let [success,error,continued,publish,residual,wrapper,thenArgs,args,thenReturn] ←
     CallRoute.lines rows [
       (17462, "    bb83: {"),
@@ -51,7 +52,30 @@ def readRoute (rows : Array String) : Option RouteCode := do
       (17739, "        drop(_§) -> [return: bb§, unwind unreachable];"),
       (17742, "    bb138: {"),
       (17743, "        return;")] | none
-  return ⟨success,error,continued,publish,residual,[wrapper,thenArgs,args,thenReturn]⟩
+  return ⟨success,error,continued,publish,residual,[wrapper,thenArgs,args,thenReturn]⟩)
+  <|> (do
+    guard ((CliFix04.checkedCode rows.toList 26049).isSome)
+    let [success,error,continued,publish,residual,wrapper,thenArgs,args,thenReturn] ←
+      CallRoute.lines rows [
+      (26880, "    bb83: {"),
+      (26881, "        _101 = Result::<regexrel::Report, AnalyzeError>::map_err::<(u8, std::string::String), fn(AnalyzeError) -> (u8, std::string::String) {render_analysis_error}>(move _102, render_analysis_error) -> [return: bb84, unwind unreachable];"),
+      (26885, "        _100 = <Result<regexrel::Report, (u8, std::string::String)> as Try>::branch(move _101) -> [return: bb85, unwind unreachable];"),
+      (26889, "        _131 = discriminant(_100);"),
+      (26890, "        switchInt(move _131) -> [0: bb§, 1: bb§, otherwise: bb5];"),
+      (26893, "    bb86: {"),
+      (26894, "        _133 = move ((_100 as Continue).0: regexrel::Report);"),
+      (26895, "        _§ = move _133;"),
+      (26896, "        _134 = copy (_1.§: bool);"),
+      (26900, "    bb87: {"),
+      (26901, "        _132 = move ((_100 as Break).0: std::result::Result<!, (u8, std::string::String)>);"),
+      (26902, "        _0 = <Result<u8, (u8, std::string::String)> as FromResidual<Result<!, (u8, std::string::String)>>>::from_residual(copy _132) -> [return: bb§, unwind unreachable];"),
+      (27140, "    bb134: {"),
+      (27141, "        drop(_§) -> [return: bb§, unwind unreachable];"),
+      (27144, "    bb135: {"),
+      (27145, "        drop(_§) -> [return: bb§, unwind unreachable];"),
+      (27148, "    bb136: {"),
+      (27149, "        return;")] | none
+    return ⟨success,error,continued,publish,residual,[wrapper,thenArgs,args,thenReturn]⟩)
 
 structure ErrorCode where
   internal : Nat
@@ -119,7 +143,7 @@ structure MainCode where
   cleanup : List Nat
   deriving DecidableEq, Repr
 
-def readMain (rows : Array String) : Option MainCode := do
+def readMain (rows : Array String) : Option MainCode := (do
   let [error,code,body,message,afterMessage,rewritten,afterRewrite,raw,afterRaw] ←
     CallRoute.lines rows [
       (16388, "fn main() -> ExitCode {"),
@@ -145,7 +169,31 @@ def readMain (rows : Array String) : Option MainCode := do
       (16586, "        drop(_§) -> [return: bb§, unwind unreachable];"),
       (16591, "        switchInt(move _40) -> [1: bb29, 0: bb29, otherwise: bb7];"),
       (16607, "        return;")] | none
-  return ⟨error,code,body,[message,afterMessage,rewritten,afterRewrite,raw,afterRaw]⟩
+  return ⟨error,code,body,[message,afterMessage,rewritten,afterRewrite,raw,afterRaw]⟩)
+  <|> (do
+    guard ((CliFix04.checkedCode rows.toList 25815).isSome)
+    let [error,code,message,body,afterMessage,raw,afterRaw] ← CallRoute.lines rows [
+      (25815, r#"fn main() -> ExitCode {"#),
+      (25978, r#"        _25 = run(move _26) -> [return: bb19, unwind unreachable];"#),
+      (25982, r#"        _27 = discriminant(_25);"#),
+      (25983, r#"        switchInt(move _27) -> [0: bb21, 1: bb§, otherwise: bb5];"#),
+      (25986, r#"    bb20: {"#),
+      (25987, r#"        _29 = copy (((_25 as Err).0: (u8, std::string::String)).§: u8);"#),
+      (25988, r#"        _30 = move (((_25 as Err).0: (u8, std::string::String)).§: std::string::String);"#),
+      (25989, r#"        _34 = &_30;"#),
+      (25990, r#"        _33 = (move _34,);"#),
+      (25991, r#"        _40 = no_retag copy (_33.0: &std::string::String);"#),
+      (25992, r#"        _36 = core::fmt::rt::Argument::<'_>::new_display::<std::string::String>(copy _40) -> [return: bb22, unwind unreachable];"#),
+      (26001, r#"        _35 = [move _36];"#),
+      (26002, r#"        _37 = const b"\xc0\x01\n\x00";"#),
+      (26003, r#"        _38 = &_35;"#),
+      (26004, r#"        _32 = Arguments::<'_>::new::<4, 1>(move _37, copy _38) -> [return: bb23, unwind unreachable];"#),
+      (26008, r#"        _31 = std::io::_eprint(move _32) -> [return: bb24, unwind unreachable];"#),
+      (26012, r#"        _0 = <ExitCode as From<u8>>::from(copy _29) -> [return: bb25, unwind unreachable];"#),
+      (26016, r#"        drop(_§) -> [return: bb§, unwind unreachable];"#),
+      (26020, r#"        drop(_§) -> [return: bb§, unwind unreachable];"#),
+      (26037, r#"        return;"#)] | none
+    return ⟨error,code,message,[body,afterMessage,raw,afterRaw]⟩)
 
 structure Code where
   route : RouteCode
@@ -158,6 +206,10 @@ def canonical : Code :=
     ⟨2,0,0,1,3,[41,28,38,34,37,35]⟩,
     ⟨17,0,1,[28,23,3,24,1,25]⟩⟩
 
+def canonical04 : Code :=
+  ⟨⟨86,87,99,6,134,[94,135,1,136]⟩, canonical.diagnostic,
+    ⟨20,0,1,[30,26,1,27]⟩⟩
+
 def read (cli : String) : Option Code := do
   let rows := (Artifact.rows cli).toArray
   return ⟨← readRoute rows, ← readError rows, ← readMain rows⟩
@@ -167,13 +219,13 @@ structure Image (mir cli : String) where
   accessor : ReceiverSelection.Image mir cli
   code : Code
   readCode : read cli = some code
-  exactCode : code = canonical
+  exactCode : code = canonical ∨ code = canonical04
 
 def decode (mir cli : String) : Option (Image mir cli) :=
   match h : read cli with
   | none => none
   | some code =>
-    if exactCode : code = canonical then do
+    if exactCode : code = canonical ∨ code = canonical04 then do
       let returns ← ReportReturn.decode mir cli
       let accessor ← ReceiverSelection.load returns.outcome.dispatch
       return ⟨returns,accessor,code,h,exactCode⟩
@@ -194,8 +246,9 @@ def renderInternal (code : ErrorCode) (args : List String) (message : String) :
 
 def mainError (code : MainCode) (header : ByteArray) (err : UInt8 × String) :
     Option Delivery.Seen := do
-  guard (code.error == 17 && code.codeField == 0 && code.messageField == 1)
-  guard (CallRoute.release [28,3,1] [23,24,25] code.cleanup)
+  guard (code.codeField == 0 && code.messageField == 1)
+  guard ((code.error == 17 && CallRoute.release [28,3,1] [23,24,25] code.cleanup) ||
+    (code.error == 20 && CallRoute.release [30,1] [26,27] code.cleanup))
   return ⟨.exit err.1, header, (err.2 ++ "\n").toUTF8⟩
 
 inductive Exit where
@@ -217,9 +270,10 @@ def handoff (code : Code) (viaCLI : Bool) (header : ByteArray) (args : List Stri
       guard (code.route.success == 86 && code.route.publish == 6)
       return .publish reply fields code.route.continued
     | .internal _ diagnostic => do
-      guard (code.route.error == 87 && code.route.residual == 136)
+      guard (code.route.error == 87 && (code.route.residual == 136 || code.route.residual == 134))
       let err ← renderInternal code.diagnostic args diagnostic
-      guard (CallRoute.release [94,1] [137,138] code.route.cleanup)
+      guard (CallRoute.release [94,1] [137,138] code.route.cleanup ||
+        CallRoute.release [94,1] [135,136] code.route.cleanup)
       return .terminate (← mainError code.main header err)
 
 def run {mir cli : String} (image : Image mir cli) (viaCLI : Bool) (header : ByteArray)
@@ -244,23 +298,24 @@ theorem accepted_report_owner {mir cli : String} (image : Image mir cli)
     (header : ByteArray) (args : List String) (reply : BackendReport) (fields : AuxRoute.ReportFields) :
     handoff image.code false header args (.report reply fields) = some (.direct (.ok (reply,fields))) ∧
     handoff image.code true header args (.report reply fields) = some (.publish reply fields 99) := by
-  rw [image.exactCode]
-  exact ⟨rfl,rfl⟩
+  rcases image.exactCode with same | same <;> rw [same] <;> exact ⟨rfl,rfl⟩
 
 theorem rejected_report_error {mir cli : String} (image : Image mir cli)
     (header : ByteArray) (args : List String) (word message : String) :
     handoff image.code false header args (.internal word message) = some (.direct (.error message)) ∧
     handoff image.code true header args (.internal word message) =
       some (.terminate ⟨.exit 3,header,stderr args message⟩) := by
-  rw [image.exactCode]
-  exact ⟨rfl,rfl⟩
+  rcases image.exactCode with same | same <;> rw [same] <;> exact ⟨rfl,rfl⟩
 
 theorem error_cleanup_exact {mir cli : String} (image : Image mir cli) :
     CallRoute.release [41,38,37] [28,34,35] image.code.diagnostic.cleanup = true ∧
-    CallRoute.release [94,1] [137,138] image.code.route.cleanup = true ∧
-    CallRoute.release [28,3,1] [23,24,25] image.code.main.cleanup = true := by
-  rw [image.exactCode]
-  exact ⟨rfl,rfl,rfl⟩
+    (CallRoute.release [94,1] [137,138] image.code.route.cleanup = true ∨
+      CallRoute.release [94,1] [135,136] image.code.route.cleanup = true) ∧
+    (CallRoute.release [28,3,1] [23,24,25] image.code.main.cleanup = true ∨
+      CallRoute.release [30,1] [26,27] image.code.main.cleanup = true) := by
+  rcases image.exactCode with same | same <;> rw [same]
+  · exact ⟨rfl, Or.inl rfl, Or.inl rfl⟩
+  · exact ⟨rfl, Or.inr rfl, Or.inr rfl⟩
 
 theorem rejected_caller {mir cli : String} (image : Image mir cli)
     (header : ByteArray) (args : List String) (x : Request) (cfg : MatchJSON.Settings)

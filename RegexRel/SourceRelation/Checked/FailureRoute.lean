@@ -802,8 +802,8 @@ def scalar (encoded : String) : Option Char := do
   let [c] := (← literal encoded).toList | none
   return c
 
-def emptyFormat (code : List String) : Option FileFormat := do
-  let encoded ← StartupRoute.operand code "        _48 = const b\"" "\";"
+def emptyFormat (code : List String) (dest : Nat := 48) : Option FileFormat := do
+  let encoded ← StartupRoute.operand code s!"        _{dest} = const b\"" "\";"
   let data ← bytes (encoded.replace "\\'" "'").toList
   if data.length != 78 then none else
     let (leadingText, 192 :: rest) ← shortLiteral data | none
@@ -818,7 +818,8 @@ def twoArgs (code : List String) (size : Nat) : Option FileFormat := do
     let (followingText, [192,0]) ← shortLiteral rest | none
     return ⟨leadingText,followingText⟩
 
-def readCode (rows : List String) : Option Code := do
+def readCodeAt (rows : List String) (reservedNames readFailureBody syntaxFailureBody : StartupRoute.Body)
+    (emptyDest : Nat) : Option Code := do
   let expand ← expandBody.select rows
   let minimum ← (← StartupRoute.operand expand "        _2 = Lt(move _3, const " "_usize);").toNat?
   let entries ← StartupRoute.operand (← reservedNames.select rows) "        _0 = [" "];"
@@ -839,7 +840,10 @@ def readCode (rows : List String) : Option Code := do
   return ⟨minimum,names,comment,lineSeparator,singleQuote,doubleQuote,Char.ofNat escape,
     unclosedSingle,unclosedDouble,strandedEscape,
     ← twoArgs (← readFailureBody.select rows) 39, ← twoArgs (← syntaxFailureBody.select rows) 27,
-    ← emptyFormat expand⟩
+    ← emptyFormat expand emptyDest⟩
+
+def readCode (rows : List String) : Option Code :=
+  readCodeAt rows reservedNames readFailureBody syntaxFailureBody 48
 
 def expected : Code :=
   ⟨2,Argv.reserved,'#',"\n",'\'','"','\\',"unterminated ' quote","unterminated \" quote",
@@ -954,6 +958,81 @@ def expand (c : Code) (isFile : String → Bool) (fs : Reads I) (args : List Str
   match path c args with
   | none => .ok none
   | some file => if isFile file then selectedFile c fs args file else .ok none
+
+/-- Fix 04 probes a file only after the argument marker and a successful
+Clap prefix parse have both admitted the final argument as a command slot. -/
+structure Code04 where
+  file : Code
+  leadingOption : Char
+  argumentMarker : String
+  commandField : Nat
+  drawField : Nat
+  deriving DecidableEq
+
+def imageBound04 (ls : List String) : Bool :=
+  [24831,25297,25326,25391].all (fun first => (CliFix04.checkedCode ls first).isSome) &&
+    [filterBody,filterPredicate,tokenizerBody].all (·.check ls)
+
+def readCode04 (rows : List String) : Option Code04 := do
+  let reserved := { reservedNames with signature := "const RESERVED_SUBCOMMAND_NAMES: [&str; 8] = {" }
+  let readError := { readFailureBody with signature :=
+    "fn expand_benchmark_file::{closure#1}(_1: {closure@src/main.rs:342:18: 342:25}, _2: std::io::Error) -> std::string::String {" }
+  let syntaxError := { syntaxFailureBody with signature :=
+    "fn expand_benchmark_file::{closure#2}(_1: {closure@src/main.rs:345:18: 345:25}, _2: std::string::String) -> std::string::String {" }
+  let code ← readCodeAt rows reserved readError syntaxError 66
+  let expand ← expandBody.select rows
+  let lead ← scalar (← StartupRoute.operand expand
+    "        _7 = core::str::<impl str>::starts_with::<char>(copy _8, const '"
+    "') -> [return: bb6, unwind unreachable];")
+  let command ← (← StartupRoute.operand expand
+    "        _28 = discriminant((((_21 as Ok).0: Cli)."
+    ": std::option::Option<Command>));").toNat?
+  let draw ← (← StartupRoute.operand expand
+    "        _27 = discriminant((((_21 as Ok).0: Cli)."
+    ": std::option::Option<DrawKindArg>));").toNat?
+  let markerBody : StartupRoute.Body :=
+    ⟨"const expand_benchmark_file::{closure#0}::promoted[0]: &&str = {", ""⟩
+  let marker ← StartupRoute.operand (← markerBody.select rows) "        _1 = const \"" "\";"
+  let promotion : StartupRoute.Body :=
+    ⟨"const expand_benchmark_file::promoted[0]: &[&str; 8] = {",
+      "    bb0: {\n        _1 = const RESERVED_SUBCOMMAND_NAMES;\n        _0 = &_1;\n        return;\n    }\n"⟩
+  guard (promotion.check rows)
+  return ⟨code,lead,marker,command,draw⟩
+
+structure Program04 (cli : String) where
+  code : Code04
+  bound : imageBound04 (Artifact.rows cli) = true
+  read : readCode04 (Artifact.rows cli) = some code
+  checked : code = ⟨{ expected with reserved := Argv.reserved ++ ["help"] },'-',"--",17,14⟩
+
+def decode04 (cli : String) : Option (Program04 cli) :=
+  let rows := Artifact.rows cli
+  if bound : imageBound04 rows then
+    match read : readCode04 rows with
+    | some code =>
+      if checked : code = ⟨{ expected with reserved := Argv.reserved ++ ["help"] },'-',"--",17,14⟩
+      then some ⟨code,bound,read,checked⟩ else none
+    | none => none
+  else none
+
+/-- The paired booleans say whether the successful Clap prefix has a
+command or a draw request. Clap failure skips the file probe. -/
+def path04 (p : Code04) (parsePrefix : List String → Option (Bool × Bool))
+    (args : List String) : Option String := do
+  if args.length < p.file.minimum then none else
+    let last ← args.getLast?
+    if last.startsWith p.leadingOption || p.file.reserved.contains last ||
+        (args.drop 1).contains p.argumentMarker then none
+    else
+      let (command, draw) ← parsePrefix args.dropLast
+      if command || draw then none else some last
+
+def expand04 (c : Code04) (parsePrefix : List String → Option (Bool × Bool))
+    (isFile : String → Bool) (fs : Reads I) (args : List String) :
+    Except String (Option (List String)) :=
+  match path04 c parsePrefix args with
+  | none => .ok none
+  | some file => if isFile file then selectedFile c.file fs args file else .ok none
 
 theorem selected_ne_none (c : Code) (fs : Reads I) (args : List String) (file : String) :
     selectedFile c fs args file ≠ .ok none := by

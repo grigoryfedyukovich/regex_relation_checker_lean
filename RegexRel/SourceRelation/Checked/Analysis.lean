@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceRelation.Checked.Workers
 public import RegexRel.SourceRelation.Decision
@@ -32,7 +33,7 @@ def finish (workers : Workers) (ctx : Context) (built : Prepared) : Option Analy
 /-- The canonical selector supplies the receiver for the reviewed frontend,
 and the selected worker consumes the resulting prepared graphs. -/
 def analyze (workers : Workers) (ctx : Context) (x : Request) : Option AnalysisReturn := do
-  let selector ← SourceBridgeSelector.decode PublicPin.cli16620
+  let selector ← SourceBridgeSelector.decode SourceMatch.Fix04.runner
   let route ← selector.resolve ctx.route
   if gate ctx.pin.mir route ctx.cfg then
     match x with
@@ -54,7 +55,7 @@ def analyzePinned (ctx : Context) (x : Request) : Option AnalysisReturn := do
 theorem finish_exact {workers : Workers} (refines : ∀ query, (workers query).Refines)
     (ctx : Context) (built : Prepared) :
     finish workers ctx built = SourceRelation.finish ctx.cfg ctx.clock built := by
-  have nfa := ProcessPin.nfa_bound ctx.pin.loaded
+  have nfa := SourceMatch.Fix04.ProcessPin.nfa_bound ctx.pin.loaded
   unfold finish SourceRelation.finish attemptPrepared
   rw [refines built.query built.profile _ _ _ ctx.accepted.2.2]
   cases Search.run built.profile ctx.cfg.cap.toNat ctx.cfg.deadline.toNat ctx.clock with
@@ -126,7 +127,7 @@ theorem canonical_analysis_complete {workers : Workers} (refines : ∀ query, (w
   have stopped := Worker.first_clock_stop (refines built.query) built.profile ctx.cfg.cap.toNat
     ctx.cfg.deadline.toNat ctx.clock ctx.accepted.2.2 actual ran
   refine ⟨actual, initial, ran, trace, stopped, ?_⟩
-  rw [PinnedValidation.validate_prepared_exact (ProcessPin.nfa_bound ctx.pin.loaded), projected]
+  rw [PinnedValidation.validate_prepared_exact (SourceMatch.Fix04.ProcessPin.nfa_bound ctx.pin.loaded), projected]
   simp [report, RelationModel.evaluate, typed]
 
 theorem pinned_analysis_complete (ctx : Context) (x : Request) {image : Image}

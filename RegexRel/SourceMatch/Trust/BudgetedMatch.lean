@@ -91,14 +91,14 @@ theorem finish_receiver_exact (c : LabelPublicMatch.Certificate files) (tree : P
 
 theorem receiver_release (tree : Parsed) (r : Receiver) (report : Out) :
     let frame : MatchCleanup.Frame Parsed Receiver Out := ⟨some tree,some r,some report,[]⟩
-    frame.release MatchCleanup.canonical.passedGraph 23 =
+    frame.release MatchCleanup.canonical.passedGraph 31 =
       some {frame with graph := none, released := [.graph]} ∧
-    (frame.release MatchCleanup.canonical.passedGraph 23 >>= fun gone =>
-      gone.release MatchCleanup.canonical.passedGraph 23) = none ∧
-    frame.release MatchCleanup.canonical.rejectedGraph 25 =
+    (frame.release MatchCleanup.canonical.passedGraph 31 >>= fun gone =>
+      gone.release MatchCleanup.canonical.passedGraph 31) = none ∧
+    frame.release MatchCleanup.canonical.rejectedGraph 33 =
       some {frame with graph := none, released := [.graph]} ∧
-    (frame.release MatchCleanup.canonical.rejectedGraph 25 >>= fun gone =>
-      gone.release MatchCleanup.canonical.rejectedGraph 25) = none := by
+    (frame.release MatchCleanup.canonical.rejectedGraph 33 >>= fun gone =>
+      gone.release MatchCleanup.canonical.rejectedGraph 33) = none := by
   exact ⟨rfl,rfl,rfl,rfl⟩
 
 def runTree (limits : Limits) (rs : Resources) (cfg : NativeConfig)

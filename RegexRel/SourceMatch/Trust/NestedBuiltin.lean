@@ -23,7 +23,7 @@ instance (s : Selection) : Decidable (selected s) :=
 def execute (files : BuiltinPin.Files) (rs : Resources) (time : Public.Time) (cfg : NativeConfig)
     (selection : Selection) (pattern subject : String) : Wire := do
   if selected selection then
-    let _ ← BuiltinPin.load files
+    let _ ← Fix04.BuiltinPin.load files
     let c ← FrameMatch.certify files.publicFiles
     NestedMatch.execute c rs time cfg pattern subject
   else
@@ -32,7 +32,7 @@ def execute (files : BuiltinPin.Files) (rs : Resources) (time : Public.Time) (cf
 theorem forward_return {files : BuiltinPin.Files} {rs : Resources} {time : Public.Time}
     {cfg : NativeConfig} {selection : Selection} {pattern subject : String}
     (forward : selected selection) {p : MatchRelA1MirDecode.Lookup}
-    (pin : BuiltinPin.load files = some p) {c : FrameMatch.Certificate files.publicFiles}
+    (pin : Fix04.BuiltinPin.load files = some p) {c : FrameMatch.Certificate files.publicFiles}
     (certified : FrameMatch.certify files.publicFiles = some c)
     (domain : Public.Domain rs time cfg pattern subject) :
     execute files rs time cfg selection pattern subject =
@@ -44,12 +44,15 @@ theorem forward_return {files : BuiltinPin.Files} {rs : Resources} {time : Publi
 
 theorem startup_failure {files : BuiltinPin.Files} {rs : Resources} {time : Public.Time}
     {cfg : NativeConfig} {selection : Selection} {pattern subject : String}
-    (rejected : BuiltinPin.load files = none) :
+    (rejected : (if selected selection then Fix04.BuiltinPin.load files
+                 else BuiltinPin.load files) = none) :
     execute files rs time cfg selection pattern subject = none := by
   unfold execute
-  split
-  · rw [rejected]
+  by_cases forward : selected selection
+  · rw [if_pos forward] at rejected ⊢
+    rw [rejected]
     rfl
-  · exact Builtin.refuses rejected
+  · rw [if_neg forward] at rejected ⊢
+    exact Builtin.refuses rejected
 
 end RegexRel.SourceMatch.Trust.NestedBuiltin

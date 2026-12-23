@@ -1,6 +1,6 @@
 module
 
-public import RegexRel.SourceMatch.PublicPinBodies
+public import RegexRel.SourceMatch.Fix04.PublicPinBodies
 public import RegexRel.RustParserStream
 public import RegexRel.MatchRelG3Integrated
 public import RegexRel.MatchRelB2MirEndpoint
@@ -27,7 +27,7 @@ formatting retain their ordinary-return contracts.
 namespace RegexRel.SourceMatch.Trust.Parser
 
 open Artifact (rows)
-open PublicPin (Body pin27974 pin53573 pin53596 pin53612 pin53651 pin53713 pin53732
+open PublicPin (Body pin27974 pin53573 pin53596 pin53612 pin53651 pin53732
   pin53936 pin53957 pin53984 pin54020 pin54060 pin54090)
 open RustParserStream (Entry)
 open MatchRelA4Unsupported (ErrorKind FrontendError)
@@ -343,8 +343,13 @@ theorem layer_exact (address : MatchRelB2MirEndpoint.Address) (policy : RegexSou
 
 end Alternation
 
+set_option maxRecDepth 8192 in
+/-- The complete Fix 04 entry includes the depth guard and the successful path
+to `parse_inner`. The inner parser model below is conditional on reaching that call. -/
+def parseEntry : Body := Fix04.PublicPin.pinBodies[127]'(by decide)
+
 def bodies : List Body :=
-  [pin27974, pin53573, pin53596, pin53612, pin53651, pin53713]
+  [pin27974, pin53573, pin53596, pin53612, pin53651, parseEntry]
 
 structure Program where
   cursor : Cursor.Program

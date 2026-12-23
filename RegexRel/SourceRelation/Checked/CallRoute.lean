@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceRelation.Checked.CommandTrace
 
@@ -84,33 +85,35 @@ def expected : Program where
   both := [0, 1, 112, 77, 113, 78, 114, 115, 116, 117, 97, 83]
   left := [0, 1, 118, 79, 119, 80, 120, 121, 122, 123, 97, 83]
   diff := [0, 1, 124, 81, 125, 82, 126, 127, 128, 129, 97, 83]
-  resume := [102, 84, 101, 85, 86, 87, 5, 133, 109, 88, 132, 136]
+  resume := [102, 84, 101, 85, 86, 87, 5, 133, 109, 88, 132, 134]
   ctor := [4, 1, 2, 3]
   wrapB := [6, 1, 2, 3, 4, 5, 1]
   wrapU := [4, 1, 2, 3, 1]
-  entryB := [2, 2, 2, 1, 4, 9, 2, 4, 14, 13, 12, 3, 4, 17, 16, 23, 22, 12, 26, 25, 53, 55]
-  entryU := [1, 2, 5, 4, 3, 8, 7, 25]
-  outerB := [5, 1, 59, 60, 61, 62, 4, 35]
-  outerU := [3, 29, 30, 2, 16]
+  entryB := [2, 2, 2, 1, 4, 9, 2, 4, 14, 13, 12, 3, 4, 17, 16, 23, 22, 12, 26, 25, 75, 77]
+  entryU := [1, 2, 5, 4, 3, 8, 7, 37]
+  outerB := [5, 1, 90, 91, 92, 93, 94, 47]
+  outerU := [3, 51, 52, 53, 24]
   forwardB := [1, 4, 3, 2, 1, 0, 9, 2, 3, 4, 5, 6, 7, 5]
-  forwardU := [1, 1, 3, 2, 1, 5, 6, 5, 4, 0, 15, 2, 3, 4, 12]
+  forwardU := [1, 1, 3, 2, 1, 5, 6, 5, 4, 0, 18, 2, 3, 4, 15]
   defaultB := [1, 2, 5, 6, 7, 1]
   defaultU := [1, 3, 4, 1]
   workerB := [2, 3, 4, 5, 1]
   workerU := [2, 3, 1]
-  resultB := [1, 64, 65, 58, 4, 49, 56, 5, 36, 68, 1, 69, 70, 37, 67, 38, 39, 40, 12]
-  resultU := [32, 28, 2, 21, 26, 3, 17, 35, 36, 18, 34, 19, 20, 21, 3]
-  okB := [63, 73, 54, 42, 52, 43, 34, 44, 19, 49]
-  errB := [72, 63, 45, 54, 46, 52, 47, 34, 48, 19, 49]
-  okU := [31, 39, 24, 23, 5, 26]
-  errU := [38, 31, 24, 24, 25, 5, 26]
-  statusB := [6,5,4,3,2,1,19,22,21,20,19,1,11,14,13,12,11,1]
-  statusU := [6,5,4,3,2,1]
+  resultB := [1, 96, 97, 89, 4, 49, 78, 5, 48, 100, 1, 101, 102, 49, 99, 50, 51, 52, 12]
+  resultU := [55, 50, 2, 21, 38, 3, 25, 58, 59, 26, 57, 27, 28, 29, 3]
+  okB := [95, 105, 76, 54, 74, 55, 34, 56, 19, 61]
+  errB := [104, 95, 57, 76, 58, 74, 59, 34, 60, 19, 61]
+  okU := [54, 62, 36, 31, 5, 34]
+  errU := [61, 54, 32, 36, 33, 5, 34]
+  statusB := [6, 5, 4, 3, 2, 1, 19, 22, 21, 20, 19, 1, 11, 14, 13, 12, 11, 1]
+  statusU := [6, 5, 4, 3, 2, 1]
 
 /-- One-based locations in the admitted MIR pair. The selected sites
-cover both wrappers and receiver paths, all four calls and the post-call
+cover the Fix 04 construction guards, both wrappers and receiver paths, and the post-call
 branch including error cleanup. -/
 def candidate (m c : Array String) : Option Program := do
+  let library := m.toList
+  guard (Pin.analysisBodies.all (·.check library))
   let switches ← lines c [
     (17871,r###"const run::promoted[8]: &AutomataBackend = {"###),
     (17872,r###"    let mut _0: &regexrel::AutomataBackend;"###),
@@ -121,27 +124,27 @@ def candidate (m c : Array String) : Option Program := do
     (17878,r###"        return;"###),
     (17879,r###"    }"###),
     (17880,r###"}"###),
-    (17271,r###"    bb49: {"###),
-    (17272,r###"        _76 = copy (_1.§: BackendArg);"###),
-    (17273,r###"        _77 = copy (_1.§: AbstractionInnerArg);"###),
-    (17274,r###"        _75 = (move _76, move _77);"###),
-    (17275,r###"        _79 = discriminant((_75.0: BackendArg));"###),
-    (17276,r###"        switchInt(move _79) -> [0: bb§, 1: bb§, 2: bb§, 3: bb§, 4: bb§, 5: bb§, 6: bb§, 7: bb§, 8: bb§, otherwise: bb§];"###),
-    (17362,r###"    bb64: {"###),
-    (17363,r###"        _80 = const run::promoted[8];"###),
-    (17364,r###"        _74 = copy _§ as &dyn regexrel::RelationBackend (PointerCoercion(Unsize, Implicit));"###),
-    (17365,r###"        goto -> bb§;"###),
-    (17368,r###"    bb65: {"###),
-    (17369,r###"        _73 = copy _§;"###),
-    (17370,r###"        _96 = copy (_1.§: OrientationArg);"###),
-    (17371,r###"        _95 = <OrientationArg as Into<Orientation>>::into(move _§) -> [return: bb§, unwind unreachable];"###),
-    (17374,r###"    bb66: {"###),
-    (17375,r###"        _94 = OrientedBackend::<'_>::new(copy _§, move _§) -> [return: bb§, unwind unreachable];"###),
-    (17378,r###"    bb67: {"###),
-    (17379,r###"        _98 = &_§;"###),
-    (17380,r###"        _97 = copy _§ as &dyn regexrel::RelationBackend (PointerCoercion(Unsize, Implicit));"###),
-    (17381,r###"        _103 = discriminant((*_47));"###),
-    (17382,r###"        switchInt(move _103) -> [0: bb§, 1: bb§, 2: bb§, 3: bb§, 4: bb§, 5: bb§, 6: bb§, otherwise: bb§];"###)]
+    (26689,r###"    bb49: {"###),
+    (26690,r###"        _76 = copy (_1.§: BackendArg);"###),
+    (26691,r###"        _77 = copy (_1.§: AbstractionInnerArg);"###),
+    (26692,r###"        _75 = (move _76, move _77);"###),
+    (26693,r###"        _79 = discriminant((_75.0: BackendArg));"###),
+    (26694,r###"        switchInt(move _79) -> [0: bb§, 1: bb§, 2: bb§, 3: bb§, 4: bb§, 5: bb§, 6: bb§, 7: bb§, 8: bb§, otherwise: bb§];"###),
+    (26780,r###"    bb64: {"###),
+    (26781,r###"        _80 = const run::promoted[8];"###),
+    (26782,r###"        _74 = copy _§ as &dyn regexrel::RelationBackend (PointerCoercion(Unsize, Implicit));"###),
+    (26783,r###"        goto -> bb§;"###),
+    (26786,r###"    bb65: {"###),
+    (26787,r###"        _73 = copy _§;"###),
+    (26788,r###"        _96 = copy (_1.§: OrientationArg);"###),
+    (26789,r###"        _95 = <OrientationArg as Into<Orientation>>::into(move _§) -> [return: bb§, unwind unreachable];"###),
+    (26792,r###"    bb66: {"###),
+    (26793,r###"        _94 = OrientedBackend::<'_>::new(copy _§, move _§) -> [return: bb§, unwind unreachable];"###),
+    (26796,r###"    bb67: {"###),
+    (26797,r###"        _98 = &_§;"###),
+    (26798,r###"        _97 = copy _§ as &dyn regexrel::RelationBackend (PointerCoercion(Unsize, Implicit));"###),
+    (26799,r###"        _103 = discriminant((*_47));"###),
+    (26800,r###"        switchInt(move _103) -> [0: bb§, 1: bb§, 2: bb§, 3: bb§, 4: bb§, 5: bb§, 6: bb§, otherwise: bb§];"###)]
   let convert ← lines c [
     (7230,r###"fn <impl at src/main.rs:144:1: 144:42>::from(_1: OrientationArg) -> Orientation {"###),
     (7235,r###"    bb0: {"###),
@@ -168,61 +171,61 @@ def candidate (m c : Array String) : Option Program := do
     (17877,r###"        _0 = &_1;"###),
     (17878,r###"        return;"###)]
   let unary ← lines c [
-    (17416,r###"    bb73: {"###),
-    (17417,r###"        _104 = &(((*_47) as Empty).§: std::string::String);"###),
-    (17418,r###"        _105 = <std::string::String as Deref>::deref(copy _§) -> [return: bb§, unwind unreachable];"###),
-    (17421,r###"    bb74: {"###),
-    (17422,r###"        _106 = &_2;"###),
-    (17423,r###"        _102 = analyze_empty_with_backend(copy _§, copy _§, copy _§) -> [return: bb§, unwind unreachable];"###)]
+    (26834,r###"    bb73: {"###),
+    (26835,r###"        _104 = &(((*_47) as Empty).§: std::string::String);"###),
+    (26836,r###"        _105 = <std::string::String as Deref>::deref(copy _§) -> [return: bb§, unwind unreachable];"###),
+    (26839,r###"    bb74: {"###),
+    (26840,r###"        _106 = &_2;"###),
+    (26841,r###"        _102 = analyze_empty_with_backend(copy _§, copy _§, copy _§) -> [return: bb§, unwind unreachable];"###)]
   let both ← lines c [
-    (17403,r###"    bb71: {"###),
-    (17404,r###"        _112 = &(((*_47) as Overlap).§: std::string::String);"###),
-    (17405,r###"        _113 = &(((*_47) as Overlap).§: std::string::String);"###),
-    (17406,r###"        _114 = Overlap;"###),
-    (17407,r###"        _115 = <std::string::String as Deref>::deref(copy _§) -> [return: bb§, unwind unreachable];"###),
-    (17435,r###"    bb77: {"###),
-    (17436,r###"        _116 = <std::string::String as Deref>::deref(copy _§) -> [return: bb§, unwind unreachable];"###),
-    (17439,r###"    bb78: {"###),
-    (17440,r###"        _117 = &_2;"###),
-    (17441,r###"        _102 = analyze_binary_with_backend(move _§, copy _§, copy _§, copy _§, copy _§) -> [return: bb§, unwind unreachable];"###)]
+    (26821,r###"    bb71: {"###),
+    (26822,r###"        _112 = &(((*_47) as Overlap).§: std::string::String);"###),
+    (26823,r###"        _113 = &(((*_47) as Overlap).§: std::string::String);"###),
+    (26824,r###"        _114 = Overlap;"###),
+    (26825,r###"        _115 = <std::string::String as Deref>::deref(copy _§) -> [return: bb§, unwind unreachable];"###),
+    (26853,r###"    bb77: {"###),
+    (26854,r###"        _116 = <std::string::String as Deref>::deref(copy _§) -> [return: bb§, unwind unreachable];"###),
+    (26857,r###"    bb78: {"###),
+    (26858,r###"        _117 = &_2;"###),
+    (26859,r###"        _102 = analyze_binary_with_backend(move _§, copy _§, copy _§, copy _§, copy _§) -> [return: bb§, unwind unreachable];"###)]
   let left ← lines c [
-    (17396,r###"    bb70: {"###),
-    (17397,r###"        _118 = &(((*_47) as Includes).§: std::string::String);"###),
-    (17398,r###"        _119 = &(((*_47) as Includes).§: std::string::String);"###),
-    (17399,r###"        _120 = Includes;"###),
-    (17400,r###"        _121 = <std::string::String as Deref>::deref(copy _§) -> [return: bb§, unwind unreachable];"###),
-    (17444,r###"    bb79: {"###),
-    (17445,r###"        _122 = <std::string::String as Deref>::deref(copy _§) -> [return: bb§, unwind unreachable];"###),
-    (17448,r###"    bb80: {"###),
-    (17449,r###"        _123 = &_2;"###),
-    (17450,r###"        _102 = analyze_binary_with_backend(move _§, copy _§, copy _§, copy _§, copy _§) -> [return: bb§, unwind unreachable];"###)]
+    (26814,r###"    bb70: {"###),
+    (26815,r###"        _118 = &(((*_47) as Includes).§: std::string::String);"###),
+    (26816,r###"        _119 = &(((*_47) as Includes).§: std::string::String);"###),
+    (26817,r###"        _120 = Includes;"###),
+    (26818,r###"        _121 = <std::string::String as Deref>::deref(copy _§) -> [return: bb§, unwind unreachable];"###),
+    (26862,r###"    bb79: {"###),
+    (26863,r###"        _122 = <std::string::String as Deref>::deref(copy _§) -> [return: bb§, unwind unreachable];"###),
+    (26866,r###"    bb80: {"###),
+    (26867,r###"        _123 = &_2;"###),
+    (26868,r###"        _102 = analyze_binary_with_backend(move _§, copy _§, copy _§, copy _§, copy _§) -> [return: bb§, unwind unreachable];"###)]
   let diff ← lines c [
-    (17389,r###"    bb69: {"###),
-    (17390,r###"        _124 = &(((*_47) as Equivalent).§: std::string::String);"###),
-    (17391,r###"        _125 = &(((*_47) as Equivalent).§: std::string::String);"###),
-    (17392,r###"        _126 = Equivalent;"###),
-    (17393,r###"        _127 = <std::string::String as Deref>::deref(copy _§) -> [return: bb§, unwind unreachable];"###),
-    (17453,r###"    bb81: {"###),
-    (17454,r###"        _128 = <std::string::String as Deref>::deref(copy _§) -> [return: bb§, unwind unreachable];"###),
-    (17457,r###"    bb82: {"###),
-    (17458,r###"        _129 = &_2;"###),
-    (17459,r###"        _102 = analyze_binary_with_backend(move _§, copy _§, copy _§, copy _§, copy _§) -> [return: bb§, unwind unreachable];"###)]
+    (26807,r###"    bb69: {"###),
+    (26808,r###"        _124 = &(((*_47) as Equivalent).§: std::string::String);"###),
+    (26809,r###"        _125 = &(((*_47) as Equivalent).§: std::string::String);"###),
+    (26810,r###"        _126 = Equivalent;"###),
+    (26811,r###"        _127 = <std::string::String as Deref>::deref(copy _§) -> [return: bb§, unwind unreachable];"###),
+    (26871,r###"    bb81: {"###),
+    (26872,r###"        _128 = <std::string::String as Deref>::deref(copy _§) -> [return: bb§, unwind unreachable];"###),
+    (26875,r###"    bb82: {"###),
+    (26876,r###"        _129 = &_2;"###),
+    (26877,r###"        _102 = analyze_binary_with_backend(move _§, copy _§, copy _§, copy _§, copy _§) -> [return: bb§, unwind unreachable];"###)]
   let resume ← lines c [
-    (17462,r###"    bb83: {"###),
-    (17463,r###"        _101 = Result::<regexrel::Report, AnalyzeError>::map_err::<(u8, std::string::String), fn(AnalyzeError) -> (u8, std::string::String) {render_analysis_error}>(move _§, render_analysis_error) -> [return: bb§, unwind unreachable];"###),
-    (17466,r###"    bb84: {"###),
-    (17467,r###"        _100 = <Result<regexrel::Report, (u8, std::string::String)> as Try>::branch(move _§) -> [return: bb§, unwind unreachable];"###),
-    (17470,r###"    bb85: {"###),
-    (17471,r###"        _131 = discriminant(_100);"###),
-    (17472,r###"        switchInt(move _131) -> [0: bb§, 1: bb§, otherwise: bb§];"###),
-    (17475,r###"    bb86: {"###),
-    (17476,r###"        _133 = move ((_100 as Continue).0: regexrel::Report);"###),
-    (17477,r###"        _99 = move _§;"###),
-    (17478,r###"        _134 = copy (_1.6: bool);"###),
-    (17479,r###"        switchInt(move _134) -> [0: bb§, otherwise: bb§];"###),
-    (17482,r###"    bb87: {"###),
-    (17483,r###"        _132 = move ((_100 as Break).0: std::result::Result<!, (u8, std::string::String)>);"###),
-    (17484,r###"        _0 = <Result<u8, (u8, std::string::String)> as FromResidual<Result<!, (u8, std::string::String)>>>::from_residual(copy _§) -> [return: bb§, unwind unreachable];"###)]
+    (26880,r###"    bb83: {"###),
+    (26881,r###"        _101 = Result::<regexrel::Report, AnalyzeError>::map_err::<(u8, std::string::String), fn(AnalyzeError) -> (u8, std::string::String) {render_analysis_error}>(move _§, render_analysis_error) -> [return: bb§, unwind unreachable];"###),
+    (26884,r###"    bb84: {"###),
+    (26885,r###"        _100 = <Result<regexrel::Report, (u8, std::string::String)> as Try>::branch(move _§) -> [return: bb§, unwind unreachable];"###),
+    (26888,r###"    bb85: {"###),
+    (26889,r###"        _131 = discriminant(_100);"###),
+    (26890,r###"        switchInt(move _131) -> [0: bb§, 1: bb§, otherwise: bb§];"###),
+    (26893,r###"    bb86: {"###),
+    (26894,r###"        _133 = move ((_100 as Continue).0: regexrel::Report);"###),
+    (26895,r###"        _99 = move _§;"###),
+    (26896,r###"        _134 = copy (_1.6: bool);"###),
+    (26897,r###"        switchInt(move _134) -> [0: bb§, otherwise: bb§];"###),
+    (26900,r###"    bb87: {"###),
+    (26901,r###"        _132 = move ((_100 as Break).0: std::result::Result<!, (u8, std::string::String)>);"###),
+    (26902,r###"        _0 = <Result<u8, (u8, std::string::String)> as FromResidual<Result<!, (u8, std::string::String)>>>::from_residual(copy _§) -> [return: bb§, unwind unreachable];"###)]
   let ctor ← lines m [
     (7247,r###"fn analysis::<impl at src/analysis.rs:398:1: 398:29>::new(_1: &dyn RelationBackend, _2: Orientation) -> OrientedBackend<'_> {"###),
     (7254,r###"    bb0: {"###),
@@ -280,96 +283,96 @@ def candidate (m c : Array String) : Option Program := do
     (11142,r###"        return;"###),
     (11143,r###"    }"###),
     (11144,r###"}"###),
-    (10718,r###"fn analyze_binary_with_backend(_1: Query, _2: &str, _3: &str, _4: &Config, _5: &dyn RelationBackend) -> Result<report::Report, AnalyzeError> {"###),
-    (10863,r###"    bb0: {"###),
-    (10864,r###"        _7 = discriminant(_1);"###),
-    (10865,r###"        switchInt(move _7) -> [1: bb§, 2: bb§, 3: bb§, otherwise: bb§];"###),
-    (10868,r###"    bb1: {"###),
-    (10869,r###"        _6 = const false;"###),
-    (10870,r###"        goto -> bb3;"###),
-    (10873,r###"    bb2: {"###),
-    (10874,r###"        _6 = const true;"###),
-    (10875,r###"        goto -> bb3;"###),
-    (10878,r###"    bb3: {"###),
-    (10879,r###"        switchInt(move _6) -> [0: bb§, otherwise: bb§];"###),
-    (10910,r###"    bb9: {"###),
-    (10911,r###"        _18 = Instant::now() -> [return: bb10, unwind unreachable];"###),
-    (10914,r###"    bb10: {"###),
-    (10915,r###"        _20 = parse(copy _§, copy _§) -> [return: bb11, unwind unreachable];"###),
-    (10918,r###"    bb11: {"###),
-    (10919,r###"        _21 = discriminant(_20);"###),
-    (10920,r###"        switchInt(move _21) -> [0: bb§, 1: bb§, otherwise: bb§];"###),
-    (10923,r###"    bb12: {"###),
-    (10924,r###"        unreachable;"###),
-    (10927,r###"    bb13: {"###),
-    (10928,r###"        _24 = &((_20 as Err).0: parser::FrontendError);"###),
-    (10929,r###"        _26 = &((*_24).0: parser::FrontendErrorKind);"###),
-    (10930,r###"        _27 = const analysis::analyze_binary_with_backend::promoted[0];"###),
-    (10931,r###"        _25 = <FrontendErrorKind as PartialEq>::eq(move _26, move _27) -> [return: bb15, unwind unreachable];"###),
-    (10934,r###"    bb14: {"###),
-    (10935,r###"        _22 = move ((_20 as Ok).0: ast::Expr);"###),
-    (10936,r###"        _19 = move _22;"###),
-    (10937,r###"        _35 = parse(copy _§, copy _§) -> [return: bb21, unwind unreachable];"###),
-    (10940,r###"    bb15: {"###),
-    (10941,r###"        switchInt(move _25) -> [0: bb§, otherwise: bb§];"###),
-    (10944,r###"    bb16: {"###),
-    (10945,r###"        _23 = move ((_20 as Err).0: parser::FrontendError);"###),
-    (10946,r###"        _29 = const "left";"###),
-    (10947,r###"        _31 = &_18;"###),
-    (10948,r###"        _30 = Instant::elapsed(move _31) -> [return: bb18, unwind unreachable];"###),
-    (10951,r###"    bb17: {"###),
-    (10952,r###"        _32 = move ((_20 as Err).0: parser::FrontendError);"###),
-    (10953,r###"        _33 = <FrontendError as Into<AnalyzeError>>::into(copy _32) -> [return: bb20, unwind unreachable];"###),
-    (10956,r###"    bb18: {"###),
-    (10957,r###"        _28 = unsupported_report(copy _1, move _29, copy _23, copy _4, move _30, copy _5) -> [return: bb19, unwind unreachable];"###),
-    (10960,r###"    bb19: {"###),
-    (10961,r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _28);"###),
-    (10962,r###"        goto -> bb49;"###),
-    (10965,r###"    bb20: {"###),
-    (10966,r###"        _0 = Result::<report::Report, AnalyzeError>::Err(move _33);"###),
-    (10967,r###"        goto -> bb49;"###),
-    (10970,r###"    bb21: {"###),
-    (10971,r###"        _36 = discriminant(_35);"###),
-    (10972,r###"        switchInt(move _36) -> [0: bb§, 1: bb§, otherwise: bb§];"###),
-    (10975,r###"    bb22: {"###),
-    (10976,r###"        _39 = &((_35 as Err).0: parser::FrontendError);"###),
-    (10977,r###"        _41 = &((*_39).0: parser::FrontendErrorKind);"###),
-    (10978,r###"        _42 = const analysis::analyze_binary_with_backend::promoted[1];"###),
-    (10979,r###"        _40 = <FrontendErrorKind as PartialEq>::eq(move _41, move _42) -> [return: bb24, unwind unreachable];"###),
-    (10982,r###"    bb23: {"###),
-    (10983,r###"        _37 = move ((_35 as Ok).0: ast::Expr);"###),
-    (10984,r###"        _34 = move _37;"###),
-    (10985,r###"        _50 = &_18;"###),
-    (10986,r###"        _49 = Instant::elapsed(move _50) -> [return: bb30, unwind unreachable];"###),
-    (10989,r###"    bb24: {"###),
-    (10990,r###"        switchInt(move _40) -> [0: bb§, otherwise: bb§];"###),
-    (10993,r###"    bb25: {"###),
-    (10994,r###"        _38 = move ((_35 as Err).0: parser::FrontendError);"###),
-    (10995,r###"        _44 = const "right";"###),
-    (10996,r###"        _46 = &_18;"###),
-    (10997,r###"        _45 = Instant::elapsed(move _46) -> [return: bb27, unwind unreachable];"###),
-    (11000,r###"    bb26: {"###),
-    (11001,r###"        _47 = move ((_35 as Err).0: parser::FrontendError);"###),
-    (11002,r###"        _48 = <FrontendError as Into<AnalyzeError>>::into(copy _47) -> [return: bb29, unwind unreachable];"###),
-    (11005,r###"    bb27: {"###),
-    (11006,r###"        _43 = unsupported_report(copy _1, move _44, copy _38, copy _4, move _45, copy _5) -> [return: bb28, unwind unreachable];"###),
-    (11009,r###"    bb28: {"###),
-    (11010,r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _43);"###),
-    (11011,r###"        goto -> bb48;"###),
-    (11014,r###"    bb29: {"###),
-    (11015,r###"        _0 = Result::<report::Report, AnalyzeError>::Err(move _48);"###),
-    (11016,r###"        goto -> bb48;"###),
-    (11019,r###"    bb30: {"###),
-    (11020,r###"        _51 = Instant::now() -> [return: bb31, unwind unreachable];"###),
-    (11023,r###"    bb31: {"###),
-    (11024,r###"        _53 = &_19;"###),
-    (11025,r###"        _52 = Nfa::from_expr(copy _§) -> [return: bb32, unwind unreachable];"###),
-    (11028,r###"    bb32: {"###),
-    (11029,r###"        _55 = &_34;"###),
-    (11030,r###"        _54 = Nfa::from_expr(copy _§) -> [return: bb33, unwind unreachable];"###),
-    (11033,r###"    bb33: {"###),
-    (11034,r###"        _57 = &_51;"###),
-    (11035,r###"        _56 = Instant::elapsed(move _57) -> [return: bb34, unwind unreachable];"###)]
+    (73830,r###"fn analyze_binary_with_backend(_1: Query, _2: &str, _3: &str, _4: &Config, _5: &dyn RelationBackend) -> Result<report::Report, AnalyzeError> {"###),
+    (74028,r###"    bb0: {"###),
+    (74029,r###"        _7 = discriminant(_1);"###),
+    (74030,r###"        switchInt(move _7) -> [1: bb§, 2: bb§, 3: bb§, otherwise: bb§];"###),
+    (74033,r###"    bb1: {"###),
+    (74034,r###"        _6 = const false;"###),
+    (74035,r###"        goto -> bb3;"###),
+    (74038,r###"    bb2: {"###),
+    (74039,r###"        _6 = const true;"###),
+    (74040,r###"        goto -> bb3;"###),
+    (74043,r###"    bb3: {"###),
+    (74044,r###"        switchInt(move _6) -> [0: bb§, otherwise: bb§];"###),
+    (74075,r###"    bb9: {"###),
+    (74076,r###"        _18 = Instant::now() -> [return: bb10, unwind unreachable];"###),
+    (74079,r###"    bb10: {"###),
+    (74080,r###"        _20 = parse(copy _§, copy _§) -> [return: bb11, unwind unreachable];"###),
+    (74083,r###"    bb11: {"###),
+    (74084,r###"        _21 = discriminant(_20);"###),
+    (74085,r###"        switchInt(move _21) -> [0: bb§, 1: bb§, otherwise: bb§];"###),
+    (74088,r###"    bb12: {"###),
+    (74089,r###"        unreachable;"###),
+    (74092,r###"    bb13: {"###),
+    (74093,r###"        _24 = &((_20 as Err).0: parser::FrontendError);"###),
+    (74094,r###"        _26 = &((*_24).0: parser::FrontendErrorKind);"###),
+    (74095,r###"        _27 = const analysis::analyze_binary_with_backend::promoted[0];"###),
+    (74096,r###"        _25 = <FrontendErrorKind as PartialEq>::eq(move _26, move _27) -> [return: bb15, unwind unreachable];"###),
+    (74099,r###"    bb14: {"###),
+    (74100,r###"        _22 = move ((_20 as Ok).0: ast::Expr);"###),
+    (74101,r###"        _19 = move _22;"###),
+    (74102,r###"        _35 = parse(copy _§, copy _§) -> [return: bb21, unwind unreachable];"###),
+    (74105,r###"    bb15: {"###),
+    (74106,r###"        switchInt(move _25) -> [0: bb§, otherwise: bb§];"###),
+    (74109,r###"    bb16: {"###),
+    (74110,r###"        _23 = move ((_20 as Err).0: parser::FrontendError);"###),
+    (74111,r###"        _29 = const "left";"###),
+    (74112,r###"        _31 = &_18;"###),
+    (74113,r###"        _30 = Instant::elapsed(move _31) -> [return: bb18, unwind unreachable];"###),
+    (74116,r###"    bb17: {"###),
+    (74117,r###"        _32 = move ((_20 as Err).0: parser::FrontendError);"###),
+    (74118,r###"        _33 = <FrontendError as Into<AnalyzeError>>::into(copy _32) -> [return: bb20, unwind unreachable];"###),
+    (74121,r###"    bb18: {"###),
+    (74122,r###"        _28 = unsupported_report(copy _1, move _29, copy _23, copy _4, move _30, copy _5) -> [return: bb19, unwind unreachable];"###),
+    (74125,r###"    bb19: {"###),
+    (74126,r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _28);"###),
+    (74127,r###"        goto -> bb61;"###),
+    (74130,r###"    bb20: {"###),
+    (74131,r###"        _0 = Result::<report::Report, AnalyzeError>::Err(move _33);"###),
+    (74132,r###"        goto -> bb61;"###),
+    (74135,r###"    bb21: {"###),
+    (74136,r###"        _36 = discriminant(_35);"###),
+    (74137,r###"        switchInt(move _36) -> [0: bb§, 1: bb§, otherwise: bb§];"###),
+    (74140,r###"    bb22: {"###),
+    (74141,r###"        _39 = &((_35 as Err).0: parser::FrontendError);"###),
+    (74142,r###"        _41 = &((*_39).0: parser::FrontendErrorKind);"###),
+    (74143,r###"        _42 = const analysis::analyze_binary_with_backend::promoted[1];"###),
+    (74144,r###"        _40 = <FrontendErrorKind as PartialEq>::eq(move _41, move _42) -> [return: bb24, unwind unreachable];"###),
+    (74147,r###"    bb23: {"###),
+    (74148,r###"        _37 = move ((_35 as Ok).0: ast::Expr);"###),
+    (74149,r###"        _34 = move _37;"###),
+    (74150,r###"        _50 = &_18;"###),
+    (74151,r###"        _49 = Instant::elapsed(move _50) -> [return: bb30, unwind unreachable];"###),
+    (74154,r###"    bb24: {"###),
+    (74155,r###"        switchInt(move _40) -> [0: bb§, otherwise: bb§];"###),
+    (74158,r###"    bb25: {"###),
+    (74159,r###"        _38 = move ((_35 as Err).0: parser::FrontendError);"###),
+    (74160,r###"        _44 = const "right";"###),
+    (74161,r###"        _46 = &_18;"###),
+    (74162,r###"        _45 = Instant::elapsed(move _46) -> [return: bb27, unwind unreachable];"###),
+    (74165,r###"    bb26: {"###),
+    (74166,r###"        _47 = move ((_35 as Err).0: parser::FrontendError);"###),
+    (74167,r###"        _48 = <FrontendError as Into<AnalyzeError>>::into(copy _47) -> [return: bb29, unwind unreachable];"###),
+    (74170,r###"    bb27: {"###),
+    (74171,r###"        _43 = unsupported_report(copy _1, move _44, copy _38, copy _4, move _45, copy _5) -> [return: bb28, unwind unreachable];"###),
+    (74174,r###"    bb28: {"###),
+    (74175,r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _43);"###),
+    (74176,r###"        goto -> bb60;"###),
+    (74179,r###"    bb29: {"###),
+    (74180,r###"        _0 = Result::<report::Report, AnalyzeError>::Err(move _48);"###),
+    (74181,r###"        goto -> bb60;"###),
+    (74230,r###"    bb37: {"###),
+    (74232,r###"        _73 = Instant::now() -> [return: bb39, unwind unreachable];"###),
+    (74240,r###"    bb39: {"###),
+    (74241,r###"        _75 = &_19;"###),
+    (74242,r###"        _74 = Nfa::from_expr(copy _§) -> [return: bb40, unwind unreachable];"###),
+    (74245,r###"    bb40: {"###),
+    (74246,r###"        _77 = &_34;"###),
+    (74247,r###"        _76 = Nfa::from_expr(copy _§) -> [return: bb41, unwind unreachable];"###),
+    (74250,r###"    bb41: {"###),
+    (74251,r###"        _79 = &_73;"###),
+    (74252,r###"        _78 = Instant::elapsed(move _79) -> [return: bb42, unwind unreachable];"###)]
   let entryU ← lines m [
     (11410,r###"const analyze_empty_with_backend::promoted[0]: &FrontendErrorKind = {"###),
     (11411,r###"    let mut _0: &parser::FrontendErrorKind;"###),
@@ -380,65 +383,65 @@ def candidate (m c : Array String) : Option Program := do
     (11417,r###"        return;"###),
     (11418,r###"    }"###),
     (11419,r###"}"###),
-    (11186,r###"fn analyze_empty_with_backend(_1: &str, _2: &Config, _3: &dyn RelationBackend) -> Result<report::Report, AnalyzeError> {"###),
-    (11272,r###"    bb0: {"###),
-    (11273,r###"        _4 = Instant::now() -> [return: bb1, unwind unreachable];"###),
-    (11276,r###"    bb1: {"###),
-    (11277,r###"        _6 = parse(copy _§, copy _§) -> [return: bb2, unwind unreachable];"###),
-    (11280,r###"    bb2: {"###),
-    (11281,r###"        _7 = discriminant(_6);"###),
-    (11282,r###"        switchInt(move _7) -> [0: bb§, 1: bb§, otherwise: bb§];"###),
-    (11285,r###"    bb3: {"###),
-    (11286,r###"        unreachable;"###),
-    (11289,r###"    bb4: {"###),
-    (11290,r###"        _10 = &((_6 as Err).0: parser::FrontendError);"###),
-    (11291,r###"        _12 = &((*_10).0: parser::FrontendErrorKind);"###),
-    (11292,r###"        _13 = const analysis::analyze_empty_with_backend::promoted[0];"###),
-    (11293,r###"        _11 = <FrontendErrorKind as PartialEq>::eq(move _12, move _13) -> [return: bb6, unwind unreachable];"###),
-    (11296,r###"    bb5: {"###),
-    (11297,r###"        _8 = move ((_6 as Ok).0: ast::Expr);"###),
-    (11298,r###"        _5 = move _8;"###),
-    (11299,r###"        _22 = &_4;"###),
-    (11300,r###"        _21 = Instant::elapsed(move _22) -> [return: bb12, unwind unreachable];"###),
-    (11303,r###"    bb6: {"###),
-    (11304,r###"        switchInt(move _11) -> [0: bb§, otherwise: bb§];"###),
-    (11307,r###"    bb7: {"###),
-    (11308,r###"        _9 = move ((_6 as Err).0: parser::FrontendError);"###),
-    (11309,r###"        _15 = Query::Empty;"###),
-    (11310,r###"        _16 = const "regex";"###),
-    (11311,r###"        _18 = &_4;"###),
-    (11312,r###"        _17 = Instant::elapsed(move _18) -> [return: bb9, unwind unreachable];"###),
-    (11315,r###"    bb8: {"###),
-    (11316,r###"        _19 = move ((_6 as Err).0: parser::FrontendError);"###),
-    (11317,r###"        _20 = <FrontendError as Into<AnalyzeError>>::into(copy _19) -> [return: bb11, unwind unreachable];"###),
-    (11320,r###"    bb9: {"###),
-    (11321,r###"        _14 = unsupported_report(move _15, move _16, copy _9, copy _2, move _17, copy _3) -> [return: bb10, unwind unreachable];"###),
-    (11324,r###"    bb10: {"###),
-    (11325,r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _14);"###),
-    (11326,r###"        goto -> bb26;"###),
-    (11329,r###"    bb11: {"###),
-    (11330,r###"        _0 = Result::<report::Report, AnalyzeError>::Err(move _20);"###),
-    (11331,r###"        goto -> bb26;"###),
-    (11334,r###"    bb12: {"###),
-    (11335,r###"        _23 = Instant::now() -> [return: bb13, unwind unreachable];"###),
-    (11338,r###"    bb13: {"###),
-    (11339,r###"        _25 = &_5;"###),
-    (11340,r###"        _24 = Nfa::from_expr(copy _§) -> [return: bb14, unwind unreachable];"###),
-    (11343,r###"    bb14: {"###),
-    (11344,r###"        _27 = &_23;"###),
-    (11345,r###"        _26 = Instant::elapsed(move _27) -> [return: bb15, unwind unreachable];"###)]
+    (74374,r###"fn analyze_empty_with_backend(_1: &str, _2: &Config, _3: &dyn RelationBackend) -> Result<report::Report, AnalyzeError> {"###),
+    (74495,r###"    bb0: {"###),
+    (74496,r###"        _4 = Instant::now() -> [return: bb1, unwind unreachable];"###),
+    (74499,r###"    bb1: {"###),
+    (74500,r###"        _6 = parse(copy _§, copy _§) -> [return: bb2, unwind unreachable];"###),
+    (74503,r###"    bb2: {"###),
+    (74504,r###"        _7 = discriminant(_6);"###),
+    (74505,r###"        switchInt(move _7) -> [0: bb§, 1: bb§, otherwise: bb§];"###),
+    (74508,r###"    bb3: {"###),
+    (74509,r###"        unreachable;"###),
+    (74512,r###"    bb4: {"###),
+    (74513,r###"        _10 = &((_6 as Err).0: parser::FrontendError);"###),
+    (74514,r###"        _12 = &((*_10).0: parser::FrontendErrorKind);"###),
+    (74515,r###"        _13 = const analysis::analyze_empty_with_backend::promoted[0];"###),
+    (74516,r###"        _11 = <FrontendErrorKind as PartialEq>::eq(move _12, move _13) -> [return: bb6, unwind unreachable];"###),
+    (74519,r###"    bb5: {"###),
+    (74520,r###"        _8 = move ((_6 as Ok).0: ast::Expr);"###),
+    (74521,r###"        _5 = move _8;"###),
+    (74522,r###"        _22 = &_4;"###),
+    (74523,r###"        _21 = Instant::elapsed(move _22) -> [return: bb12, unwind unreachable];"###),
+    (74526,r###"    bb6: {"###),
+    (74527,r###"        switchInt(move _11) -> [0: bb§, otherwise: bb§];"###),
+    (74530,r###"    bb7: {"###),
+    (74531,r###"        _9 = move ((_6 as Err).0: parser::FrontendError);"###),
+    (74532,r###"        _15 = Query::Empty;"###),
+    (74533,r###"        _16 = const "regex";"###),
+    (74534,r###"        _18 = &_4;"###),
+    (74535,r###"        _17 = Instant::elapsed(move _18) -> [return: bb9, unwind unreachable];"###),
+    (74538,r###"    bb8: {"###),
+    (74539,r###"        _19 = move ((_6 as Err).0: parser::FrontendError);"###),
+    (74540,r###"        _20 = <FrontendError as Into<AnalyzeError>>::into(copy _19) -> [return: bb11, unwind unreachable];"###),
+    (74543,r###"    bb9: {"###),
+    (74544,r###"        _14 = unsupported_report(move _15, move _16, copy _9, copy _2, move _17, copy _3) -> [return: bb10, unwind unreachable];"###),
+    (74547,r###"    bb10: {"###),
+    (74548,r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _14);"###),
+    (74549,r###"        goto -> bb34;"###),
+    (74552,r###"    bb11: {"###),
+    (74553,r###"        _0 = Result::<report::Report, AnalyzeError>::Err(move _20);"###),
+    (74554,r###"        goto -> bb34;"###),
+    (74578,r###"    bb15: {"###),
+    (74580,r###"        _35 = Instant::now() -> [return: bb17, unwind unreachable];"###),
+    (74588,r###"    bb17: {"###),
+    (74589,r###"        _37 = &_5;"###),
+    (74590,r###"        _36 = Nfa::from_expr(copy _§) -> [return: bb18, unwind unreachable];"###),
+    (74593,r###"    bb18: {"###),
+    (74594,r###"        _39 = &_35;"###),
+    (74595,r###"        _38 = Instant::elapsed(move _39) -> [return: bb19, unwind unreachable];"###)]
   let outerB ← lines m [
-    (11038,r###"    bb34: {"###),
-    (11039,r###"        _59 = &_19;"###),
-    (11040,r###"        _60 = &_34;"###),
-    (11041,r###"        _61 = &_52;"###),
-    (11042,r###"        _62 = &_54;"###),
-    (11043,r###"        _58 = <dyn RelationBackend as RelationBackend>::analyze_binary_expr(copy _§, copy _§, copy _§, copy _§, copy _§, copy _§, copy _§) -> [return: bb§, unwind unreachable];"###)]
+    (74269,r###"    bb45: {"###),
+    (74272,r###"        _91 = &_34;"###),
+    (74273,r###"        _92 = &_74;"###),
+    (74274,r###"        _93 = &_76;"###),
+    (74275,r###"        _94 = &_86;"###),
+    (74276,r###"        _89 = <dyn RelationBackend as RelationBackend>::analyze_binary_expr(copy _§, copy _§, copy _§, copy _§, copy _§, copy _§, copy _§) -> [return: bb§, unwind unreachable];"###)]
   let outerU ← lines m [
-    (11348,r###"    bb15: {"###),
-    (11349,r###"        _29 = &_5;"###),
-    (11350,r###"        _30 = &_24;"###),
-    (11351,r###"        _28 = <dyn RelationBackend as RelationBackend>::analyze_empty_expr(copy _§, copy _§, copy _§, copy _§) -> [return: bb§, unwind unreachable];"###)]
+    (74612,r###"    bb22: {"###),
+    (74615,r###"        _52 = &_36;"###),
+    (74616,r###"        _53 = &_47;"###),
+    (74617,r###"        _50 = <dyn RelationBackend as RelationBackend>::analyze_empty_expr(copy _§, copy _§, copy _§, copy _§) -> [return: bb§, unwind unreachable];"###)]
   let forwardB ← lines m [
     (8897,r###"fn analysis::<impl at src/analysis.rs:661:1: 661:45>::analyze_binary_expr(_1: &OrientedBackend<'_>, _2: Query, _3: &Expr, _4: &Expr, _5: &Nfa, _6: &Nfa, _7: &Config) -> BackendResult {"###),
     (8909,r###"    bb0: {"###),
@@ -450,21 +453,21 @@ def candidate (m c : Array String) : Option Program := do
     (8931,r###"    bb5: {"###),
     (8932,r###"        return;"###)]
   let forwardU ← lines m [
-    (8936,r###"fn analysis::<impl at src/analysis.rs:661:1: 661:45>::analyze_empty_expr(_1: &OrientedBackend<'_>, _2: &Expr, _3: &Nfa, _4: &Config) -> BackendResult {"###),
-    (8961,r###"    bb0: {"###),
-    (8962,r###"        _6 = &((*_1).§: analysis::Orientation);"###),
-    (8963,r###"        _7 = const <analysis::OrientedBackend<'_> as analysis::RelationBackend>::analyze_empty_expr::promoted[0];"###),
-    (8964,r###"        _5 = <Orientation as PartialEq>::eq(move _6, move _7) -> [return: bb§, unwind unreachable];"###),
-    (8967,r###"    bb1: {"###),
-    (8968,r###"        switchInt(move _5) -> [0: bb§, otherwise: bb§];"###),
-    (8975,r###"    bb3: {"###),
-    (8976,r###"        _9 = discriminant(((*_1).§: analysis::Orientation));"###),
-    (8977,r###"        switchInt(move _9) -> [0: bb§, 1: bb§, 2: bb§, otherwise: bb§];"###),
-    (8984,r###"    bb5: {"###),
-    (8985,r###"        _15 = no_retag copy ((*_1).§: &dyn analysis::RelationBackend);"###),
-    (8986,r###"        _0 = <dyn RelationBackend as RelationBackend>::analyze_empty_expr(copy _§, copy _§, copy _§, copy _§) -> [return: bb§, unwind unreachable];"###),
-    (9016,r###"    bb12: {"###),
-    (9017,r###"        return;"###),
+    (73643,r###"fn analysis::<impl at src/analysis.rs:661:1: 661:45>::analyze_empty_expr(_1: &OrientedBackend<'_>, _2: &Expr, _3: &Nfa, _4: &Config) -> BackendResult {"###),
+    (73675,r###"    bb0: {"###),
+    (73676,r###"        _6 = &((*_1).§: analysis::Orientation);"###),
+    (73677,r###"        _7 = const <analysis::OrientedBackend<'_> as analysis::RelationBackend>::analyze_empty_expr::promoted[0];"###),
+    (73678,r###"        _5 = <Orientation as PartialEq>::eq(move _6, move _7) -> [return: bb§, unwind unreachable];"###),
+    (73681,r###"    bb1: {"###),
+    (73682,r###"        switchInt(move _5) -> [0: bb§, otherwise: bb§];"###),
+    (73689,r###"    bb3: {"###),
+    (73690,r###"        _9 = discriminant(((*_1).§: analysis::Orientation));"###),
+    (73691,r###"        switchInt(move _9) -> [0: bb§, 1: bb§, 2: bb§, otherwise: bb§];"###),
+    (73698,r###"    bb5: {"###),
+    (73699,r###"        _18 = no_retag copy ((*_1).§: &dyn analysis::RelationBackend);"###),
+    (73700,r###"        _0 = <dyn RelationBackend as RelationBackend>::analyze_empty_expr(copy _§, copy _§, copy _§, copy _§) -> [return: bb§, unwind unreachable];"###),
+    (73746,r###"    bb15: {"###),
+    (73747,r###"        return;"###),
     (9021,r###"const analysis::<impl at src/analysis.rs:661:1: 661:45>::analyze_empty_expr::promoted[0]: &Orientation = {"###),
     (9022,r###"    let mut _0: &analysis::Orientation;"###),
     (9023,r###"    let mut _1: analysis::Orientation;"###),
@@ -497,79 +500,79 @@ def candidate (m c : Array String) : Option Program := do
     (7103,r###"    bb1: {"###),
     (7104,r###"        return;"###)]
   let resultB ← lines m [
-    (11046,r###"    bb35: {"###),
-    (11047,r###"        _64 = &_52;"###),
-    (11048,r###"        _65 = &_54;"###),
-    (11049,r###"        _63 = report_from_binary_outcome(copy _§, copy _§, copy _§, copy _§, copy _§, copy _§, copy _§, copy _§) -> [return: bb§, unwind unreachable];"###),
-    (11052,r###"    bb36: {"###),
-    (11053,r###"        _68 = &mut _63;"###),
-    (11054,r###"        _69 = &_52;"###),
-    (11055,r###"        _70 = &_54;"###),
-    (11056,r###"        _67 = validate_binary_witness(copy _§, copy _§, copy _§, copy _§) -> [return: bb§, unwind unreachable];"###),
-    (11059,r###"    bb37: {"###),
-    (11060,r###"        _66 = <Result<(), AnalyzeError> as Try>::branch(move _§) -> [return: bb§, unwind unreachable];"###),
-    (11063,r###"    bb38: {"###),
-    (11064,r###"        _71 = discriminant(_66);"###),
-    (11065,r###"        switchInt(move _71) -> [0: bb§, 1: bb§, otherwise: bb§];"###)]
+    (74288,r###"    bb47: {"###),
+    (74289,r###"        _96 = &_74;"###),
+    (74290,r###"        _97 = &_76;"###),
+    (74291,r###"        _95 = report_from_binary_outcome(copy _§, copy _§, copy _§, copy _§, copy _§, copy _§, copy _§, copy _§) -> [return: bb§, unwind unreachable];"###),
+    (74294,r###"    bb48: {"###),
+    (74295,r###"        _100 = &mut _95;"###),
+    (74296,r###"        _101 = &_74;"###),
+    (74297,r###"        _102 = &_76;"###),
+    (74298,r###"        _99 = validate_binary_witness(copy _§, copy _§, copy _§, copy _§) -> [return: bb§, unwind unreachable];"###),
+    (74301,r###"    bb49: {"###),
+    (74302,r###"        _98 = <Result<(), AnalyzeError> as Try>::branch(move _§) -> [return: bb§, unwind unreachable];"###),
+    (74305,r###"    bb50: {"###),
+    (74306,r###"        _103 = discriminant(_98);"###),
+    (74307,r###"        switchInt(move _103) -> [0: bb§, 1: bb§, otherwise: bb§];"###)]
   let resultU ← lines m [
-    (11354,r###"    bb16: {"###),
-    (11355,r###"        _32 = &_24;"###),
-    (11356,r###"        _31 = report_from_empty_outcome(copy _§, copy _§, copy _§, copy _§, copy _§, copy _§) -> [return: bb§, unwind unreachable];"###),
-    (11359,r###"    bb17: {"###),
-    (11360,r###"        _35 = &mut _31;"###),
-    (11361,r###"        _36 = &_24;"###),
-    (11362,r###"        _34 = validate_empty_witness(copy _§, copy _§) -> [return: bb§, unwind unreachable];"###),
-    (11365,r###"    bb18: {"###),
-    (11366,r###"        _33 = <Result<(), AnalyzeError> as Try>::branch(move _§) -> [return: bb§, unwind unreachable];"###),
-    (11369,r###"    bb19: {"###),
-    (11370,r###"        _37 = discriminant(_33);"###),
-    (11371,r###"        switchInt(move _37) -> [0: bb§, 1: bb§, otherwise: bb§];"###)]
+    (74630,r###"    bb24: {"###),
+    (74631,r###"        _55 = &_36;"###),
+    (74632,r###"        _54 = report_from_empty_outcome(copy _§, copy _§, copy _§, copy _§, copy _§, copy _§) -> [return: bb§, unwind unreachable];"###),
+    (74635,r###"    bb25: {"###),
+    (74636,r###"        _58 = &mut _54;"###),
+    (74637,r###"        _59 = &_36;"###),
+    (74638,r###"        _57 = validate_empty_witness(copy _§, copy _§) -> [return: bb§, unwind unreachable];"###),
+    (74641,r###"    bb26: {"###),
+    (74642,r###"        _56 = <Result<(), AnalyzeError> as Try>::branch(move _§) -> [return: bb§, unwind unreachable];"###),
+    (74645,r###"    bb27: {"###),
+    (74646,r###"        _60 = discriminant(_56);"###),
+    (74647,r###"        switchInt(move _60) -> [0: bb§, 1: bb§, otherwise: bb§];"###)]
   let okB ← lines m [
-    (11068,r###"    bb39: {"###),
-    (11069,r###"        _73 = move _§;"###),
-    (11070,r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _§);"###),
-    (11071,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
-    (11083,r###"    bb42: {"###),
-    (11084,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
-    (11087,r###"    bb43: {"###),
-    (11088,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
-    (11091,r###"    bb44: {"###),
-    (11092,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
-    (11111,r###"    bb49: {"###),
-    (11112,r###"        return;"###)]
+    (74310,r###"    bb51: {"###),
+    (74311,r###"        _105 = move _§;"###),
+    (74312,r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _§);"###),
+    (74313,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
+    (74325,r###"    bb54: {"###),
+    (74326,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
+    (74329,r###"    bb55: {"###),
+    (74330,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
+    (74333,r###"    bb56: {"###),
+    (74334,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
+    (74353,r###"    bb61: {"###),
+    (74354,r###"        return;"###)]
   let errB ← lines m [
-    (11074,r###"    bb40: {"###),
-    (11075,r###"        _72 = move ((_66 as Break).0: std::result::Result<!, analysis::AnalyzeError>);"###),
-    (11076,r###"        _0 = <Result<report::Report, AnalyzeError> as FromResidual<Result<!, AnalyzeError>>>::from_residual(copy _§) -> [return: bb41, unwind unreachable];"###),
-    (11079,r###"    bb41: {"###),
-    (11080,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
-    (11095,r###"    bb45: {"###),
-    (11096,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
-    (11099,r###"    bb46: {"###),
-    (11100,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
-    (11103,r###"    bb47: {"###),
-    (11104,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
-    (11107,r###"    bb48: {"###),
-    (11108,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###)]
+    (74316,r###"    bb52: {"###),
+    (74317,r###"        _104 = move ((_98 as Break).0: std::result::Result<!, analysis::AnalyzeError>);"###),
+    (74318,r###"        _0 = <Result<report::Report, AnalyzeError> as FromResidual<Result<!, AnalyzeError>>>::from_residual(copy _§) -> [return: bb53, unwind unreachable];"###),
+    (74321,r###"    bb53: {"###),
+    (74322,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
+    (74337,r###"    bb57: {"###),
+    (74338,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
+    (74341,r###"    bb58: {"###),
+    (74342,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
+    (74345,r###"    bb59: {"###),
+    (74346,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
+    (74349,r###"    bb60: {"###),
+    (74350,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###)]
   let okU ← lines m [
-    (11374,r###"    bb20: {"###),
-    (11375,r###"        _39 = move _§;"###),
-    (11376,r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _§);"###),
-    (11377,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
-    (11389,r###"    bb23: {"###),
-    (11390,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
-    (11401,r###"    bb26: {"###),
-    (11402,r###"        return;"###)]
+    (74650,r###"    bb28: {"###),
+    (74651,r###"        _62 = move _§;"###),
+    (74652,r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _§);"###),
+    (74653,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
+    (74665,r###"    bb31: {"###),
+    (74666,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
+    (74677,r###"    bb34: {"###),
+    (74678,r###"        return;"###)]
   let errU ← lines m [
-    (11380,r###"    bb21: {"###),
-    (11381,r###"        _38 = move ((_33 as Break).0: std::result::Result<!, analysis::AnalyzeError>);"###),
-    (11382,r###"        _0 = <Result<report::Report, AnalyzeError> as FromResidual<Result<!, AnalyzeError>>>::from_residual(copy _§) -> [return: bb22, unwind unreachable];"###),
-    (11385,r###"    bb22: {"###),
-    (11386,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
-    (11393,r###"    bb24: {"###),
-    (11394,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
-    (11397,r###"    bb25: {"###),
-    (11398,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###)]
+    (74656,r###"    bb29: {"###),
+    (74657,r###"        _61 = move ((_56 as Break).0: std::result::Result<!, analysis::AnalyzeError>);"###),
+    (74658,r###"        _0 = <Result<report::Report, AnalyzeError> as FromResidual<Result<!, AnalyzeError>>>::from_residual(copy _§) -> [return: bb30, unwind unreachable];"###),
+    (74661,r###"    bb30: {"###),
+    (74662,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
+    (74669,r###"    bb32: {"###),
+    (74670,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###),
+    (74673,r###"    bb33: {"###),
+    (74674,r###"        drop(_§) -> [return: bb§, unwind unreachable];"###)]
   let statusB ← lines m [
     (15378,r###"fn report_from_binary_outcome(_1: Query, _2: &Nfa, _3: &Nfa, _4: BackendResult, _5: &Config, _6: Duration, _7: Duration, _8: &dyn RelationBackend) -> report::Report {"###),
     (15446,r###"    bb0: {"###),
@@ -949,15 +952,17 @@ def project (locals : Frame) (code : List Nat) : Option (List Ref) :=
 def formals (args : List Ref) : Frame :=
   args.zipIdx 1 |>.map Prod.swap
 
+/-- The worker's config role is supplied by the accepted remaining-budget branch.
+The report reads the original request config through its own projection. -/
 def outer (p : Program) (viaCLI : Bool) (x : Request) : Option (List Ref) := do
   let obj : Ref := if viaCLI then .oriented else .inner
   match x with
   | .empty _ =>
-    if p.outerU.drop 4 != [16] then none else
-    project [(3,obj),(29,.lhs),(30,.left),(2,.cfg)] (p.outerU.take 4)
+    if p.outerU.drop 4 != [24] then none else
+    project [(3,obj),(51,.lhs),(52,.left),(53,.cfg)] (p.outerU.take 4)
   | .pair .. =>
-    if p.outerB.drop 7 != [35] then none else
-    project [(5,obj),(1,.query),(59,.lhs),(60,.rhs),(61,.left),(62,.right),(4,.cfg)]
+    if p.outerB.drop 7 != [47] then none else
+    project [(5,obj),(1,.query),(90,.lhs),(91,.rhs),(92,.left),(93,.right),(94,.cfg)]
       (p.outerB.take 7)
 
 def forward (p : Program) (x : Request) (dir : Orientation) (args : List Ref) :
@@ -969,8 +974,8 @@ def forward (p : Program) (x : Request) (dir : Orientation) (args : List Ref) :
     let pc ← code[2 + (decide (dir = .auto)).toNat]?
     let dest ← code[5 + orientationTag dir]?
     if pc != 3 || dest != 5 || code.take 2 != [1,1] || code[4]? != some 1 ||
-        code[9]? != some 0 || code.drop 14 != [12] then none else
-    project ((15,.inner) :: formals args) ((code.drop 10).take 4)
+        code[9]? != some 0 || code.drop 14 != [15] then none else
+    project ((18,.inner) :: formals args) ((code.drop 10).take 4)
   | .pair .. =>
     let code := p.forwardB
     let dest ← code[1 + orientationTag dir]?
@@ -1001,12 +1006,12 @@ def build (p : Program) (front : Trust.Frontend.Image mir) (rs : RustNfaArena.Re
     QueryInput → Option Prepared
   | .single a => do
     let idx ← p.entryU[7]?
-    if idx != 25 then none else
+    if idx != 37 then none else
     let graph ← Trust.Frontend.operand front rs a.ast
     pure ⟨.single graph.nfa,graph.side⟩
   | .paired k l r => do
     let op := fun idx : Nat =>
-      if idx = 53 then some l else if idx = 55 then some r else none
+      if idx = 75 then some l else if idx = 77 then some r else none
     let a ← op (← p.entryB[20]?)
     let b ← op (← p.entryB[21]?)
     let g ← Trust.Frontend.operand front rs a.ast
@@ -1021,21 +1026,21 @@ theorem build_exact (ok : decode mir cli = some p) (front : Trust.Frontend.Image
 
 def reportSlots (p : Program) : Request → Option (List Ref)
   | .empty _ => do
-    if p.resultU[6]? != some 17 then none else
-    project [(32,.left),(28,.found),(2,.cfg),(21,.parseTime),(26,.buildTime),(3,.inner)]
+    if p.resultU[6]? != some 25 then none else
+    project [(55,.left),(50,.found),(2,.cfg),(21,.parseTime),(38,.buildTime),(3,.inner)]
       (p.resultU.take 6)
   | .pair .. => do
-    if p.resultB[8]? != some 36 then none else
-    project [(1,.query),(64,.left),(65,.right),(58,.found),(4,.cfg),
-      (49,.parseTime),(56,.buildTime),(5,.inner)] (p.resultB.take 8)
+    if p.resultB[8]? != some 48 then none else
+    project [(1,.query),(96,.left),(97,.right),(89,.found),(4,.cfg),
+      (49,.parseTime),(78,.buildTime),(5,.inner)] (p.resultB.take 8)
 
 def validatorSlots (p : Program) : Request → Option (List Ref)
   | .empty _ => do
-    if (p.resultU.drop 9).take 3 != [18,34,19] then none else
-    project [(35,.report),(36,.left)] ((p.resultU.drop 7).take 2)
+    if (p.resultU.drop 9).take 3 != [26,57,27] then none else
+    project [(58,.report),(59,.left)] ((p.resultU.drop 7).take 2)
   | .pair .. => do
-    if (p.resultB.drop 13).take 3 != [37,67,38] then none else
-    project [(68,.report),(1,.query),(69,.left),(70,.right)] ((p.resultB.drop 9).take 4)
+    if (p.resultB.drop 13).take 3 != [49,99,50] then none else
+    project [(100,.report),(1,.query),(101,.left),(102,.right)] ((p.resultB.drop 9).take 4)
 
 def reportArgs : Request → List Ref
   | .empty _ => [.left,.found,.cfg,.parseTime,.buildTime,.inner]
@@ -1087,21 +1092,21 @@ def returnPC (p : Program) (x : Request) (failed : Bool) : Option Nat :=
 def unwind (p : Program) (x : Request) : Except String BackendReport → Option AnalysisReturn
   | .ok report => do
     match ← returnPC p x false with
-    | 20 =>
-      let 31 :: 39 :: code := p.okU | none
-      if release [24,5] [23,26] code then some (.success report) else none
-    | 39 =>
-      let 63 :: 73 :: code := p.okB | none
-      if release [54,52,34,19] [42,43,44,49] code then some (.success report) else none
+    | 28 =>
+      let 54 :: 62 :: code := p.okU | none
+      if release [36,5] [31,34] code then some (.success report) else none
+    | 51 =>
+      let 95 :: 105 :: code := p.okB | none
+      if release [76,74,34,19] [54,55,56,61] code then some (.success report) else none
     | _ => none
   | .error text => do
     match ← returnPC p x true with
-    | 21 =>
-      let 38 :: code := p.errU | none
-      if release [31,24,5] [24,25,26] code then some (.invalidWitness text) else none
-    | 40 =>
-      let 72 :: code := p.errB | none
-      if release [63,54,52,34,19] [45,46,47,48,49] code then some (.invalidWitness text) else none
+    | 29 =>
+      let 61 :: code := p.errU | none
+      if release [54,36,5] [32,33,34] code then some (.invalidWitness text) else none
+    | 52 =>
+      let 104 :: code := p.errB | none
+      if release [95,76,74,34,19] [57,58,59,60,61] code then some (.invalidWitness text) else none
     | _ => none
 
 theorem unwind_exact (ok : decode mir cli = some p) (x : Request)
@@ -1121,7 +1126,7 @@ def resume (p : Program) (v : AnalysisReturn) : Option AnalysisReturn := do
   let pc ← p.resume[4 + (failed v).toNat]?
   match pc with
   | 86 => if (p.resume.drop 7).take 3 == [133,109,88] then some v else none
-  | 87 => if p.resume.drop 10 == [132,136] then some v else none
+  | 87 => if p.resume.drop 10 == [132,134] then some v else none
   | _ => none
 
 theorem resume_exact (ok : decode mir cli = some p) (v : AnalysisReturn) :
@@ -1330,7 +1335,7 @@ theorem qualified (ok : decode ctx.pin.mir pg.cli = some p)
     exact ran
   · rw [draft_exact ok]
     exact WitnessReplay.draft_exact trace
-  · rw [WitnessReplay.pinned_exact pg.pipeline.validator (ProcessPin.nfa_bound ctx.pin.loaded)]
+  · rw [WitnessReplay.pinned_exact pg.pipeline.validator (SourceMatch.Fix04.ProcessPin.nfa_bound ctx.pin.loaded)]
     exact replayed
 
 theorem includes (ok : decode ctx.pin.mir pg.cli = some p) (l r : String)

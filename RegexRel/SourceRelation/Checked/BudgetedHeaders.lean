@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceMatch.Trust.MatchRoute
 
@@ -441,7 +442,7 @@ def finish (ctx : Canonical.Context) (s : Slice ctx.pin.mir) (p : Pipeline.Progr
 
 def analyze (ctx : Canonical.Context) (s : Slice ctx.pin.mir) (p : Pipeline.Program ctx.pin.mir)
     (digest : KeyRoute.Feed → σ) (x : RelationModel.Request) : Option AnalysisReturn := do
-  let selector ← SourceBridgeSelector.decode PublicPin.cli16620
+  let selector ← SourceBridgeSelector.decode SourceMatch.Fix04.runner
   let route ← selector.resolve ctx.route
   if route ≠ canonical then none else
     match ← LexicalRoute.read (parserImage s p) ctx.cfg x with

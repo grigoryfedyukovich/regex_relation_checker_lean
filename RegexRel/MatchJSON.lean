@@ -1148,7 +1148,7 @@ end RegexRel.MatchJSON
 
 namespace RegexRel.MatchJSON
 
-def stateCap := quantity (lit "      \"product-state limit is ") '"' (by decide) (lit ",\n")
+def stateCap := quantity (lit "      \"NFA and product-state limit is ") '"' (by decide) (lit ",\n")
 
 theorem stateCap_safe (n : Nat) : Clean (stateCap.emit n) :=
   quantity_clean _ _ _ _ (by decide +kernel) (by decide +kernel) n

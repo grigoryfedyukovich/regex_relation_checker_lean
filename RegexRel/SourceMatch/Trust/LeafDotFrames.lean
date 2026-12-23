@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceMatch.Trust.ParserFrames
 public import RegexRel.SourceMatch.Trust.Decode
@@ -323,12 +324,12 @@ theorem run_decoded {mir : String} (im : CharsetMatch.Image mir) (a : Address) (
   rw [decode_bound bound]
   rfl
 
-theorem library_body {mir : String} (image : PublicPin.Image mir.toUTF8 PublicPin.pinBodies) :
+theorem library_body {mir : String} (image : PublicPin.Image mir.toUTF8 Fix04.PublicPin.pinBodies) :
     PublicPin.Bound pin29880 (Artifact.rows mir) :=
   image.read (List.mem_of_getElem? (i := 54) rfl)
 
 theorem library_run {mir : String} (im : CharsetMatch.Image mir) (a : Address) (p : Policy)
-    (image : PublicPin.Image mir.toUTF8 PublicPin.pinBodies) :
+    (image : PublicPin.Image mir.toUTF8 Fix04.PublicPin.pinBodies) :
     run im a p = (decode mir).bind (fun code => execute code im a p) :=
   run_decoded im a p (library_body image)
 

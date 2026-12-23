@@ -137,11 +137,11 @@ theorem operand_exact (p : Image pg) (rs : Resources) (expr : RustAstAdapter.Exp
 
 def build (p : Image pg) (rs : Resources) : QueryInput → Option Prepared
   | .single source => do
-    guard (p.selection.calls.entryU[7]? == some 25)
+    guard (p.selection.calls.entryU[7]? == some 37)
     let graph ← operand p rs source.ast
     return ⟨.single graph.nfa, graph.side⟩
   | .paired kind left right => do
-    let slot := fun index => if index = 53 then some left else if index = 55 then some right else none
+    let slot := fun index => if index = 75 then some left else if index = 77 then some right else none
     let first ← slot (← p.selection.calls.entryB[20]?)
     let second ← slot (← p.selection.calls.entryB[21]?)
     let l ← operand p rs first.ast

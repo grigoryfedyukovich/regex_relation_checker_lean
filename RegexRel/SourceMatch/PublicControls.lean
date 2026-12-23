@@ -1,4 +1,5 @@
 module
+public import RegexRel.SourceMatch.Fix04.Route
 
 public import RegexRel.SourceMatch.PublicBudget
 public import RegexRel.SourceMatch.PublicCases
@@ -42,7 +43,7 @@ theorem domain (cfg : NativeConfig) (same : cfg.policy = ({} : NativeConfig).pol
 
 variable {f : PublicPin.Files} {p : MatchRelA1MirDecode.Lookup}
 
-theorem fixture (pin : PublicPin.load f = some p) (cfg : NativeConfig)
+theorem fixture (pin : Fix04.PublicPin.load f = some p) (cfg : NativeConfig)
     (same : cfg.policy = ({} : NativeConfig).policy)
     (s : String) (short : s.utf8ByteSize ≤ 1) (r : RustNfaMatch.Report)
     (backend : MatchPolledLoop.backend graph resources.stateSlots cfg.cap.toNat cfg.deadline.toNat
@@ -57,7 +58,7 @@ theorem fixture (pin : PublicPin.load f = some p) (cfg : NativeConfig)
     api_on_compiled_route _ _ _ _ _ (g := graph) (parsed cfg same) ready.1 ready.2.1
       h.scalarWidth backend, ite_eq_left total]
 
-theorem raw_examples (pin : PublicPin.load f = some p) :
+theorem raw_examples (pin : Fix04.PublicPin.load f = some p) :
     payload (analyze f resources (time 1) badCI "a" "a") =
       some (.yes,"match.yes",2,1,some ⟨"a","in_language",1⟩) ∧
     payload (analyze f resources (time 1) noBudget "a" "") = some (.no,"match.no",1,0,none) ∧
@@ -73,7 +74,7 @@ theorem raw_examples (pin : PublicPin.load f = some p) :
   · rw [fixture pin noBudget rfl "a" (by decide) timeout (by with_unfolding_all rfl) (by decide)]
     rfl
 
-theorem r01 (pin : PublicPin.load f = some p) :
+theorem r01 (pin : Fix04.PublicPin.load f = some p) :
     Ready resources (time 1) (input normal) files formatter ∧
     ∃ y, configured f resources (time 1) (input normal) files formatter =
       .ok (ByteArray.empty, some (some (.ok (.inl y), [.graph,.expression]))) ∧
@@ -92,13 +93,13 @@ theorem r01 (pin : PublicPin.load f = some p) :
     exact ⟨_,rfl,rfl,rfl⟩
 
 theorem rejected {cfg : NativeConfig} {pat : String} {e : MatchRelA4Unsupported.FrontendError}
-    (pin : PublicPin.load f = some p) (ready : Parse.Ready pat)
+    (pin : Fix04.PublicPin.load f = some p) (ready : Parse.Ready pat)
     (failure : Parse.run cfg pat = .error e) :
     ∃ reads, Early cfg (time 1) pat "" (analyze f resources (time 1) cfg pat "") reads := by
   rw [analyze_eq pin _ _ _ _ _ ready]
   exact early_cases failure (valid _ _ (by decide))
 
-theorem early_examples (pin : PublicPin.load f = some p) :
+theorem early_examples (pin : Fix04.PublicPin.load f = some p) :
     (∃ err, analyze f resources (time 1) {} "a{2" "" = some (.error err, [])) ∧
     (∃ decl, analyze f resources (time 1) {} "a(^b)" "" = some (.ok (.inr decl), [])) := by
   have invalid : Parse.run {} "a{2" = .error

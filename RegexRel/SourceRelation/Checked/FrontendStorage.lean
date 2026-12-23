@@ -571,24 +571,24 @@ theorem walk_sound {ls : List String} {pre : String} {pc n : Nat} {order : List 
     · contradiction
 
 def successStart : Bool → String
-  | true => r###"        _73 = move _63;
-        _0 = Result::<report::Report, AnalyzeError>::Ok(move _73);
+  | true => r###"        _105 = move _95;
+        _0 = Result::<report::Report, AnalyzeError>::Ok(move _105);
 "###
-  | false => r###"        _39 = move _31;
-        _0 = Result::<report::Report, AnalyzeError>::Ok(move _39);
+  | false => r###"        _62 = move _54;
+        _0 = Result::<report::Report, AnalyzeError>::Ok(move _62);
 "###
 
 def residual : Bool → String
-  | true => r###"        _72 = move ((_66 as Break).0: std::result::Result<!, analysis::AnalyzeError>);
-        _0 = <Result<report::Report, AnalyzeError> as FromResidual<Result<!, AnalyzeError>>>::from_residual(copy _72) -> [return: bb41, unwind unreachable];
+  | true => r###"        _104 = move ((_98 as Break).0: std::result::Result<!, analysis::AnalyzeError>);
+        _0 = <Result<report::Report, AnalyzeError> as FromResidual<Result<!, AnalyzeError>>>::from_residual(copy _104) -> [return: bb53, unwind unreachable];
 "###
-  | false => r###"        _38 = move ((_33 as Break).0: std::result::Result<!, analysis::AnalyzeError>);
-        _0 = <Result<report::Report, AnalyzeError> as FromResidual<Result<!, AnalyzeError>>>::from_residual(copy _38) -> [return: bb22, unwind unreachable];
+  | false => r###"        _61 = move ((_56 as Break).0: std::result::Result<!, analysis::AnalyzeError>);
+        _0 = <Result<report::Report, AnalyzeError> as FromResidual<Result<!, AnalyzeError>>>::from_residual(copy _61) -> [return: bb30, unwind unreachable];
 "###
 
-def locals (pair : Bool) : List Nat := if pair then [54,52,34,19] else [24,5]
-def report (pair : Bool) : Nat := if pair then 63 else 31
-def start (pair : Bool) : Nat := if pair then 39 else 20
+def locals (pair : Bool) : List Nat := if pair then [76,74,34,19] else [36,5]
+def report (pair : Bool) : Nat := if pair then 95 else 54
+def start (pair : Bool) : Nat := if pair then 51 else 28
 def target (mir : String) (pair : Bool) : Option String := do
   let fn ← Pin.analysisBodies[if pair then 1 else 3]?
   fn.select (rows mir)
@@ -627,9 +627,9 @@ def binary : Request → Bool
 arena, including all rows, edges and labels. The report belongs to a
 different account. -/
 def charges : QueryInput → RustSearchMachine.Query → List (Nat × Nat)
-  | .single a,.single g => [(24,Build.payload g.states),(5,retainedAstBytes a.ast)]
+  | .single a,.single g => [(36,Build.payload g.states),(5,retainedAstBytes a.ast)]
   | .paired _ a b,.product _ g h =>
-    [(54,Build.payload h.states),(52,Build.payload g.states),
+    [(76,Build.payload h.states),(74,Build.payload g.states),
      (34,retainedAstBytes b.ast),(19,retainedAstBytes a.ast)]
   | _,_ => []
 

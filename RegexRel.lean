@@ -1,5 +1,7 @@
 module
 
+public import RegexRel.Fix04Release
+
 public import RegexRel.SourceMatch.Fix04.Emission
 public import RegexRel.SourceMatch.Fix04
 -- Regex semantics and matching

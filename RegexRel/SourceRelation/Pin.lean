@@ -58,7 +58,7 @@ def analysisBodies : List Body := [
         _0 = analyze_binary_with_backend(copy _1, copy _2, copy _3, copy _4, move _5) -> [return: bb1, unwind unreachable];
 "###⟩
   ]⟩,
-  ⟨10718, "fn analyze_binary_with_backend(_1: Query, _2: &str, _3: &str, _4: &Config, _5: &dyn RelationBackend) -> Result<report::Report, AnalyzeError> {", [
+  ⟨73830, "fn analyze_binary_with_backend(_1: Query, _2: &str, _3: &str, _4: &Config, _5: &dyn RelationBackend) -> Result<report::Report, AnalyzeError> {", [
     ⟨0, r###"        _7 = discriminant(_1);
         switchInt(move _7) -> [1: bb2, 2: bb2, 3: bb2, otherwise: bb1];
 "###⟩,
@@ -94,29 +94,87 @@ def analysisBodies : List Body := [
     ⟨26, r###"        _47 = move ((_35 as Err).0: parser::FrontendError);
         _48 = <FrontendError as Into<AnalyzeError>>::into(copy _47) -> [return: bb29, unwind unreachable];
 "###⟩,
-    ⟨31, r###"        _53 = &_19;
-        _52 = Nfa::from_expr(copy _53) -> [return: bb32, unwind unreachable];
+    ⟨39, r###"        _75 = &_19;
+        _74 = Nfa::from_expr(copy _75) -> [return: bb40, unwind unreachable];
 "###⟩,
-    ⟨32, r###"        _55 = &_34;
-        _54 = Nfa::from_expr(copy _55) -> [return: bb33, unwind unreachable];
+    ⟨40, r###"        _77 = &_34;
+        _76 = Nfa::from_expr(copy _77) -> [return: bb41, unwind unreachable];
 "###⟩,
-    ⟨34, r###"        _59 = &_19;
-        _60 = &_34;
-        _61 = &_52;
-        _62 = &_54;
-        _58 = <dyn RelationBackend as RelationBackend>::analyze_binary_expr(copy _5, copy _1, copy _59, copy _60, copy _61, copy _62, copy _4) -> [return: bb35, unwind unreachable];
+    ⟨45, r###"        _86 = move ((_87 as Some).0: config::Config);
+        _90 = &_19;
+        _91 = &_34;
+        _92 = &_74;
+        _93 = &_76;
+        _94 = &_86;
+        _89 = <dyn RelationBackend as RelationBackend>::analyze_binary_expr(copy _5, copy _1, copy _90, copy _91, copy _92, copy _93, copy _94) -> [return: bb47, unwind unreachable];
 "###⟩,
-    ⟨35, r###"        _64 = &_52;
-        _65 = &_54;
-        _63 = report_from_binary_outcome(copy _1, copy _64, copy _65, copy _58, copy _4, copy _49, copy _56, copy _5) -> [return: bb36, unwind unreachable];
+    ⟨47, r###"        _96 = &_74;
+        _97 = &_76;
+        _95 = report_from_binary_outcome(copy _1, copy _96, copy _97, copy _89, copy _4, copy _49, copy _78, copy _5) -> [return: bb48, unwind unreachable];
 "###⟩,
-    ⟨36, r###"        _68 = &mut _63;
-        _69 = &_52;
-        _70 = &_54;
-        _67 = validate_binary_witness(copy _68, copy _1, copy _69, copy _70) -> [return: bb37, unwind unreachable];
+    ⟨48, r###"        _100 = &mut _95;
+        _101 = &_74;
+        _102 = &_76;
+        _99 = validate_binary_witness(copy _100, copy _1, copy _101, copy _102) -> [return: bb49, unwind unreachable];
 "###⟩,
-    ⟨38, r###"        _71 = discriminant(_66);
-        switchInt(move _71) -> [0: bb39, 1: bb40, otherwise: bb12];
+    ⟨50, r###"        _103 = discriminant(_98);
+        switchInt(move _103) -> [0: bb51, 1: bb52, otherwise: bb12];
+"###⟩,
+    ⟨30, r###"        _52 = &_19;
+        _53 = copy ((*_4).1: usize);
+        _51 = required_states(copy _52, move _53) -> [return: bb31, unwind unreachable];
+"###⟩,
+    ⟨31, r###"        _54 = discriminant(_51);
+        switchInt(move _54) -> [0: bb33, 1: bb32, otherwise: bb12];
+"###⟩,
+    ⟨32, r###"        _56 = copy ((_51 as Err).0: nfa::NfaBuildError);
+        _58 = const "left";
+        _60 = std::option::Option::<usize>::None;
+        _59 = (const 0_usize, move _60);
+        _61 = (copy _49, const std::time::Duration::ZERO);
+        _57 = build_refusal_report(copy _1, move _58, copy _56, move _59, copy _4, move _61, copy _5) -> [return: bb34, unwind unreachable];
+"###⟩,
+    ⟨33, r###"        _55 = copy ((_51 as Ok).0: usize);
+        _63 = &_34;
+        _64 = copy ((*_4).1: usize);
+        _62 = required_states(copy _63, move _64) -> [return: bb35, unwind unreachable];
+"###⟩,
+    ⟨34, r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _57);
+        goto -> bb59;
+"###⟩,
+    ⟨35, r###"        _65 = discriminant(_62);
+        switchInt(move _65) -> [0: bb37, 1: bb36, otherwise: bb12];
+"###⟩,
+    ⟨36, r###"        _67 = copy ((_62 as Err).0: nfa::NfaBuildError);
+        _69 = const "right";
+        _71 = std::option::Option::<usize>::None;
+        _70 = (copy _55, move _71);
+        _72 = (copy _49, const std::time::Duration::ZERO);
+        _68 = build_refusal_report(copy _1, move _69, copy _67, move _70, copy _4, move _72, copy _5) -> [return: bb38, unwind unreachable];
+"###⟩,
+    ⟨37, r###"        _66 = copy ((_62 as Ok).0: usize);
+        _73 = Instant::now() -> [return: bb39, unwind unreachable];
+"###⟩,
+    ⟨38, r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _68);
+        goto -> bb59;
+"###⟩,
+    ⟨41, r###"        _79 = &_73;
+        _78 = Instant::elapsed(move _79) -> [return: bb42, unwind unreachable];
+"###⟩,
+    ⟨42, r###"        _87 = remaining_budget(copy _4, copy _78) -> [return: bb44, unwind unreachable];
+"###⟩,
+    ⟨43, r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _80);
+        goto -> bb57;
+"###⟩,
+    ⟨44, r###"        _88 = discriminant(_87);
+        switchInt(move _88) -> [1: bb45, 0: bb46, otherwise: bb12];
+"###⟩,
+    ⟨46, r###"        _81 = const "right";
+        _82 = NfaBuildError::Timeout;
+        _84 = std::option::Option::<usize>::Some(copy _66);
+        _83 = (copy _55, move _84);
+        _85 = (copy _49, copy _78);
+        _80 = build_refusal_report(copy _1, move _81, move _82, move _83, copy _4, move _85, copy _5) -> [return: bb43, unwind unreachable];
 "###⟩
   ]⟩,
   ⟨11157, "fn analyze_empty(_1: &str, _2: &Config) -> Result<report::Report, AnalyzeError> {", [
@@ -127,7 +185,7 @@ def analysisBodies : List Body := [
         _0 = analyze_empty_with_backend(copy _1, copy _2, move _3) -> [return: bb1, unwind unreachable];
 "###⟩
   ]⟩,
-  ⟨11186, "fn analyze_empty_with_backend(_1: &str, _2: &Config, _3: &dyn RelationBackend) -> Result<report::Report, AnalyzeError> {", [
+  ⟨74374, "fn analyze_empty_with_backend(_1: &str, _2: &Config, _3: &dyn RelationBackend) -> Result<report::Report, AnalyzeError> {", [
     ⟨1, r###"        _6 = parse(copy _1, copy _2) -> [return: bb2, unwind unreachable];
 "###⟩,
     ⟨2, r###"        _7 = discriminant(_6);
@@ -143,22 +201,64 @@ def analysisBodies : List Body := [
     ⟨8, r###"        _19 = move ((_6 as Err).0: parser::FrontendError);
         _20 = <FrontendError as Into<AnalyzeError>>::into(copy _19) -> [return: bb11, unwind unreachable];
 "###⟩,
-    ⟨13, r###"        _25 = &_5;
-        _24 = Nfa::from_expr(copy _25) -> [return: bb14, unwind unreachable];
+    ⟨17, r###"        _37 = &_5;
+        _36 = Nfa::from_expr(copy _37) -> [return: bb18, unwind unreachable];
 "###⟩,
-    ⟨15, r###"        _29 = &_5;
-        _30 = &_24;
-        _28 = <dyn RelationBackend as RelationBackend>::analyze_empty_expr(copy _3, copy _29, copy _30, copy _2) -> [return: bb16, unwind unreachable];
+    ⟨22, r###"        _47 = move ((_48 as Some).0: config::Config);
+        _51 = &_5;
+        _52 = &_36;
+        _53 = &_47;
+        _50 = <dyn RelationBackend as RelationBackend>::analyze_empty_expr(copy _3, copy _51, copy _52, copy _53) -> [return: bb24, unwind unreachable];
 "###⟩,
-    ⟨16, r###"        _32 = &_24;
-        _31 = report_from_empty_outcome(copy _32, copy _28, copy _2, copy _21, copy _26, copy _3) -> [return: bb17, unwind unreachable];
+    ⟨24, r###"        _55 = &_36;
+        _54 = report_from_empty_outcome(copy _55, copy _50, copy _2, copy _21, copy _38, copy _3) -> [return: bb25, unwind unreachable];
 "###⟩,
-    ⟨17, r###"        _35 = &mut _31;
-        _36 = &_24;
-        _34 = validate_empty_witness(copy _35, copy _36) -> [return: bb18, unwind unreachable];
+    ⟨25, r###"        _58 = &mut _54;
+        _59 = &_36;
+        _57 = validate_empty_witness(copy _58, copy _59) -> [return: bb26, unwind unreachable];
 "###⟩,
-    ⟨19, r###"        _37 = discriminant(_33);
-        switchInt(move _37) -> [0: bb20, 1: bb21, otherwise: bb3];
+    ⟨27, r###"        _60 = discriminant(_56);
+        switchInt(move _60) -> [0: bb28, 1: bb29, otherwise: bb3];
+"###⟩,
+    ⟨12, r###"        _24 = &_5;
+        _25 = copy ((*_2).1: usize);
+        _23 = required_states(copy _24, move _25) -> [return: bb13, unwind unreachable];
+"###⟩,
+    ⟨13, r###"        _26 = discriminant(_23);
+        switchInt(move _26) -> [0: bb15, 1: bb14, otherwise: bb3];
+"###⟩,
+    ⟨14, r###"        _28 = copy ((_23 as Err).0: nfa::NfaBuildError);
+        _30 = Query::Empty;
+        _31 = const "regex";
+        _33 = std::option::Option::<usize>::None;
+        _32 = (const 0_usize, move _33);
+        _34 = (copy _21, const std::time::Duration::ZERO);
+        _29 = build_refusal_report(move _30, move _31, copy _28, move _32, copy _2, move _34, copy _3) -> [return: bb16, unwind unreachable];
+"###⟩,
+    ⟨15, r###"        _27 = copy ((_23 as Ok).0: usize);
+        _35 = Instant::now() -> [return: bb17, unwind unreachable];
+"###⟩,
+    ⟨16, r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _29);
+        goto -> bb33;
+"###⟩,
+    ⟨18, r###"        _39 = &_35;
+        _38 = Instant::elapsed(move _39) -> [return: bb19, unwind unreachable];
+"###⟩,
+    ⟨19, r###"        _48 = remaining_budget(copy _2, copy _38) -> [return: bb21, unwind unreachable];
+"###⟩,
+    ⟨20, r###"        _0 = Result::<report::Report, AnalyzeError>::Ok(move _40);
+        goto -> bb32;
+"###⟩,
+    ⟨21, r###"        _49 = discriminant(_48);
+        switchInt(move _49) -> [1: bb22, 0: bb23, otherwise: bb3];
+"###⟩,
+    ⟨23, r###"        _41 = Query::Empty;
+        _42 = const "regex";
+        _43 = NfaBuildError::Timeout;
+        _45 = std::option::Option::<usize>::None;
+        _44 = (copy _27, move _45);
+        _46 = (copy _21, copy _38);
+        _40 = build_refusal_report(move _41, move _42, move _43, move _44, copy _2, move _46, copy _3) -> [return: bb20, unwind unreachable];
 "###⟩
   ]⟩,
   ⟨6557, "fn RelationBackend::analyze_binary_expr(_1: &Self, _2: Query, _3: &Expr, _4: &Expr, _5: &Nfa, _6: &Nfa, _7: &Config) -> BackendResult {", [
@@ -187,7 +287,7 @@ def analysisBodies : List Body := [
         _0 = <dyn RelationBackend as RelationBackend>::analyze_binary_expr(copy _9, copy _2, copy _3, copy _4, copy _5, copy _6, copy _7) -> [return: bb5, unwind unreachable];
 "###⟩
   ]⟩,
-  ⟨8936, "fn analysis::<impl at src/analysis.rs:661:1: 661:45>::analyze_empty_expr(_1: &OrientedBackend<'_>, _2: &Expr, _3: &Nfa, _4: &Config) -> BackendResult {", [
+  ⟨73643, "fn analysis::<impl at src/analysis.rs:661:1: 661:45>::analyze_empty_expr(_1: &OrientedBackend<'_>, _2: &Expr, _3: &Nfa, _4: &Config) -> BackendResult {", [
     ⟨0, r###"        _6 = &((*_1).1: analysis::Orientation);
         _7 = const <analysis::OrientedBackend<'_> as analysis::RelationBackend>::analyze_empty_expr::promoted[0];
         _5 = <Orientation as PartialEq>::eq(move _6, move _7) -> [return: bb1, unwind unreachable];
@@ -197,8 +297,12 @@ def analysisBodies : List Body := [
     ⟨3, r###"        _9 = discriminant(((*_1).1: analysis::Orientation));
         switchInt(move _9) -> [0: bb5, 1: bb6, 2: bb5, otherwise: bb4];
 "###⟩,
-    ⟨5, r###"        _15 = no_retag copy ((*_1).0: &dyn analysis::RelationBackend);
-        _0 = <dyn RelationBackend as RelationBackend>::analyze_empty_expr(copy _15, copy _2, copy _3, copy _4) -> [return: bb12, unwind unreachable];
+    ⟨5, r###"        _18 = no_retag copy ((*_1).0: &dyn analysis::RelationBackend);
+        _0 = <dyn RelationBackend as RelationBackend>::analyze_empty_expr(copy _18, copy _2, copy _3, copy _4) -> [return: bb15, unwind unreachable];
+"###⟩,
+    ⟨2, r###"        _8 = OrientedBackend::<'_>::clear_selection(copy _1) -> [return: bb3, unwind unreachable];
+"###⟩,
+    ⟨15, r###"        return;
 "###⟩
   ]⟩,
   ⟨13240, "fn analysis::search_product(_1: Query, _2: &Nfa, _3: &Nfa, _4: &Config) -> BackendResult {", [

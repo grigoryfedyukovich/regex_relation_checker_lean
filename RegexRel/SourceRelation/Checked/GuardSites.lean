@@ -579,7 +579,7 @@ theorem preserved (ok : decode original repaired = some program)
     (out : BackendReport) (showing : opts.json || opts.stats || out.verdict.isNone) :
     RenderSites.frame program.source p cap deadline opts x b out =
       frame program p cap deadline opts x b out := by
-  rw [RenderSites.frame_exact (source_exact ok),frame_exact ok,CommandTrace.Guard.preserved showing]
+  rw [RenderSites.frame_exact (RenderSites.decode_iff.mp (source_exact ok)).2.1,frame_exact ok,CommandTrace.Guard.preserved showing]
 
 theorem detailed_frame (ok : decode original repaired = some program)
     (p : Policy) (cap deadline : Nat) (opts : Options) (x : Request) (b : Prepared)
@@ -588,7 +588,7 @@ theorem detailed_frame (ok : decode original repaired = some program)
       ((Rendering.heading x out ++ Rendering.statistics (Rendering.settings p cap deadline) b out) ++
       (MatchText.timing opts.phases opts.rendering ++ ['\n']))) := by
   rw [← preserved ok _ _ _ _ _ _ _ (by rwa [plain,Bool.false_or])]
-  exact RenderSites.detailed_frame (source_exact ok) _ _ _ _ _ _ _ plain detailed
+  exact RenderSites.detailed_frame (RenderSites.decode_iff.mp (source_exact ok)).2.1 _ _ _ _ _ _ _ plain detailed
 
 theorem json_witness_bytes (ok : decode original repaired = some program)
     (p : Policy) (cap deadline : Nat) (opts : Options)
@@ -597,7 +597,7 @@ theorem json_witness_bytes (ok : decode original repaired = some program)
     ∃ pre post : Text, frame program p cap deadline opts x b out =
       some (utf (pre ++ (lit "\n  \"witness\": {\n    \"value\": " ++ (quoted word ++ post)))) := by
   rw [← preserved ok _ _ _ _ _ _ _ (by simp [json])]
-  exact RenderSites.json_witness_bytes (source_exact ok) _ _ _ _ _ _ _ _ json found
+  exact RenderSites.json_witness_bytes (RenderSites.decode_iff.mp (source_exact ok)).2.1 _ _ _ _ _ _ _ _ json found
 
 theorem compact_frame (ok : decode original repaired = some program)
     (p : Policy) (cap deadline : Nat) (opts : Options)
@@ -645,10 +645,10 @@ theorem changes_iff (ok : decode original repaired = some program)
     rw [compact_frame ok _ _ _ _ _ _ _ plain concise done]
     cases h : out.witness with
     | none =>
-      rw [RenderSites.compact_no_witness (source_exact ok) _ _ _ _ _ _ _ plain concise done h]
+      rw [RenderSites.compact_no_witness (RenderSites.decode_iff.mp (source_exact ok)).2.1 _ _ _ _ _ _ _ plain concise done h]
       simp
     | some w =>
-      rw [ne_eq,RenderSites.compact_witness_iff (source_exact ok) _ _ _ _ _ _ _ w plain concise done h]
+      rw [ne_eq,RenderSites.compact_witness_iff (RenderSites.decode_iff.mp (source_exact ok)).2.1 _ _ _ _ _ _ _ w plain concise done h]
       simp [plain,concise,done]
 
 end RegexRel.SourceRelation.Checked.GuardSites

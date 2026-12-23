@@ -2,6 +2,7 @@ module
 
 public import RegexRel.SourceMatch.ReportGetters
 public import RegexRel.SourceMatch.Trust.PublicMatchOwnership
+public import RegexRel.SourceMatch.Fix04.PublicPinBodies
 
 /-! Interpret the first-party Alphabet Debug callback in the report's
 assumptions formatter. The delegated operations are writing the selected
@@ -13,7 +14,7 @@ namespace RegexRel.SourceMatch.Trust.ReportText
 open MatchJSON (Settings Measured)
 open MatchRelA4BaseReport (Runtime AssumptionLine pinnedAssumptions runAssumptions)
 open MatchRelG3RawNfa (NativeConfig)
-open PublicPin (Block pin32523 pin16153)
+open PublicPin (Block pin32523)
 open RustNfaArena (Nfa)
 
 def readAlphabetArm (blocks : List Block) (i : Nat) : Option String := do
@@ -37,20 +38,41 @@ def expected : Alphabet := ⟨"Ascii", "Unicode"⟩
 theorem decoded_alphabet : readAlphabet pin32523.blocks = some expected := by
   decide +kernel
 
+set_option maxRecDepth 8192 in
+def assumptionsBody : PublicPin.Body := Fix04.PublicPin.pinBodies[37]'(by decide)
+
+def readLimitPrefix (blocks : List Block) : Option String := do
+  let bindCap ← blocks[8]?
+  guard (bindCap.statements.head? == some "_21 = &((*_1).1: usize);")
+  let formatCap ← blocks[9]?
+  let literal ← formatCap.statements[1]?
+  let head ← between r###"_24 = const b"\x1f"### r###"\xc0\x00";"### literal
+  guard (head.utf8ByteSize == 31)
+  return head
+
+set_option maxRecDepth 8192 in
+theorem limit_prefix_exact : readLimitPrefix assumptionsBody.blocks =
+    some "NFA and product-state limit is " := by decide +kernel
+
 structure Certificate (mir : String) where
   alphabet : Alphabet
+  limitPrefix : String
   fmtBody : PublicPin.Bound pin32523 (Artifact.rows mir)
-  assumptionBody : PublicPin.Bound pin16153 (Artifact.rows mir)
+  assumptionBody : PublicPin.Bound assumptionsBody (Artifact.rows mir)
   read : readAlphabet pin32523.blocks = some alphabet
+  limit : readLimitPrefix assumptionsBody.blocks = some limitPrefix
 
 def certify (mir : String) : Option (Certificate mir) := do
   let rows := Artifact.rows mir
   if fmt : pin32523.check rows = true then
-    if assumptions : pin16153.check rows = true then
+    if assumptions : assumptionsBody.check rows = true then
       match read : readAlphabet pin32523.blocks with
       | none => none
-      | some alphabet => some ⟨alphabet, PublicPin.Body.check_iff.mp fmt,
-        PublicPin.Body.check_iff.mp assumptions, read⟩
+      | some alphabet =>
+        match limit : readLimitPrefix assumptionsBody.blocks with
+        | none => none
+        | some head => some ⟨alphabet, head, PublicPin.Body.check_iff.mp fmt,
+          PublicPin.Body.check_iff.mp assumptions, read, limit⟩
     else none
   else none
 
@@ -71,22 +93,24 @@ theorem alphabet_exact {mir : String} (c : Certificate mir) (cfg : Settings) :
       rw [Option.some.injEq, ← String.toList_inj, String.toLower, String.toList_map]
       decide +kernel
 
-def assumptions (a : Alphabet) (cfg : Settings) : List String :=
-  (runAssumptions pinnedAssumptions cfg).set 1 (alphabetAssumption a cfg)
+def assumptions {mir : String} (c : Certificate mir) (cfg : Settings) : List String :=
+  ((runAssumptions pinnedAssumptions cfg).set 1 (alphabetAssumption c.alphabet cfg)).set 2
+    (String.ofList (c.limitPrefix.toList ++ MatchJSON.dec cfg.cap ++ "".toList))
 
 theorem assumptions_exact {mir : String} (c : Certificate mir) (cfg : Settings) :
-    assumptions c.alphabet cfg = runAssumptions pinnedAssumptions cfg := by
+    assumptions c cfg = runAssumptions pinnedAssumptions cfg := by
   unfold assumptions
   obtain ⟨inside, got⟩ := List.getElem?_eq_some_iff.mp (alphabet_exact c cfg)
-  rw [← got]
-  exact List.set_getElem_self inside
+  rw [← got, List.set_getElem_self inside]
+  rw [Option.some.inj (c.limit.symm.trans limit_prefix_exact)]
+  exact List.set_getElem_self (by simp [runAssumptions, pinnedAssumptions])
 
 def runtime {mir : String} (c : Certificate mir) (cfg : NativeConfig) : Option Runtime := do
   let values ← Report.readRuntime cfg (Artifact.rows mir)
-  return {values with assumptions := .strings (assumptions c.alphabet cfg.settings)}
+  return {values with assumptions := .strings (assumptions c cfg.settings)}
 
 theorem runtime_exact {mir : String} (c : Certificate mir)
-    (image : PublicPin.Image mir.toUTF8 PublicPin.pinBodies) (cfg : NativeConfig) :
+    (image : PublicPin.Image mir.toUTF8 Fix04.PublicPin.pinBodies) (cfg : NativeConfig) :
     runtime c cfg = some (MatchRelA4BaseReport.invocationRuntime cfg.settings .automata .forward) := by
   rw [runtime, Report.metadata_from_mir image]
   simp only [bind, Option.bind_some, pure, assumptions_exact c, MatchRelA4BaseReport.pinned_assumptions_exact]
@@ -103,7 +127,7 @@ def draft {mir : String} (c : Certificate mir) (p : PublicMatchOwnership.Program
   PublicMatchOwnership.attach p subject report
 
 theorem draft_exact {mir : String} (c : Certificate mir)
-    (image : PublicPin.Image mir.toUTF8 PublicPin.pinBodies) (p : PublicMatchOwnership.Program)
+    (image : PublicPin.Image mir.toUTF8 Fix04.PublicPin.pinBodies) (p : PublicMatchOwnership.Program)
     (cfg : NativeConfig) (time : Measured) (g : Nfa) (subject : String)
     (backend : MatchRelC3Timed.BackendResult) :
     draft c p cfg time g subject backend = PublicMatchOwnership.draft p cfg time g subject backend := by

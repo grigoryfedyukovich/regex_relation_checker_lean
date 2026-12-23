@@ -1,6 +1,7 @@
 module
 
 public import RegexRel.SourceRelation.Checked.AuxRoute
+public import RegexRel.SourceRelation.Checked.CliFix04
 
 /-! Track the concrete object referenced by each receiver on the selected
 relation paths. The CLI creates an oriented receiver around a promoted
@@ -184,23 +185,27 @@ def readConstructor (ls : Array String) : Option Constructor := do
     (7260, "        _§ = OrientedBackend::<'_> { inner: copy _§, orientation: copy _§, selection: move _§ };")] | none
   return ⟨noneAt,cellAt,cellArg,result,inner,dir,cell⟩
 
-def readCli (ls : Array String) : Option CliCode := do
-  let [promoted, erased, copyFrom, joined, joinFrom, dir, obj, inner, dirArg,
-    borrowed, borrowFrom, outer, outerFrom, emptyArg, overlapArg, includesArg, oppositeArg] ←
-    CallRoute.lines ls [
-      (17363, "        _§ = const run::promoted[8];"),
-      (17364, "        _§ = copy _§ as &dyn regexrel::RelationBackend (PointerCoercion(Unsize, Implicit));"),
-      (17369, "        _§ = copy _§;"),
-      (17371, "        _§ = <OrientationArg as Into<Orientation>>::into(move _96) -> [return: bb66, unwind unreachable];"),
-      (17375, "        _§ = OrientedBackend::<'_>::new(copy _§, move _§) -> [return: bb67, unwind unreachable];"),
-      (17379, "        _§ = &_§;"),
-      (17380, "        _§ = copy _§ as &dyn regexrel::RelationBackend (PointerCoercion(Unsize, Implicit));"),
-      (17423, "        _102 = analyze_empty_with_backend(copy _105, copy _106, copy _§) -> [return: bb83, unwind unreachable];"),
-      (17441, "        _102 = analyze_binary_with_backend(move _114, copy _115, copy _116, copy _117, copy _§) -> [return: bb83, unwind unreachable];"),
-      (17450, "        _102 = analyze_binary_with_backend(move _120, copy _121, copy _122, copy _123, copy _§) -> [return: bb83, unwind unreachable];"),
-      (17459, "        _102 = analyze_binary_with_backend(move _126, copy _127, copy _128, copy _129, copy _§) -> [return: bb83, unwind unreachable];")] | none
-  return ⟨promoted, erased, copyFrom, joined, joinFrom, dir, obj, inner, dirArg,
-    borrowed, borrowFrom, outer, outerFrom, ← readPromotion ls 17876, emptyArg, overlapArg, includesArg, oppositeArg⟩
+def readCli (ls : Array String) : Option CliCode :=
+  let read (shift : Nat) : Option CliCode := do
+    let [promoted, erased, copyFrom, joined, joinFrom, dir, obj, inner, dirArg,
+      borrowed, borrowFrom, outer, outerFrom, emptyArg, overlapArg, includesArg, oppositeArg] ←
+      CallRoute.lines ls [
+        (17363 + shift, "        _§ = const run::promoted[8];"),
+        (17364 + shift, "        _§ = copy _§ as &dyn regexrel::RelationBackend (PointerCoercion(Unsize, Implicit));"),
+        (17369 + shift, "        _§ = copy _§;"),
+        (17371 + shift, "        _§ = <OrientationArg as Into<Orientation>>::into(move _96) -> [return: bb66, unwind unreachable];"),
+        (17375 + shift, "        _§ = OrientedBackend::<'_>::new(copy _§, move _§) -> [return: bb67, unwind unreachable];"),
+        (17379 + shift, "        _§ = &_§;"),
+        (17380 + shift, "        _§ = copy _§ as &dyn regexrel::RelationBackend (PointerCoercion(Unsize, Implicit));"),
+        (17423 + shift, "        _102 = analyze_empty_with_backend(copy _105, copy _106, copy _§) -> [return: bb83, unwind unreachable];"),
+        (17441 + shift, "        _102 = analyze_binary_with_backend(move _114, copy _115, copy _116, copy _117, copy _§) -> [return: bb83, unwind unreachable];"),
+        (17450 + shift, "        _102 = analyze_binary_with_backend(move _120, copy _121, copy _122, copy _123, copy _§) -> [return: bb83, unwind unreachable];"),
+        (17459 + shift, "        _102 = analyze_binary_with_backend(move _126, copy _127, copy _128, copy _129, copy _§) -> [return: bb83, unwind unreachable];")] | none
+    return ⟨promoted, erased, copyFrom, joined, joinFrom, dir, obj, inner, dirArg,
+      borrowed, borrowFrom, outer, outerFrom, ← readPromotion ls 17876, emptyArg, overlapArg, includesArg, oppositeArg⟩
+  read 0 <|> (do
+    guard ((CliFix04.checkedCode ls.toList 26049).isSome)
+    read 9418)
 
 def implPrefix : String :=
   "fn analysis::<impl at src/analysis.rs:308:1: 308:41>::"
@@ -214,7 +219,7 @@ def ownMethods (lines : List String) : List String :=
 
 def expectedMethods : List String :=
   ["name", "version", "analyze_binary", "analyze_binary_reversed_nfa", "reversed_witness_order",
-   "analyze_empty"]
+   "analyze_empty", "analyze_empty_reversed_nfa"]
 
 structure Program where
   cli : CliCode
