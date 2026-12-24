@@ -35,6 +35,8 @@ lake exe cache get
 LEAN_NUM_THREADS=1 lake build +RegexRel.SourceMatch.BuiltinPinCoverage
 LEAN_NUM_THREADS=1 lake build +RegexRel.SourceMatch.ProcessPinCoverage
 LEAN_NUM_THREADS=1 lake build +RegexRel.SourceMatch.Trust.Reach
+LEAN_NUM_THREADS=1 lake build +RegexRel.SourceMatch.PublicClosure
+LEAN_NUM_THREADS=1 lake build +RegexRel.SourceMatch.Trust.SequenceBlocks
 lake build RegexRel
 lake env lean -j1 -s65536 test/Public.lean
 lake env lean -j1 -s65536 RegexRel/Audit.lean
@@ -47,6 +49,7 @@ lake env lean -j1 -s65536 test/Guards.lean
 lake env lean -j1 -s65536 test/Size.lean
 lake env lean -j1 -s65536 scripts/PlanAssumptions.lean
 lake env lean -j1 -s65536 --run scripts/Assumptions.lean
+lake env lean -j1 -s65536 --run scripts/Assumptions.lean --release
 ```
 
 The [API test](test/Public.lean) checks exported declarations and traverses executable definitions to catch missing calls and unintended shortcuts. It also runs standalone examples for Unicode parsing, Match and all four relations. Two further examples check the journal at a class allocation boundary and one byte below it. The [axiom audit](RegexRel/Audit.lean) rejects project axioms and checks theorem dependencies against `propext`, `Classical.choice` and `Quot.sound`.
@@ -120,15 +123,35 @@ The built-in analysis and publication results below use their original compiler 
 
 The Rust results depend on the interpretation of compiler intermediate representation (MIR), platform bounds, valid memory, library services, resources and clock inputs. Publication depends on observed writes. The original compact formatter can replace a timing marker inside a witness. The [proof guide](docs/ProofGuide.md#command-publication-and-trust) explains the consequence for recovering the witness from bytes.
 
-The older `JournalMatch` and `OnlinePair` interfaces use a preflight check. The current `Match42.run` reuses its parser result. Interrupting every native allocation and proving a bound on physical peak memory remain open.
+The older `JournalMatch` and `OnlinePair` interfaces use a preflight check. The current `Match42.run` reuses its parser result. Interrupting every native allocation remains open. The native heap bound uses the specified storage contracts.
 
 Full correspondence with the Rust implementation remains open.
+
+## Command theorems and invocation records
+
+The five command theorems cover `empty`, `match`, `overlap`, `includes`, and `equivalent` on the canonical forward Automata route. Relation requests use ASCII. The theorems connect the decision to measured output and accepted writes. Match also identifies the first denied allocation, its paid prefix, and the live objects at that point. See the [five command theorems](RegexRel/SourceRelation/Checked/Release42.lean).
+
+The invocation checker recomputes the typed result and measured draft from a checked capture, argument vector, and clock readings. It then checks the write receipt, both output streams, and signed status. With independently supplied arguments, clock readings, and receipt, an accepted record is unique. See the [checker](RegexRel/SourceRelation/Checked/InvocationCheck.lean), its [soundness theorem](RegexRel/SourceRelation/Checked/InvocationSound.lean), and [record uniqueness](RegexRel/SourceRelation/Checked/InvocationIntegrity.lean).
+
+## Peak storage
+
+`Peak.bound` is a worst-case storage allowance calculated from input bytes, admitted automaton state counts, and the discovery cap. It bounds the modeled live charges for both relation callers. For Match, the bound covers paid allocations and the first denied request after parsing and sizing succeed. The native storage claim depends on the stated allocator, ownership, and memory contracts. See the [storage bound](RegexRel/SourceRelation/Checked/Peak.lean).
+
+## Pinned Rust build
+
+The proofs target a Rust RegexRel 0.1.2 debug build on x86-64 Linux, compiled with rustc 1.100.1, locked dependencies, and `panic=abort`. Changes to the executable, compiler, or build options require a new correspondence check. See the [pinned Rust source](https://github.com/grigoryfedyukovich/regex_relation_checker/commit/71350b55d632d0b783973564747c9837ac717a00).
+
+| Raw compiler output | SHA-256 |
+| --- | --- |
+| Library `pin.mir` | `f75285d6c465bafafc4ff85f8b11cad0281aa9047e784e2fcbf12ec0c969c0e1` |
+| Command `cli.mir` | `8a85de5f1a50818927863e1098497b78e9067d2644860c991b73f6d741165e30` |
+| Supplementary inlined library `inline.mir` | `31b46de2a610a60ad6717eb60930bea201856aaa15e540b7e45a6bdb6bc6aef1` |
 
 ## Command execution, output, and exit status
 
 The command theorems connect canonical Unix invocations of Match, Empty, Overlap, Includes, and Equivalent to their typed results, measured text or JSON, exact bytes accepted on each stream, and process status. They use a certificate for the pinned compiler output and the stated command scope, memory, and clock assumptions. See the [command theorems](RegexRel/SourceRelation/Checked/Command42.lean).
 
-The proofs cover startup errors, configuration headers, and write receipts. An answer counts as delivered only after the required writes complete. The observed status can include a CI exit or a write interruption. The storage bounds concern logical allocations, and a bound on physical peak memory remains open.
+The proofs cover startup errors, configuration headers, and write receipts. An answer counts as delivered only after the required writes complete. The observed status can include a CI exit or a write interruption. The storage theorem bounds the live charges in the allocation model.
 
 ## Common results for the library and command line
 
@@ -154,7 +177,7 @@ A reached character class passes directly to the repetition handler. The local p
 
 The resource guards check nesting, state count, elapsed build time, and first refusal. The checked relation program accepts a shared compiler image. The Match and command entry points compute the guards and derive the arena layout. The worker receives the remaining deadline, and reports retain the caller's settings. See the [checked program](RegexRel/SourceMatch/Trust/GuardProgram.lean), [Match entry point](RegexRel/GuardRelease.lean), and [command entry point](RegexRel/SourceRelation/Checked/GuardRelease.lean).
 
-The target is a Rust RegexRel 0.1.2 debug build on x86-64 Linux, compiled with rustc 1.100.1 and `panic=abort`. The same cap applies separately to each automaton and to search. The reproduction materials record the external source archive, compiler output hashes, and coverage of the 226 supplied reader entries and the expanded checks. See the [pinned Rust source](https://github.com/grigoryfedyukovich/regex_relation_checker/commit/71350b55d632d0b783973564747c9837ac717a00).
+The same cap applies separately to each automaton and to search. The research archive records the external source inputs, the 226 supplied reader entries, and the expanded checks.
 
 At 128 nested groups the grammar can have 516 pending phase frames. The returned syntax tree has a bound of 388. Native stack and allocator behavior remain external assumptions. See the [bounds and counterexample](RegexRel/SourceMatch/NestingParser.lean).
 

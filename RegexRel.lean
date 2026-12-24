@@ -1,5 +1,6 @@
 module
 
+public import RegexRel.SourceRelation.Checked.InvocationIntegrity
 public import RegexRel.SourceMatch.Trust.Match42
 public import RegexRel.SourceMatch.Trust.LiveForward
 public import RegexRel.SourceMatch.Trust.LiveClassBoundary
@@ -648,3 +649,4 @@ public import RegexRel.SourceRelation.Checked.Relation42
 public import RegexRel.SourceRelation.Checked.RelationIntervals
 public import RegexRel.SourceRelation.Checked.Command42
 public import RegexRel.SourceRelation.Checked.CommandResolve
+public import RegexRel.SourceRelation.Checked.Peak

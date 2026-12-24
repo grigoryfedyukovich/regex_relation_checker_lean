@@ -4799,3 +4799,79 @@ run_cmd do
 #check Command42.file_rejected
 #check Command42.invalid_config
 #print axioms Command42.effective_command
+
+/-! Stage 08. Check the data path of the cost function and the journal.
+The observer must not replace its measured search by the semantic model. -/
+set_option maxHeartbeats 52000000 in
+run_cmd do
+  let env ← getEnv
+  check env ``Peak.bound
+    [``Peak.relationBound,``Peak.serviceWorker,``Peak.publicationReserve,
+     ``Peak.searchBound,``Peak.frontReserve,``Peak.frontendBound,``Peak.builderBytes,
+     ``Peak.moveBytes,``Peak.matchReserve,``Peak.matchWorkerBytes,``Peak.matchReportBytes]
+    [``Peak.Live.moments,``Relation42.run,``Match42.run,``Guarded.read,``Guarded.execute]
+  check env ``Peak.Live.moments
+    [``Peak.Live.observe,``Relation42.read,``BlockCommand.build,``Relation42.Time.schedule,
+     ``Relation42.handoff,``Peak.relationParserMoments,``Peak.buildMoments,``Peak.compilerEvents,
+     ``Peak.walkMoments,``Peak.rowMoments,``Peak.stopMoments,``Peak.outputCharge]
+    [``Peak.bound,``Peak.relationBound,``Peak.matchReserve,``Guarded.execute,``Guarded.prepare,
+     ``Guarded.read,``Guarded.parse,``RelationModel.evaluate,``RelationModel.release]
+
+#check Peak.counter_widths
+#check Peak.liveParserCutBytes_le
+#check Peak.buildMoments_le
+#check Peak.checked_scan_covers
+#check Peak.walkMoments_le
+#check Peak.front_covered
+#check Peak.decision_storage
+#check Peak.command_peak_checked
+#check Peak.execution
+#check Peak.complete
+#check Peak.match_complete
+#check Peak.match_success
+#print axioms Peak.complete
+#print axioms Peak.match_success
+#print axioms Peak.command_peak_checked
+
+/-! Stage 09. The independent checker reconstructs the invocation and replays
+the live workers before comparing the observed writes and exit status. -/
+set_option maxHeartbeats 52000000 in
+run_cmd do
+  let env ← getEnv
+  check env ``Record.load
+    [``Fix04.Emission.load, ``Fix04.ProcessPin.load, ``Command42.certify]
+    [``PinDelta.load, ``PinTransport.upgrade]
+  check env ``Record.check
+    [``Record.manifest, ``Record.decode, ``Command42.readArgs, ``Command42.startup,
+     ``Command42.analyze, ``Command42.timedRelation, ``Command42.timedMatch,
+     ``Record.agrees, ``Record.possible, ``Command42.frame, ``Command42.writeBody]
+    [``RelationModel.evaluate, ``RelationModel.release, ``Match42.reference]
+  check env ``Record.checkAt
+    [``Record.check, ``Record.predict, ``Record.agrees]
+    [``RelationModel.evaluate, ``Match42.reference]
+
+#check Record.files_bound
+#check Record.decode_sound
+#check Record.decode_complete
+#check Record.check_iff
+#check Record.sound
+#check Record.unique
+#check Record.unique_inputs
+#check Record.reject_output
+#check Record.reject_digest
+#check Record.reject_clock
+#check Record.checkAt_iff
+#check Record.reject_altered
+#print axioms Record.sound
+#print axioms Record.unique
+#print axioms Record.reject_altered
+#check Release42.empty
+#check Release42.«match»
+#check Release42.overlap
+#check Release42.includes
+#check Release42.equivalent
+#print axioms Release42.empty
+#print axioms Release42.«match»
+#print axioms Release42.overlap
+#print axioms Release42.includes
+#print axioms Release42.equivalent

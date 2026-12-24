@@ -138,31 +138,89 @@ theorem guard_bodies_in_route :
     [75947, 79011, 79298, 78330, 78344, 78789, 76436, 76501].all
       matchRoute.contains = true := by decide +kernel
 
--- Separate kernel declarations bound peak memory during clean builds
--- and replay. Each group is selected from the same closed inventory.
-private theorem checked0 : checkGroup image (routeGroups[0]'(by decide)) = true := by
-  decide +kernel
+-- Kernel reductions are checked in small portions of the original route.
+-- Concatenation restores both the body-presence and the callee checks.
+private theorem checked_append {xs ys : List Nat}
+    (a : checkGroup image xs = true) (b : checkGroup image ys = true) :
+    checkGroup image (xs ++ ys) = true := by
+  simp only [checkGroup, callees, List.all_append, List.flatMap_append, Bool.and_eq_true] at a b ⊢
+  exact ⟨⟨a.1,b.1⟩,a.2,b.2⟩
 
-private theorem checked1 : checkGroup image (routeGroups[1]'(by decide)) = true := by
-  decide +kernel
+private theorem part0_0 : checkGroup image [5910, 6485, 6499, 6509, 6592] = true := by decide +kernel
+private theorem part0_1 : checkGroup image [6609] = true := by decide +kernel
+private theorem part0_2 : checkGroup image [7015, 7030, 14671, 14879, 14890, 14909, 15145] = true := by decide +kernel
+private theorem part0_3 : checkGroup image [15156, 15354, 15365] = true := by decide +kernel
 
-private theorem checked2 : checkGroup image (routeGroups[2]'(by decide)) = true := by
-  decide +kernel
+private theorem checked0 : checkGroup image (routeGroups[0]'(by decide)) = true :=
+  (checked_append part0_0 (checked_append part0_1 (checked_append part0_2 part0_3)))
 
-private theorem checked3 : checkGroup image (routeGroups[3]'(by decide)) = true := by
-  decide +kernel
+private theorem part1_0 : checkGroup image [15872, 16017] = true := by decide +kernel
+private theorem part1_1 : checkGroup image [16448, 27974, 27985, 28317, 28851, 29140, 29194, 29407, 29421, 29484] = true := by decide +kernel
+private theorem part1_2 : checkGroup image [29550, 29690, 29704, 29716] = true := by decide +kernel
 
-private theorem checked4 : checkGroup image (routeGroups[4]'(by decide)) = true := by
-  decide +kernel
+private theorem checked1 : checkGroup image (routeGroups[1]'(by decide)) = true :=
+  (checked_append part1_0 (checked_append part1_1 part1_2))
 
-private theorem checked5 : checkGroup image (routeGroups[5]'(by decide)) = true := by
-  decide +kernel
+private theorem part2_0 : checkGroup image [29807, 29880, 29951, 30018] = true := by decide +kernel
+private theorem part2_1 : checkGroup image [30035] = true := by decide +kernel
+private theorem part2_2 : checkGroup image [30293] = true := by decide +kernel
+private theorem part2_3 : checkGroup image [30460, 30663] = true := by decide +kernel
+private theorem part2_4 : checkGroup image [30701, 30736, 30805, 32513, 32523, 33053, 33110, 33210] = true := by decide +kernel
 
-private theorem checked6 : checkGroup image (routeGroups[6]'(by decide)) = true := by
-  decide +kernel
+private theorem checked2 : checkGroup image (routeGroups[2]'(by decide)) = true :=
+  (checked_append part2_0 (checked_append part2_1 (checked_append part2_2 (checked_append part2_3 part2_4))))
 
-private theorem checked7 : checkGroup image (routeGroups[7]'(by decide)) = true := by
-  decide +kernel
+private theorem part3_0 : checkGroup image [51103, 51253, 51490, 51507] = true := by decide +kernel
+private theorem part3_1 : checkGroup image [51675, 51730, 51832] = true := by decide +kernel
+private theorem part3_2 : checkGroup image [51939, 52158] = true := by decide +kernel
+private theorem part3_3 : checkGroup image [52178, 52208, 52233, 52286] = true := by decide +kernel
+private theorem part3_4 : checkGroup image [52317] = true := by decide +kernel
+private theorem part3_5 : checkGroup image [52661] = true := by decide +kernel
+private theorem part3_6 : checkGroup image [52975, 53573] = true := by decide +kernel
+
+private theorem checked3 : checkGroup image (routeGroups[3]'(by decide)) = true :=
+  (checked_append part3_0 (checked_append part3_1 (checked_append part3_2 (checked_append part3_3 (checked_append part3_4 (checked_append part3_5 part3_6))))))
+
+private theorem part4_0 : checkGroup image [53596, 53612, 53628, 53651] = true := by decide +kernel
+private theorem part4_1 : checkGroup image [53732, 53936, 53957] = true := by decide +kernel
+private theorem part4_2 : checkGroup image [53984, 54020, 54060, 54090] = true := by decide +kernel
+private theorem part4_3 : checkGroup image [54102] = true := by decide +kernel
+private theorem part4_4 : checkGroup image [54401, 54411, 54647] = true := by decide +kernel
+private theorem part4_5 : checkGroup image [54657] = true := by decide +kernel
+
+private theorem checked4 : checkGroup image (routeGroups[4]'(by decide)) = true :=
+  (checked_append part4_0 (checked_append part4_1 (checked_append part4_2 (checked_append part4_3 (checked_append part4_4 part4_5)))))
+
+private theorem part5_0 : checkGroup image [55151] = true := by decide +kernel
+private theorem part5_1 : checkGroup image [55812, 55859, 55894, 56047] = true := by decide +kernel
+private theorem part5_2 : checkGroup image [56067] = true := by decide +kernel
+private theorem part5_3 : checkGroup image [56131] = true := by decide +kernel
+private theorem part5_4 : checkGroup image [56668] = true := by decide +kernel
+private theorem part5_5 : checkGroup image [56705] = true := by decide +kernel
+private theorem part5_6 : checkGroup image [57145, 57159, 57271] = true := by decide +kernel
+private theorem part5_7 : checkGroup image [57282] = true := by decide +kernel
+private theorem part5_8 : checkGroup image [57855] = true := by decide +kernel
+private theorem part5_9 : checkGroup image [58128, 58163, 58181] = true := by decide +kernel
+
+private theorem checked5 : checkGroup image (routeGroups[5]'(by decide)) = true :=
+  (checked_append part5_0 (checked_append part5_1 (checked_append part5_2 (checked_append part5_3 (checked_append part5_4 (checked_append part5_5 (checked_append part5_6 (checked_append part5_7 (checked_append part5_8 part5_9)))))))))
+
+private theorem part6_0 : checkGroup image [58374, 64098, 64521, 65289] = true := by decide +kernel
+private theorem part6_1 : checkGroup image [65743] = true := by decide +kernel
+private theorem part6_2 : checkGroup image [75947] = true := by decide +kernel
+private theorem part6_3 : checkGroup image [76436, 76501] = true := by decide +kernel
+private theorem part6_4 : checkGroup image [76630] = true := by decide +kernel
+private theorem part6_5 : checkGroup image [78099, 78330] = true := by decide +kernel
+private theorem part6_6 : checkGroup image [78344] = true := by decide +kernel
+private theorem part6_7 : checkGroup image [78758, 78776, 78789, 79011] = true := by decide +kernel
+
+private theorem checked6 : checkGroup image (routeGroups[6]'(by decide)) = true :=
+  (checked_append part6_0 (checked_append part6_1 (checked_append part6_2 (checked_append part6_3 (checked_append part6_4 (checked_append part6_5 (checked_append part6_6 part6_7)))))))
+
+private theorem part7_0 : checkGroup image [79298, 79556] = true := by decide +kernel
+
+private theorem checked7 : checkGroup image (routeGroups[7]'(by decide)) = true :=
+  part7_0
 
 theorem check_groups : routeGroups.all (checkGroup image) = true := by
   simp only [routeGroups, List.all_cons, List.all_nil, Bool.and_eq_true, and_true]

@@ -4321,10 +4321,84 @@ def slot (d : Row) : Option Nat :=
 
 def UnitId.check (u : UnitId) : Bool := paired (Entry.check u) 0 u.bodies u.entries
 
+/-- A certificate for a concatenation follows from certificates for its two
+parts, since block numbering restarts at zero inside each body. -/
+private theorem combine {u : UnitId} {left right : List Body} {a b : List Entry}
+    (l : paired (Entry.check u) 0 left a = true)
+    (r : paired (Entry.check u) 0 right b = true) :
+    paired (Entry.check u) 0 (left ++ right) (a ++ b) = true := by
+  have shift : ∀ (xs : List Body) (ys : List Entry) (i j : Nat),
+      paired (Entry.check u) i xs ys = paired (Entry.check u) j xs ys := by
+    intro xs
+    induction xs with
+    | nil => intro ys i j; cases ys <;> rfl
+    | cons x xs ih =>
+      intro ys i j
+      cases ys with
+      | nil => rfl
+      | cons y ys =>
+        simp only [paired]
+        rw [ih ys (i+1) (j+1)]
+        rfl
+  induction left generalizing a with
+  | nil => cases a with
+    | nil => exact r
+    | cons => contradiction
+  | cons x xs ih =>
+    cases a with
+    | nil => contradiction
+    | cons y ys =>
+      simp only [paired, Bool.and_eq_true] at l
+      simp only [List.cons_append, paired, Bool.and_eq_true]
+      refine ⟨l.1, ?_⟩
+      rw [shift _ _ _ 0]
+      exact ih (by rw [shift _ _ _ 1]; exact l.2)
+
+private def slice (u : UnitId) (i n : Nat) : Bool :=
+  paired (Entry.check u) 0 ((u.bodies.drop i).take n) ((u.entries.drop i).take n)
+
+private theorem join {u : UnitId} {i m n : Nat}
+    (l : slice u i m = true) (r : slice u (i + m) n = true) :
+    slice u i (m + n) = true := by
+  unfold slice at *
+  simp only [← List.drop_drop] at r
+  have h := combine l r
+  rw [List.take_add, List.take_add]
+  exact h
+
+private theorem pinRange0 : slice .pin 0 30 = true := by decide +kernel
+private theorem pinRange30 : slice .pin 30 22 = true := by decide +kernel
+private theorem pinRange52 : slice .pin 52 20 = true := by decide +kernel
+private theorem pinRange72 : slice .pin 72 17 = true := by decide +kernel
+private theorem pinRange89 : slice .pin 89 4 = true := by decide +kernel
+private theorem pinRange93 : slice .pin 93 14 = true := by decide +kernel
+private theorem pinRange107 : slice .pin 107 18 = true := by decide +kernel
+private theorem pinRange125 : slice .pin 125 14 = true := by decide +kernel
+private theorem pinRange139 : slice .pin 139 7 = true := by decide +kernel
+private theorem pinRange146 : slice .pin 146 6 = true := by decide +kernel
+private theorem pinRange152 : slice .pin 152 8 = true := by decide +kernel
+private theorem pinRange160 : slice .pin 160 35 = true := by decide +kernel
+private theorem pinRange195 : slice .pin 195 7 = true := by decide +kernel
+private theorem pinRange202 : slice .pin 202 12 = true := by decide +kernel
+private theorem pinRange214 : slice .pin 214 14 = true := by decide +kernel
+private theorem pinRange228 : slice .pin 228 26 = true := by decide +kernel
+private theorem pinRange254 : slice .pin 254 7 = true := by decide +kernel
+private theorem pinRange261 : slice .pin 261 20 = true := by decide +kernel
+private theorem cliRange0 : slice .cli 0 14 = true := by decide +kernel
+private theorem cliRange14 : slice .cli 14 7 = true := by decide +kernel
+
 set_option maxHeartbeats 5000000 in
 theorem certificate : ∀ u : UnitId, u.check = true := by
   intro u
-  cases u <;> decide +kernel
+  cases u with
+  | pin =>
+    have h : slice .pin 0 281 = true :=
+      (join (n := 135) (join (n := 57) (join (n := 37) (join (n := 22) pinRange0 pinRange30) (join (n := 17) pinRange52 pinRange72)) (join (n := 39) (join (n := 14) pinRange89 pinRange93) (join (n := 21) pinRange107 (join (n := 7) pinRange125 pinRange139)))) (join (n := 79) (join (n := 42) (join (n := 8) pinRange146 pinRange152) (join (n := 7) pinRange160 pinRange195)) (join (n := 53) (join (n := 14) pinRange202 pinRange214) (join (n := 27) pinRange228 (join (n := 20) pinRange254 pinRange261)))))
+    exact h
+  | cli =>
+    have h : slice .cli 0 21 = true :=
+      (join (n := 7) cliRange0 cliRange14)
+    exact h
 
 /- All first-party sites occur exactly once in body and block order. -/
 set_option maxHeartbeats 3000000 in
