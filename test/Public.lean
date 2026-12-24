@@ -4710,3 +4710,41 @@ run_cmd do
 #check Match42.complete
 #print axioms Reach.reach_closed
 #print axioms Match42.complete
+
+/-! Stage 06. Keep the executable tied to the selected caller, reached
+parser, guarded construction, observed queue and byte-level validation.
+Replay the specification only in proofs. -/
+set_option maxHeartbeats 48000000 in
+run_cmd do
+  let env ← getEnv
+  check env ``Relation42.certify
+    [``NestedCommand.load,``CommandTrace.load,``Relation42.extendFrame,``Relation42.extendCommand,
+     ``TextPreparation.load,``ByteWitness.decode,``NestingScan.decode,``SizeCheck.decode,``BuildGuard.decode] []
+  check env ``Relation42.run
+    [``TextEntry.select,``Relation42.read,``Relation42.parseOperand,``Live.enter,
+     ``GuardProgram.sizes,``BlockCommand.build,``BuildGuard.Program.remaining,
+     ``BuildGuard.Program.report,``TextEntry.resume,``Relation42.Time.schedule,
+     ``Relation42.recordRun,``RelationEvidence.next,``TextEntry.report,``AnalysisSearch.finish,
+     ``ByteWitness.fetch,``ByteWitness.run,``ByteWitness.validate]
+    [``Guarded.prepare,``Guarded.read,``Guarded.execute,``NestedMatch.entry,``SiteMatch.reference,
+     ``SourceRelation.Resource.preflight,``SourceRelation.Resource.prepareCheck,
+     ``RelationModel.evaluate,``RelationModel.release,``AnalysisSearch.observe,``RelationEvidence.emit]
+
+#check Relation42.certify_complete
+#check Relation42.legacy_loaders
+#check Relation42.parser_returned
+#check Relation42.operand_class_once
+#check Relation42.read_exact
+#check Relation42.right_retains_left
+#check Relation42.intervals_le_plan
+#check Relation42.counter_product_lt
+#check Relation42.preflight_of_scope
+#check Relation42.prepare_exact
+#check Relation42.Time.schedule_complete
+#check Relation42.handoff_exact
+#check Relation42.canonical_of_certified
+#check Relation42.common
+#check Relation42.complete
+#check Relation42.identical
+#print axioms Relation42.common
+#print axioms Relation42.complete

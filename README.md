@@ -124,6 +124,12 @@ The older `JournalMatch` and `OnlinePair` interfaces use a preflight check. The 
 
 Full correspondence with the Rust implementation remains open.
 
+## Common results for the library and command line
+
+`Relation42.common` proves that the library and command-line callers return the same typed result for Empty, Overlap, Includes, and Equivalent. It covers the canonical ASCII forward Automata route with a certificate for the pinned compiler output, valid builder memory, and valid clock readings. See the [common result theorem](RegexRel/SourceRelation/Checked/Relation42.lean).
+
+The result gives either the first diagnostic or construction refusal in the checked order, or a report with measured fields. The proof identifies where search first stops and characterizes any returned witness as the least one in Unicode scalar shortlex order. Process output and exit status require a separate publication result.
+
 ## Forward Match from pattern to report
 
 Given a canonical request, a certificate for the pinned compiler output, and valid clock readings, `Match42.complete` proves that execution either stops at the first denied allocation with its paid prefix and live owners, or pays every request and returns a result. It derives `Public.Domain` when the worker runs. The journal tracks logical allocations. See the [forward Match theorem](RegexRel/SourceMatch/Trust/Match42.lean).

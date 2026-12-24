@@ -644,3 +644,5 @@ public import RegexRel.SourceRelation.Checked.NestedCommand
 public import RegexRel.SourceRelation.Checked.NestedOperands
 public import RegexRel.SourceRelation.Checked.NestedPlanning
 public import RegexRel.SourceRelation.Checked.NestedPublication
+public import RegexRel.SourceRelation.Checked.Relation42
+public import RegexRel.SourceRelation.Checked.RelationIntervals
