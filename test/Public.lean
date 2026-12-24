@@ -4748,3 +4748,54 @@ run_cmd do
 #check Relation42.identical
 #print axioms Relation42.common
 #print axioms Relation42.complete
+
+/-! Stage 07. The executable must use the live workers, checked configuration
+route, decoded renderers and receipt interpreter. Exclude the previous CLI
+rewrite, pin substitution, free planning services and reference decisions. -/
+set_option maxHeartbeats 52000000 in
+run_cmd do
+  let env ← getEnv
+  check env ``Command42.certify
+    [``Relation42.certify,``Command42.extend,``StartupRoute.decode,``RenderContinuation.decode,
+     ``ClockSites.fixed,``Command42.cliBoundary,``Command42.libraryBoundary]
+    [``PinDelta.load,``PinTransport.upgrade,``GuardedProcess.load]
+  check env ``Command42.run
+    [``Command42.runAt,``Command42.readArgs,``Entry.native,``Command42.Expansion.probe,
+     ``Command42.Argv.pathToProbe,``Command42.Argv.rewrite,``Command42.recognize,
+     ``Command42.executableStartup,``StartupRoute.startup,``Command42.interrupted,
+     ``Command42.analyze,``Command42.timedRelation,``Relation42.prepare,``Relation42.handoff,
+     ``Relation42.Time.schedule,``Command42.timedMatch,``Command42.measureMatch,
+     ``Match42.front,``Command42.matchAfter,``Command42.runFrame,``Command42.renderBody,
+     ``Command42.runText,``Command42.reportJSON,``RenderContinuation.execute,
+     ``JsonOut.edit,``Delivery.select,``Delivery.exit,``Command42.deliver,``Delivery.commit]
+    [``Entry.original,``SourceMatch.Argv.rewrite,``SourceMatch.Argv.pathToProbe,``PinDelta.edit,
+     ``PinTransport.replay,``GuardedProcess.run,``CanonicalProcess.run,``RelationModel.evaluate,
+     ``RelationModel.release,``Match42.reference,``Guarded.execute,``Guarded.prepare,
+     ``Command42.render,``Command42.frame,``Command42.jsonDraft,``Command42.textOutput]
+
+#check Command42.capture
+#check Command42.spell_recognized
+#check Command42.rewrite_stops
+#check Command42.spell_no_probe
+#check Command42.startup_ok_iff
+#check Command42.launch_config
+#check Command42.render_empty_timing_marker
+#check Command42.text_call_witness
+#check Command42.json_number_edits
+#check Command42.json_draft_schema
+#check Command42.measuredMatch_worker
+#check Command42.timedRelation_complete
+#check Command42.header_stops
+#check Command42.deliver_process
+#check Command42.relation_at
+#check Command42.match_at
+#check Command42.complete
+#check Command42.match_cases
+#check Command42.match_complete
+#print axioms Command42.complete
+#print axioms Command42.match_cases
+#print axioms Command42.match_complete
+#check Command42.effective_command
+#check Command42.file_rejected
+#check Command42.invalid_config
+#print axioms Command42.effective_command

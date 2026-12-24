@@ -124,11 +124,17 @@ The older `JournalMatch` and `OnlinePair` interfaces use a preflight check. The 
 
 Full correspondence with the Rust implementation remains open.
 
+## Command execution, output, and exit status
+
+The command theorems connect canonical Unix invocations of Match, Empty, Overlap, Includes, and Equivalent to their typed results, measured text or JSON, exact bytes accepted on each stream, and process status. They use a certificate for the pinned compiler output and the stated command scope, memory, and clock assumptions. See the [command theorems](RegexRel/SourceRelation/Checked/Command42.lean).
+
+The proofs cover startup errors, configuration headers, and write receipts. An answer counts as delivered only after the required writes complete. The observed status can include a CI exit or a write interruption. The storage bounds concern logical allocations, and a bound on physical peak memory remains open.
+
 ## Common results for the library and command line
 
 `Relation42.common` proves that the library and command-line callers return the same typed result for Empty, Overlap, Includes, and Equivalent. It covers the canonical ASCII forward Automata route with a certificate for the pinned compiler output, valid builder memory, and valid clock readings. See the [common result theorem](RegexRel/SourceRelation/Checked/Relation42.lean).
 
-The result gives either the first diagnostic or construction refusal in the checked order, or a report with measured fields. The proof identifies where search first stops and characterizes any returned witness as the least one in Unicode scalar shortlex order. Process output and exit status require a separate publication result.
+The result gives either the first diagnostic or construction refusal in the checked order, or a report with measured fields. The proof identifies where search first stops and characterizes any returned witness as the least one in Unicode scalar shortlex order. The command theorems above connect this typed outcome to publication.
 
 ## Forward Match from pattern to report
 
@@ -152,7 +158,7 @@ The target is a Rust RegexRel 0.1.2 debug build on x86-64 Linux, compiled with r
 
 At 128 nested groups the grammar can have 516 pending phase frames. The returned syntax tree has a bound of 388. Native stack and allocator behavior remain external assumptions. See the [bounds and counterexample](RegexRel/SourceMatch/NestingParser.lean).
 
-The [guarded theorem statements](RegexRel/Fix04Release.lean) and the reference results use their respective image assumptions. Full relation service correspondence and end-to-end publication remain open.
+The [guarded theorem statements](RegexRel/Fix04Release.lean) and the reference results use their respective image assumptions. Full correspondence for additional command routes remains open.
 
 ## License
 
