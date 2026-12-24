@@ -672,7 +672,7 @@ private theorem match_parsed (c : Live.Certificate files) {cfg : NativeConfig} {
     (parsed : Guarded.parse cfg text = .ok tree) :
     c.guards.scan.run text = .ok () ∧ Parse.run cfg text = .ok tree := by
   have h := (c.guards.parse_eq cfg text).trans parsed
-  unfold GuardProgram.parse at h
+  rw [GuardProgram.parse_split] at h
   cases s : c.guards.scan.run text with
   | error cause => simp [s] at h
   | ok u => cases u; exact ⟨rfl, by simpa only [s] using h⟩

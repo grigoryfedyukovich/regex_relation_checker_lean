@@ -96,12 +96,15 @@ def extend (r : Relation42.Certificate pin) : Option (Certificate pin) := do
   else none
 
 def certify (pin : Canonical.Capture) : Option (Certificate pin) :=
-  (Relation42.certify pin).bind extend
+  GuardAdmission10.enter Fix04.PublicPin.pinBodies fun _ =>
+    (Relation42.certify pin).bind extend
 
 theorem certify_iff {c : Certificate pin} :
     certify pin = some c ↔
-    ∃ r, Relation42.certify pin = some r ∧ extend r = some c :=
-  Option.bind_eq_some_iff
+    ∃ r, Relation42.certify pin = some r ∧ extend r = some c := by
+  unfold certify GuardAdmission10.enter
+  rw [dite_eq_left c.matcher.live.guards.build.semantic]
+  exact Option.bind_eq_some_iff
 
 theorem capture (c : Certificate pin) :
     Fix04.ProcessPin.load pin.files = some pin.lookup ∧

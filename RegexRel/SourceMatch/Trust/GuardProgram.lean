@@ -29,12 +29,16 @@ namespace GuardProgram
 variable {rows : List String} (p : GuardProgram rows)
 
 def parse (cfg : NativeConfig) (text : String) : Except FrontendError Parsed :=
-  match p.scan.run text with
-  | .error e => .error e
-  | .ok () => Parse.run cfg text
+  p.scan.parse cfg text
 
 theorem parse_eq (cfg : NativeConfig) (text : String) : p.parse cfg text = Guarded.parse cfg text := by
-  exact (p.scan.parse_eq cfg text).symm
+  exact p.scan.parse_exact cfg text
+
+theorem parse_split (cfg : NativeConfig) (text : String) :
+    p.parse cfg text = match p.scan.run text with
+      | .error e => .error e
+      | .ok () => Parse.run cfg text :=
+  (p.parse_eq cfg text).trans (p.scan.parse_eq cfg text)
 
 def read (cfg : NativeConfig) : Request → Except Issue QueryInput
   | .empty t => match p.parse cfg t with

@@ -1,6 +1,8 @@
 module
 
 public import RegexRel.SourceRelation.Checked.Command42
+public import RegexRel.SourceMatch.Trust.GuardRefinement10
+public import RegexRel.SourceMatch.Trust.OnlineCursorRepeat
 public import RegexRel.SourceRelation.Checked.Peak
 
 /-! The five canonical commands use one checked Fix 04 capture. The returned
@@ -24,6 +26,32 @@ set_option maxHeartbeats 4000000
 variable {pin : Canonical.Capture} {cfg : NativeConfig} {host : Host} {m : Memory}
   {rule : MatchCLI.Rule} {json stats : Bool}
 
+/-- The match and relation projections use the same checked library
+image as the command capture. No separate guard image is supplied. -/
+theorem guard_image (c : Certificate pin) :
+    ∃ g : GuardProgram (Artifact.rows pin.mir), GuardRefinement10.Verified g := by
+  rw [← SidedFrames.common_image (pin := pin) c.matcher.live.parser.frame]
+  exact ⟨c.matcher.live.guards, GuardRefinement10.verified _⟩
+
+/-- A completed braced count in the online parser returns the value
+of the admitted repeat subgraph, projecting the cursor to UTF-8 bytes. -/
+theorem repeat_close (c : Certificate pin) {mir : String} (im : CursorRoute.Image mir)
+    (p : RegexSourceLanguage.Policy) (s : ClassRoute.Ready)
+    (i j lo : Nat) (hi : Option Nat) (e : RustParserStream.Entry)
+    (fits : s.state.input.utf8ByteSize ≤ MatchRelG3CliEndpoint.wordMax)
+    (read : RustParserStream.peek s.state.input j = some e) (closing : e.character = '}') :
+    RepeatCursor10.execute c.matcher.live.guards.build.bounds.graph p
+        (RustParserStream.currentOffset s.state.input i) e.offset lo hi =
+      some ((OnlineCursorRepeat.close im p s i j lo hi).map (RepeatCursor10.toByte s.state.input)) := by
+  rw [OnlineCursorRepeat.close_exact]
+  exact (GuardRefinement10.verified c.matcher.live.guards).nativeBounds p s.state.input i j lo hi e fits read closing
+
+theorem reject_bad_guards (pin : Canonical.Capture)
+    (bad : GuardAdmission10.admit Fix04.PublicPin.pinBodies = false) :
+    Command42.certify pin = none := by
+  unfold Command42.certify
+  exact GuardAdmission10.reject _ _ bad
+
 /-- The read equality ties the state counts and the live trace to the request
 whose answer was returned. -/
 def RelationStorage (c : Certificate pin) (m : Memory) (host : Host) (cfg : NativeConfig)
@@ -46,6 +74,7 @@ structure RelationRun (c : Certificate pin) (m : Memory) (host : Host) (cfg : Na
   measured : Command42.MeasuredRelation c.relation cfg x host.clock out span
   presented : Presented host cfg mode r (.relation out) (Command42.relationDraft cfg x host.clock span out)
   storage : RelationStorage c m host cfg x out
+  guards : GuardRefinement10.Verified c.relation.frontend.live.guards
 
 private theorem relation (c : Certificate pin) {x : RelationModel.Request}
     (scope : CommandScope cfg (ordinary rule json stats) (.relation x))
@@ -55,7 +84,7 @@ private theorem relation (c : Certificate pin) {x : RelationModel.Request}
     Command42.complete c scope ascii mem clock
   have canonical : Scope.Canonical cfg (Guarded.texts x) := by
     cases x <;> exact scope.canonical
-  refine ⟨r,out,span,ran,cmd,lib,correct,measured,presented,?_⟩
+  refine ⟨r,out,span,ran,cmd,lib,correct,measured,presented,?_,GuardRefinement10.verified _⟩
   intro q read admitted
   obtain ⟨obs,_,_,query,_,_,_,calls⟩ := Peak.execution c.relation canonical ascii mem clock read admitted
   have outcome := Option.some.inj ((calls .command).1.symm.trans cmd)
@@ -114,6 +143,7 @@ structure MatchRun (c : Certificate pin) (m : Memory) (host : Host) (cfg : Nativ
   measured : Command42.MeasuredMatch c.matcher cfg text input host.matchHost time reply draft
   presented : Presented host cfg mode r (.matchText reply) draft
   storage : MatchStorage c host cfg text input time
+  guards : GuardRefinement10.Verified c.matcher.live.guards
 
 structure MatchDenied (c : Certificate pin) (m : Memory) (host : Host) (cfg : NativeConfig)
     (mode : Mode) (text input : String) (time : Public.Time)
@@ -126,6 +156,7 @@ structure MatchDenied (c : Certificate pin) (m : Memory) (host : Host) (cfg : Na
   owners : Match42.LiveOwners c.matcher.live host.limits host.bytes cfg text paid cut
   inventory : Match42.AtCut (Match42.policy cfg host.bytes) text paid cut
   storage : MatchStorage c host cfg text input time
+  guards : GuardRefinement10.Verified c.matcher.live.guards
   unfunded : ∀ {tree : Parsed} {count : Nat}, Guarded.parse cfg text = .ok tree →
     Size.required tree.expr cfg.cap.toNat = .ok count → ¬ UniformMatchMemory host
 
@@ -150,7 +181,7 @@ theorem «match» (c : Certificate pin) (m : Memory)
     exact (Peak.match_complete c.matcher.live host.limits host.bytes scope.canonical valid parsed sized).symm
   rcases Command42.match_cases c m scope clock with ⟨paid,cut,ran,worker,first,owners,inventory⟩ |
     ⟨r,reply,draft,ran,worker,correct,measured,presented⟩
-  · refine .inl ⟨paid,cut,ran,worker,first,owners,inventory,storage,?_⟩
+  · refine .inl ⟨paid,cut,ran,worker,first,owners,inventory,storage,GuardRefinement10.verified _,?_⟩
     intro tree count parsed sized funded
     have room : Peak.matchReserve (text.utf8ByteSize + input.utf8ByteSize) count cfg.cap.toNat ≤ host.bytes :=
       ((le_max_right _ _).trans (Nat.le_add_left _ _)).trans
@@ -163,7 +194,7 @@ theorem «match» (c : Certificate pin) (m : Memory)
     have denied := first.2.2
     rw [funded.1] at denied
     exact Bool.noConfusion ((granted cut visited).symm.trans denied)
-  · exact .inr ⟨r,reply,draft,ran,worker,correct,measured,presented,storage⟩
+  · exact .inr ⟨r,reply,draft,ran,worker,correct,measured,presented,storage,GuardRefinement10.verified _⟩
 
 theorem match_funded (c : Certificate pin) (m : Memory)
     (scope : CommandScope cfg (ordinary rule json stats) (.matchText text input))

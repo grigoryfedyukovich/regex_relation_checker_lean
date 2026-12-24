@@ -127,6 +127,12 @@ The older `JournalMatch` and `OnlinePair` interfaces use a preflight check. The 
 
 Full correspondence with the Rust implementation remains open.
 
+## Compiler guard correspondence
+
+The proofs decode the compiler instructions for automaton sizing, nesting, remaining time, and repetition bounds. For all inputs to the covered blocks, the decoded operations agree with the Lean guard models. Each command theorem returns this evidence. The decoder checks the instructions independently of the pins, so regenerated pins still have to pass the semantic checks. See the [guard refinement proofs](RegexRel/SourceMatch/Trust/GuardRefinement10.lean).
+
+The caller model supplies the inputs to those blocks, including the parsed bounds for repetition and measured elapsed time for the budget check. Complete reachable-call coverage applies to forward Match. For the four relation commands, the inventory records direct external operation signatures in the selected workers and wrappers.
+
 ## Command theorems and invocation records
 
 The five command theorems cover `empty`, `match`, `overlap`, `includes`, and `equivalent` on the canonical forward Automata route. Relation requests use ASCII. The theorems connect the decision to measured output and accepted writes. Match also identifies the first denied allocation, its paid prefix, and the live objects at that point. See the [five command theorems](RegexRel/SourceRelation/Checked/Release42.lean).

@@ -77,4 +77,15 @@ theorem reject_altered (ok : check f r = some v) (changed : r' ≠ r) :
       exact ext _ _ when_
     exact (changed (unique_inputs other ok args clock receipt).1).elim
 
+/-- Recomputing hashes cannot repair a failed semantic check. Every
+successful path through the record loader produces a guard certificate. -/
+theorem reject_bad_guards (bad : Trust.GuardAdmission10.admit Fix04.PublicPin.pinBodies = false)
+    (sources : ProcessPin.Files) (library command supplementary : ByteArray)
+    (libLayout cliLayout : String) :
+    load sources library command supplementary libLayout cliLayout = none := by
+  cases load sources library command supplementary libLayout cliLayout with
+  | none => rfl
+  | some files =>
+    exact (Trust.GuardRefinement10.impossible files.cert.relation.frontend.live.guards bad).elim
+
 end RegexRel.SourceRelation.Checked.Record

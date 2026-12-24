@@ -54,7 +54,8 @@ theorem parse_operand_exact (c : Live.Certificate files) (cfg : NativeConfig)
     ∃ out, parseOperand c cfg left text = some out ∧ out.parsed = Guarded.parse cfg text ∧
       out.journal.retainedLeft = left := by
   rw [← c.guards.parse_eq cfg text]
-  unfold parseOperand GuardProgram.parse
+  rw [GuardProgram.parse_split]
+  unfold parseOperand
   cases scan : c.guards.scan.run text with
   | error e => exact ⟨_,rfl,rfl,rfl⟩
   | ok u =>

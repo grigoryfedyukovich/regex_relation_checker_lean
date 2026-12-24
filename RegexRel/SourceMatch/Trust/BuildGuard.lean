@@ -2,6 +2,8 @@ module
 
 public import RegexRel.SourceMatch.Refusal
 public import RegexRel.SourceMatch.Trust.GuardMir
+public import RegexRel.SourceMatch.Trust.BudgetMir10
+public import RegexRel.SourceMatch.Trust.GuardAdmission10
 
 /-! Admission of the three actual analyzer paths and their shared report
 helpers. In the binary analyzer the two parse branches precede both size
@@ -31,32 +33,44 @@ def readCodes (rows : List String) : Option (String × String × String) := do
           ← code "        _10 = (const \"" "\", move _13);")
 
 structure Program (rows : List String) : Type where
+  semantic : GuardAdmission10.admit Fix04.PublicPin.pinBodies = true
+  budget : BudgetMir10.Image rows
+  bounds : RepeatGuard10.Program rows
   ids : String × String × String
   image : GuardMir.check rows starts = true
   codes : readCodes rows = some ids
   codes_eq : ids = ("RR_BUILD_STATE_LIMIT", "RR_BUILD_DEPTH_LIMIT", "RR_BUILD_TIMEOUT")
 
 def decode (rows : List String) : Option (Program rows) :=
+  GuardAdmission10.enter Fix04.PublicPin.pinBodies fun semantic =>
   if image : GuardMir.check rows starts = true then
     match read : readCodes rows with
     | none => none
     | some ids =>
       if eq : ids = ("RR_BUILD_STATE_LIMIT", "RR_BUILD_DEPTH_LIMIT", "RR_BUILD_TIMEOUT")
-      then some ⟨ids, image, read, eq⟩ else none
+      then do
+        let budget ← BudgetMir10.load rows
+        let bounds ← RepeatGuard10.decode rows
+        return ⟨semantic,budget,bounds,ids,image,read,eq⟩
+      else none
   else none
+
+theorem decode_rejected (rows : List String)
+    (bad : GuardAdmission10.admit Fix04.PublicPin.pinBodies = false) : decode rows = none := by
+  unfold decode
+  exact GuardAdmission10.reject _ _ bad
 
 /-- The as_millis return is supplied as a whole-millisecond count. Model
 the complete normal return through the try_from/unwrap_or, compare, clone
 and checked subtraction instructions. -/
-def Program.remaining {rows : List String} (_ : Program rows) (cfg : NativeConfig) (ms : Nat) :
+def Program.remaining {rows : List String} (p : Program rows) (cfg : NativeConfig) (ms : Nat) :
     Option NativeConfig :=
-  let used := Guarded.usedMillis ms
-  if used.toNat ≥ cfg.deadline.toNat then none
-  else some {cfg with deadline := cfg.deadline - used}
+  (BudgetMir10.exec p.budget.graph cfg ms).join
 
 theorem Program.remaining_eq {rows : List String} (p : Program rows) (cfg : NativeConfig) (ms : Nat) :
     p.remaining cfg ms = Guarded.remaining cfg ms := by
-  simp [Program.remaining, Guarded.remaining, UInt64.le_iff_toNat_le]
+  rw [Program.remaining, p.budget.correct]
+  rfl
 
 theorem Program.remaining_exact {rows : List String} (p : Program rows) (cfg : NativeConfig) (ms : Nat) :
     p.remaining cfg ms = if cfg.deadline.toNat ≤ ms then none

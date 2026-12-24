@@ -4580,9 +4580,11 @@ set_option maxHeartbeats 34000000 in
 run_cmd do
   let env ← getEnv
   check env ``GuardProgram.answer
-    [``GuardProgram.execute,``NestingScan.Program.run,``SizeCheck.Program.run,``BuildGuard.Program.remaining,
+    [``GuardProgram.execute,``NestingScan.Program.parse,``NestingScan.Program.parseData,``NestRun10.run,
+     ``NestEntry10.run,``SizeCheck.Program.run,``SizeRun10.count,``BuildGuard.Program.remaining,``BudgetMir10.exec,
      ``BuildGuard.Program.report,``RegexAbsenceCertificate.prepare,``RelationModel.evaluate]
-    [``Guarded.execute,``Guarded.prepare,``RelationModel.release]
+    [``Guarded.execute,``Guarded.prepare,``RelationModel.release,
+     ``Nesting.scan,``RegexRel.SourceMatch.Size.required,``Guarded.remaining]
   check env ``Guarded.answer
     [``Guarded.parse,``Guarded.prepare,``Nesting.scan,``RegexRel.SourceMatch.Size.required,
      ``Guarded.remaining,``Guarded.reportOf,``RelationModel.evaluate]
@@ -4839,7 +4841,10 @@ set_option maxHeartbeats 52000000 in
 run_cmd do
   let env ← getEnv
   check env ``Record.load
-    [``Fix04.Emission.load, ``Fix04.ProcessPin.load, ``Command42.certify]
+    [``Fix04.Emission.load, ``Fix04.ProcessPin.load, ``Command42.certify,
+     ``GuardAdmission10.enter, ``GuardAdmission10.checks, ``SizeMir10.decodeBodies,
+     ``NestingScan.decodeBodies, ``BudgetMir10.readGraph, ``RepeatGuard10.readGraph,
+     ``BuildGuard.decode, ``SizeCheck.decode, ``NestingScan.decode, ``RepeatGuard10.decode]
     [``PinDelta.load, ``PinTransport.upgrade]
   check env ``Record.check
     [``Record.manifest, ``Record.decode, ``Command42.readArgs, ``Command42.startup,
@@ -4875,3 +4880,14 @@ run_cmd do
 #print axioms Release42.overlap
 #print axioms Release42.includes
 #print axioms Release42.equivalent
+
+-- Stage 10. The public result exposes all four guard refinements.
+#check RegexRel.Release42.RelationRun.guards
+#check RegexRel.Release42.MatchRun.guards
+#check RegexRel.Release42.MatchDenied.guards
+#print axioms RegexRel.SourceMatch.Trust.GuardRefinement10.verified
+#print axioms RegexRel.SourceRelation.Checked.Record.reject_bad_guards
+#print axioms RegexRel.Release42.guard_image
+#print axioms RegexRel.Release42.reject_bad_guards
+#print axioms RegexRel.SourceMatch.Trust.GuardRefinement10.Verified.parser_bounds
+#print axioms RegexRel.Release42.repeat_close

@@ -212,10 +212,10 @@ theorem live_owners (c : SiteMatch.Certificate files) (guards : GuardProgram row
   cases scan : guards.scan.run text with
   | error e =>
     change guards.parse cfg text = .error e
-    rw [GuardProgram.parse,scan]
+    rw [GuardProgram.parse_split,scan]
   | ok u =>
     cases u
-    have checked : guards.parse cfg text = Parse.run cfg text := by rw [GuardProgram.parse,scan]
+    have checked : guards.parse cfg text = Parse.run cfg text := by rw [GuardProgram.parse_split,scan]
     cases ran : (enter c limits bytes cfg text).journal with
     | mk paid out =>
       cases out with
