@@ -4674,3 +4674,39 @@ run_cmd do
 #print axioms Live.live_exact
 #print axioms Live.class_once
 #print axioms Live.prepare_outcome
+
+/-! Stage 05. The invocation needs the reached worker and validator. It
+cannot rerun an inherited command, compute the full schedule, or inspect
+the final result of a suspended plan before authorizing the next cut. -/
+set_option maxHeartbeats 48000000 in
+run_cmd do
+  let env ← getEnv
+  check env ``Match42.run
+    [``Live.prepare,``Match42.front,``Match42.after,``Match42.analyze,
+     ``LiveClassRepeat.atom,``ScopedClass.run,``LiveBuild.consumeSized,``LiveBuild.Plan.run,
+     ``BuildGuard.Program.remaining,``BuildGuard.Program.report,``RunWorker.plan,``RunWorker.start,
+     ``RunWorker.drive,``RunWorker.reserveTable,``RunReport.plan,``RunReport.replayLoop,
+     ``RunReport.track,``RunReport.validateWith,``RunReport.resolvedRuntime,``MatchCleanup.finish]
+    [``Live.run,``NestedMatch.entry,``JournalMatch.run,``JournalMatch.enter,
+     ``ForwardMatch.worker,``ForwardMatch.analyze,``Live.referencePlan,``LiveBuild.Plan.reference,
+     ``LiveBuild.Plan.result,``Match42.schedule,``Match42.reference,``Match42.frontSpec,
+     ``Guarded.prepare,``Public.analyze,``LiveClassRepeat.referenceAtom,``ReportText.runtime]
+
+#check RunWorker.plan_exact
+#check RunWorker.live_owners
+#check RunWorker.handoff
+#check RunReport.result_exact
+#check RunReport.live_owners
+#check RunReport.mismatch_retains
+#check RunReport.timing_refresh
+#check Reach.reach_closed
+#check Reach.Certificate.call_covered
+#check Match42.front_handoff
+#check Match42.first_denial
+#check Match42.live_owners
+#check Match42.analysis_decision
+#check Match42.inventory_exact
+#check Match42.coverage
+#check Match42.complete
+#print axioms Reach.reach_closed
+#print axioms Match42.complete

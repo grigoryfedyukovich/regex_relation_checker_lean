@@ -34,6 +34,7 @@ Use [Lean 4.37.1](lean-toolchain) and the [locked mathlib revision](lake-manifes
 lake exe cache get
 LEAN_NUM_THREADS=1 lake build +RegexRel.SourceMatch.BuiltinPinCoverage
 LEAN_NUM_THREADS=1 lake build +RegexRel.SourceMatch.ProcessPinCoverage
+LEAN_NUM_THREADS=1 lake build +RegexRel.SourceMatch.Trust.Reach
 lake build RegexRel
 lake env lean -j1 -s65536 test/Public.lean
 lake env lean -j1 -s65536 RegexRel/Audit.lean
@@ -59,6 +60,21 @@ python3 -B scripts/replay.py
 ```
 
 ## Using the library
+
+For forward Match, start with the executable, its first-denial theorem and the combined exit theorem.
+
+```lean
+import RegexRel
+
+open RegexRel.SourceMatch.Trust
+#check Match42.certify
+#check Match42.run
+#check Match42.first_denial
+#check Match42.inventory_exact
+#check Match42.complete
+```
+
+### Earlier interfaces
 
 The first two guarded theorems concern the specifications. The remaining eight give operation-specific guarantees and identify the public or process files they admit. The original theorem names identify the reference results.
 
@@ -104,13 +120,19 @@ The built-in analysis and publication results below use their original compiler 
 
 The Rust results depend on the interpretation of compiler intermediate representation (MIR), platform bounds, valid memory, library services, resources and clock inputs. Publication depends on observed writes. The original compact formatter can replace a timing marker inside a witness. The [proof guide](docs/ProofGuide.md#command-publication-and-trust) explains the consequence for recovering the witness from bytes.
 
-The allocation journal models a preflight check. Successful execution may evaluate a character class again. Single-pass interruption of every native allocation and a bound on physical peak memory remain open.
+The older `JournalMatch` and `OnlinePair` interfaces use a preflight check. The current `Match42.run` reuses its parser result. Interrupting every native allocation and proving a bound on physical peak memory remain open.
 
 Full correspondence with the Rust implementation remains open.
 
+## Forward Match from pattern to report
+
+Given a canonical request, a certificate for the pinned compiler output, and valid clock readings, `Match42.complete` proves that execution either stops at the first denied allocation with its paid prefix and live owners, or pays every request and returns a result. It derives `Public.Domain` when the worker runs. The journal tracks logical allocations. See the [forward Match theorem](RegexRel/SourceMatch/Trust/Match42.lean).
+
+The same certificate covers the reachable calls in the pinned forward Match image under the stated MIR projection. The checked inventory includes 188 external operation signatures. See the [call traversal](RegexRel/SourceMatch/Trust/Reach.lean) and [operation inventory](RegexRel/SourceMatch/Trust/ReachCatalog.lean).
+
 ## Single-pass parsing and construction
 
-`Live.run` passes the result of the executed parser into Match, and its projected journal agrees with the reference. Class opening positions strictly increase, including on early exits. `Live.prepare` records parsing, the size check, and construction in a single journal. The proof identifies the first denied request and the live owners at a refused builder write. Integrating worker execution, witness replay, and reporting into the same journal remains open. See [single-pass Match](RegexRel/SourceMatch/Trust/LiveForward.lean).
+`Live.run` passes the result of the executed parser into Match, and its projected journal agrees with the reference. Class opening positions strictly increase, including on early exits. `Live.prepare` records parsing, the size check, and construction in a single journal. The proof identifies the first denied request and the live owners at a refused builder write. The forward Match execution carries this journal through search, validation replay, and reporting. See [single-pass Match](RegexRel/SourceMatch/Trust/LiveForward.lean).
 
 ### Character classes and repetition
 
