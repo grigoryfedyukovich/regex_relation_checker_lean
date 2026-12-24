@@ -1,5 +1,8 @@
 module
 
+public import RegexRel.SourceMatch.Trust.LiveForward
+public import RegexRel.SourceMatch.Trust.LiveClassBoundary
+
 public import RegexRel.GuardRelease
 public import RegexRel.SourceMatch.Trust.GuardProgram
 public import RegexRel.SourceRelation.Checked.GuardRelease

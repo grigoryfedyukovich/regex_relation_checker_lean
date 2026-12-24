@@ -4610,3 +4610,67 @@ run_cmd do
 #check RegexRel.SourceMatch.Trust.JournalMatch.outcome_guarded
 #check RegexRel.SourceMatch.Trust.OnlinePair.right_refusal_guarded
 #check RegexRel.SourceMatch.Trust.OnlinePairAudit.right_builder_refusal_guarded
+
+/-! M18.1 reached-class checkpoint. Check the actual continuation, including
+the rejection of dependencies on the reference scanner and the preflight. -/
+set_option maxHeartbeats 34000000 in
+run_cmd do
+  let env ← getEnv
+  check env ``LiveClassRepeat.classAndRepeat
+    [``ScopedClass.run,``LiveClassRepeat.journalClass,``NestedFrames.classCall,
+     ``LiveClassRepeat.repeatValue,``NativeQuantBounds.read,``QuantFrames.readSuffix,
+     ``JournalRepeat.box,``NativeQuantSpan.transfer]
+    [``NestedMatch.entry,``JournalMatch.enter,``JournalLayer.dispatch,``ParserClassTimeline.grammar,
+     ``LeafClassDiagnostics.run,``LiveClassRepeat.referenceAtom,``LiveClassRepeat.requests,
+     ``NativeQuantSpan.run,``NativeQuantSpan.lift]
+
+#check LiveClassRepeat.atom_exact
+#check LiveClassRepeat.class_once
+#check LiveClassRepeat.erase_classAndRepeat
+#check LiveClassRepeat.journal_exact
+#check LiveClassRepeat.class_refusal
+#check LiveClassRepeat.repeat_refusal
+#check LiveClassRepeat.first_denial
+
+/-! Stage 04. The two roots share the same reached parser. Keep the old
+two-pass route and the proof-only full schedule out of execution. -/
+set_option maxHeartbeats 48000000 in
+run_cmd do
+  let env ← getEnv
+  let required := [``Live.enter,``Live.layer,``Live.alternate,``Live.branches,``Live.cat,``Live.repeatAt,
+    ``Live.atom,``Live.group,``LiveClassRepeat.atom,``ScopedClass.run,``LiveClassRepeat.repeatValue,
+    ``Live.Step.issue,``ScopedMatch.finish]
+  let excluded := [``JournalMatch.run,``JournalMatch.enter,``JournalLayer.dispatch,``NestedMatch.entry,
+    ``ScopedMatch.enter,``ScopedFrames.grammar,``NativeQuantFuel.parse,``NestedFuel.grammar,
+    ``ParserClassTimeline.grammar,``Live.native,``Live.timeline,``Live.spec,
+    ``LiveClassRepeat.referenceAtom,``LiveClassRepeat.requests,``LeafClassDiagnostics.run]
+  check env ``Live.run (required ++ [``NestedMatch.prepareUsing,``NestedMatch.finish]) excluded
+  check env ``Live.prepare (required ++ [``Live.forward,``NestingScan.Program.run,``SizeCheck.Program.run,
+      ``LiveBuild.consumeSized,``LiveBuild.continueSized,``LiveBuild.sizePlan,``LiveBuild.plan,
+      ``LiveBuild.Plan.run,``LiveBuild.BuildCut.denied,``CompilerPrefix.forTree])
+    (excluded ++ [``Live.run,``GuardProgram.parse,``Guarded.prepare,``Live.referencePlan,
+      ``Live.afterParser,``LiveBuild.Plan.reference,``LiveBuild.sizedReference,``NestedMatch.prepareUsing])
+
+#check Live.layer_exact
+#check Live.layer_flow
+#check Live.enter_exact
+#check Live.class_order
+#check Live.class_once
+#check Live.run_reads
+#check Live.live_exact
+#check Live.outcome
+#check LiveBuild.plan_output
+#check LiveBuild.built_reference
+#check LiveBuild.refused_attempt
+#check LiveBuild.sized_first_denial
+#check LiveBuild.size_live_owners
+#check LiveBuild.sized_live_owners
+#check Live.forward_exact
+#check Live.first_denial
+#check Live.paid_all
+#check Live.live_owners
+#check Live.constructed
+#check Live.prepare_outcome
+#print axioms Live.live_exact
+#print axioms Live.class_once
+#print axioms Live.prepare_outcome

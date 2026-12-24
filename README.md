@@ -108,6 +108,14 @@ The allocation journal models a preflight check. Successful execution may evalua
 
 Full correspondence with the Rust implementation remains open.
 
+## Single-pass parsing and construction
+
+`Live.run` passes the result of the executed parser into Match, and its projected journal agrees with the reference. Class opening positions strictly increase, including on early exits. `Live.prepare` records parsing, the size check, and construction in a single journal. The proof identifies the first denied request and the live owners at a refused builder write. Integrating worker execution, witness replay, and reporting into the same journal remains open. See [single-pass Match](RegexRel/SourceMatch/Trust/LiveForward.lean).
+
+### Character classes and repetition
+
+A reached character class passes directly to the repetition handler. The local proof establishes the full journal, the exact first refusal, and one terminal class event for a completed class-based repetition. The parser and builder extend this accounting to the full run. See [class-based repetition](RegexRel/SourceMatch/Trust/LiveClassRepeat.lean).
+
 ## Resource guards for parsing, construction, and search
 
 The resource guards check nesting, state count, elapsed build time, and first refusal. The checked relation program accepts a shared compiler image. The Match and command entry points compute the guards and derive the arena layout. The worker receives the remaining deadline, and reports retain the caller's settings. See the [checked program](RegexRel/SourceMatch/Trust/GuardProgram.lean), [Match entry point](RegexRel/GuardRelease.lean), and [command entry point](RegexRel/SourceRelation/Checked/GuardRelease.lean).
@@ -116,7 +124,7 @@ The target is a Rust RegexRel 0.1.2 debug build on x86-64 Linux, compiled with r
 
 At 128 nested groups the grammar can have 516 pending phase frames. The returned syntax tree has a bound of 388. Native stack and allocator behavior remain external assumptions. See the [bounds and counterexample](RegexRel/SourceMatch/NestingParser.lean).
 
-The [guarded theorem statements](RegexRel/Fix04Release.lean) and the reference results use their respective image assumptions. A single-pass Match journal remains open. Full relation service correspondence and end-to-end publication remain open.
+The [guarded theorem statements](RegexRel/Fix04Release.lean) and the reference results use their respective image assumptions. Full relation service correspondence and end-to-end publication remain open.
 
 ## License
 
