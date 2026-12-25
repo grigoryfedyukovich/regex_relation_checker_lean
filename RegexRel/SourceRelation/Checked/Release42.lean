@@ -1,6 +1,8 @@
 module
 
 public import RegexRel.SourceRelation.Checked.Command42
+public import RegexRel.SourceRelation.Checked.CallerEvidence11
+public import RegexRel.SourceRelation.Checked.MatchTransfer11
 public import RegexRel.SourceMatch.Trust.GuardRefinement10
 public import RegexRel.SourceMatch.Trust.OnlineCursorRepeat
 public import RegexRel.SourceRelation.Checked.Peak
@@ -75,6 +77,9 @@ structure RelationRun (c : Certificate pin) (m : Memory) (host : Host) (cfg : Na
   presented : Presented host cfg mode r (.relation out) (Command42.relationDraft cfg x host.clock span out)
   storage : RelationStorage c m host cfg x out
   guards : GuardRefinement10.Verified c.relation.frontend.live.guards
+  callers : CallerEvidence11.Verified c
+  transfer : ∀ id validate, CallerEvidence11.Relation c m cfg x host.clock id validate
+  returned : ∀ id validate, CallerEvidence11.RelationReturn c m cfg x host.clock id validate out
 
 private theorem relation (c : Certificate pin) {x : RelationModel.Request}
     (scope : CommandScope cfg (ordinary rule json stats) (.relation x))
@@ -84,7 +89,9 @@ private theorem relation (c : Certificate pin) {x : RelationModel.Request}
     Command42.complete c scope ascii mem clock
   have canonical : Scope.Canonical cfg (Guarded.texts x) := by
     cases x <;> exact scope.canonical
-  refine ⟨r,out,span,ran,cmd,lib,correct,measured,presented,?_,GuardRefinement10.verified _⟩
+  refine ⟨r,out,span,ran,cmd,lib,correct,measured,presented,?_,GuardRefinement10.verified _,
+    CallerEvidence11.verified c,CallerEvidence11.relation c mem canonical host.clock,
+    CallerEvidence11.relation_return c mem canonical ascii host.clock clock cmd⟩
   intro q read admitted
   obtain ⟨obs,_,_,query,_,_,_,calls⟩ := Peak.execution c.relation canonical ascii mem clock read admitted
   have outcome := Option.some.inj ((calls .command).1.symm.trans cmd)
@@ -144,6 +151,8 @@ structure MatchRun (c : Certificate pin) (m : Memory) (host : Host) (cfg : Nativ
   presented : Presented host cfg mode r (.matchText reply) draft
   storage : MatchStorage c host cfg text input time
   guards : GuardRefinement10.Verified c.matcher.live.guards
+  callers : CallerEvidence11.Verified c
+  transfer : MatchTransfer11.Completed c cfg text input host.matchHost reply
 
 structure MatchDenied (c : Certificate pin) (m : Memory) (host : Host) (cfg : NativeConfig)
     (mode : Mode) (text input : String) (time : Public.Time)
@@ -157,6 +166,9 @@ structure MatchDenied (c : Certificate pin) (m : Memory) (host : Host) (cfg : Na
   inventory : Match42.AtCut (Match42.policy cfg host.bytes) text paid cut
   storage : MatchStorage c host cfg text input time
   guards : GuardRefinement10.Verified c.matcher.live.guards
+  callers : CallerEvidence11.Verified c
+  transfer : MatchTransfer11.Denied c cfg text input host.matchHost
+    (Command42.measureMatch c.matcher cfg text input host.matchHost).readings cut
   unfunded : ∀ {tree : Parsed} {count : Nat}, Guarded.parse cfg text = .ok tree →
     Size.required tree.expr cfg.cap.toNat = .ok count → ¬ UniformMatchMemory host
 
@@ -181,7 +193,8 @@ theorem «match» (c : Certificate pin) (m : Memory)
     exact (Peak.match_complete c.matcher.live host.limits host.bytes scope.canonical valid parsed sized).symm
   rcases Command42.match_cases c m scope clock with ⟨paid,cut,ran,worker,first,owners,inventory⟩ |
     ⟨r,reply,draft,ran,worker,correct,measured,presented⟩
-  · refine .inl ⟨paid,cut,ran,worker,first,owners,inventory,storage,GuardRefinement10.verified _,?_⟩
+  · refine .inl ⟨paid,cut,ran,worker,first,owners,inventory,storage,GuardRefinement10.verified _,
+      CallerEvidence11.verified c,MatchTransfer11.denied c cfg text input host.matchHost obs.readings worker,?_⟩
     intro tree count parsed sized funded
     have room : Peak.matchReserve (text.utf8ByteSize + input.utf8ByteSize) count cfg.cap.toNat ≤ host.bytes :=
       ((le_max_right _ _).trans (Nat.le_add_left _ _)).trans
@@ -194,7 +207,15 @@ theorem «match» (c : Certificate pin) (m : Memory)
     have denied := first.2.2
     rw [funded.1] at denied
     exact Bool.noConfusion ((granted cut visited).symm.trans denied)
-  · exact .inr ⟨r,reply,draft,ran,worker,correct,measured,presented,storage,GuardRefinement10.verified _⟩
+  · have width : text.utf8ByteSize < 2^64 :=
+      Nat.lt_of_le_of_lt (scope.canonical.bytes text (by change text ∈ [text,input]; exact List.mem_cons_self)) (by decide)
+    have same := Command42.measureMatch_exact c.matcher cfg text input host.matchHost
+    have done : obs.receipt.output = .ok reply := by
+      change obs.receipt = Match42.run c.matcher.live host.limits host.bytes time cfg text input at same
+      rw [same]
+      exact worker
+    exact .inr ⟨r,reply,draft,ran,worker,correct,measured,presented,storage,GuardRefinement10.verified _,
+      CallerEvidence11.verified c,MatchTransfer11.completed c cfg text input host.matchHost width done correct⟩
 
 theorem match_funded (c : Certificate pin) (m : Memory)
     (scope : CommandScope cfg (ordinary rule json stats) (.matchText text input))

@@ -35,6 +35,7 @@ lake exe cache get
 LEAN_NUM_THREADS=1 lake build +RegexRel.SourceMatch.BuiltinPinCoverage
 LEAN_NUM_THREADS=1 lake build +RegexRel.SourceMatch.ProcessPinCoverage
 LEAN_NUM_THREADS=1 lake build +RegexRel.SourceMatch.Trust.Reach
+LEAN_NUM_THREADS=1 lake build +RegexRel.SourceRelation.Checked.Reach11
 LEAN_NUM_THREADS=1 lake build +RegexRel.SourceMatch.PublicClosure
 LEAN_NUM_THREADS=1 lake build +RegexRel.SourceMatch.Trust.SequenceBlocks
 lake build RegexRel
@@ -127,11 +128,15 @@ The older `JournalMatch` and `OnlinePair` interfaces use a preflight check. The 
 
 Full correspondence with the Rust implementation remains open.
 
+## Guard callers and forward relation call closure
+
+The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).
+
+The relation closure proof covers the public forward relation wrappers and the canonical command-line adapter from backend selection to the common return continuation. The combined inventory for these routes and forward Match contains 255 distinct external operation signatures. Their behavior remains subject to the stated library contracts. See the [relation call closure](RegexRel/SourceRelation/Checked/Reach11.lean).
+
 ## Compiler guard correspondence
 
 The proofs decode the compiler instructions for automaton sizing, nesting, remaining time, and repetition bounds. For all inputs to the covered blocks, the decoded operations agree with the Lean guard models. Each command theorem returns this evidence. The decoder checks the instructions independently of the pins, so regenerated pins still have to pass the semantic checks. See the [guard refinement proofs](RegexRel/SourceMatch/Trust/GuardRefinement10.lean).
-
-The caller model supplies the inputs to those blocks, including the parsed bounds for repetition and measured elapsed time for the budget check. Complete reachable-call coverage applies to forward Match. For the four relation commands, the inventory records direct external operation signatures in the selected workers and wrappers.
 
 ## Command theorems and invocation records
 

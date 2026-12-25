@@ -4891,3 +4891,31 @@ run_cmd do
 #print axioms RegexRel.Release42.reject_bad_guards
 #print axioms RegexRel.SourceMatch.Trust.GuardRefinement10.Verified.parser_bounds
 #print axioms RegexRel.Release42.repeat_close
+
+-- Stage 11. Every outcome retains the decoded caller and the handoff.
+#check RegexRel.Release42.RelationRun.callers
+#check RegexRel.Release42.RelationRun.transfer
+#check RegexRel.Release42.MatchRun.callers
+#check RegexRel.Release42.MatchDenied.callers
+#check RegexRel.Release42.MatchRun.transfer
+#check RegexRel.Release42.MatchDenied.transfer
+#print axioms RegexRel.SourceRelation.Checked.CallerEvidence11.verified
+#print axioms RegexRel.SourceRelation.Checked.CallerEvidence11.relation
+#print axioms RegexRel.SourceRelation.Checked.CallerEvidence11.match_handoff
+#print axioms RegexRel.SourceRelation.Checked.CallerEvidence11.reject_bad_callers
+#print axioms RegexRel.SourceRelation.Checked.Record.reject_bad_callers
+#print axioms RegexRel.SourceRelation.Checked.Reach11.route_exact
+#print axioms RegexRel.SourceRelation.Checked.Reach11.library_exact
+#print axioms RegexRel.SourceRelation.Checked.Reach11.Image.call_covered
+#print axioms RegexRel.SourceMatch.Trust.Constructor11.handoff
+#print axioms RegexRel.SourceMatch.Trust.BudgetGate11.Image.correct
+#print axioms RegexRel.SourceMatch.Trust.RepeatCaller11.Program.repeat_exact
+#print axioms RegexRel.SourceMatch.Trust.Refusal11.Image.correct
+#print axioms RegexRel.SourceMatch.Trust.RepeatCaller11.Program.native_repeat_exact
+#print axioms RegexRel.SourceMatch.Trust.Handoff11.execute_exact
+#print axioms RegexRel.SourceMatch.Trust.RepeatCaller11.Program.native_reached_exact
+#print axioms RegexRel.SourceMatch.Trust.RepeatCaller11.Program.run_exact
+#print axioms RegexRel.SourceMatch.Trust.ParserHandoff11.exact_run
+#print axioms RegexRel.SourceRelation.Checked.CallerEvidence11.relation_return
+#print axioms RegexRel.SourceRelation.Checked.MatchTransfer11.completed
+#print axioms RegexRel.SourceRelation.Checked.MatchTransfer11.denied
