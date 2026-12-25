@@ -6,6 +6,22 @@ RegexRel is a Lean 4 library for bounded regular-expression matching and languag
 
 The model covers whole-string Match, Empty, Includes, Overlap, and Equivalent. The source proofs connect selected executions of the [Rust checker](https://github.com/grigoryfedyukovich/regex_relation_checker) to the Lean model under explicit assumptions. The reference proofs use the earlier compiler layout. The guarded results use certificates for the pinned Rust compiler output.
 
+The technical report follows a character-set boundary case through the Lean proofs and explains the conditions for applying them to the pinned Rust executable. See the [public report](docs/Report.md).
+
+## Manifesto
+
+**An answer you rely on should be one you can check.**
+
+When a tool says that two regular expressions are equivalent, it makes a claim about every possible input. One counterexample can refute it. A proof can establish it for all inputs.
+
+The Rust tool and this Lean development share five commitments.
+
+1. **Exact or undecided.** Give YES or NO only when the question is settled. If a resource limit stops the search, report UNKNOWN and the reason.
+2. **Evidence with the answer.** When a relation search returns a witness, return the shortest word, breaking ties by scalar order. The empty string counts.
+3. **Connect the proof to the program.** Follow the meaning of the pattern through parsing, search, and output.
+4. **Write down what is assumed.** State the conditions under which the proof applies to an actual build.
+5. **Challenge the checker.** Test controlled changes to the program and explain what the results establish.
+
 ## Recursive parsing and command results
 
 Consider the Unicode pattern `^(a|🦀){1,3}[^x]*$`. It accepts `🦀aé` and rejects `🦀ax`. To account for either result, the parser must close a group, build an alternative, apply a bounded repetition and read a negated character class. The proofs start with the pattern text and derive the recursive calls, the returned tree or diagnostic, and the order of releases.
@@ -43,7 +59,7 @@ lake env lean -j1 -s65536 test/Public.lean
 lake env lean -j1 -s65536 RegexRel/Audit.lean
 ```
 
-The research archive supplies the drivers and ledgers for the additional boundary and assumption checks.
+The additional boundary and assumption checks use the drivers and assumption ledger from the research archive. The release audit also reads the tracked [statement-shape fixture](scripts/cases/release-shapes.tsv). Keep the drivers and fixtures matched to the checkout.
 
 ```sh
 lake env lean -j1 -s65536 test/Guards.lean
@@ -126,7 +142,13 @@ The Rust results depend on the interpretation of compiler intermediate represent
 
 The older `JournalMatch` and `OnlinePair` interfaces use a preflight check. The current `Match42.run` reuses its parser result. Interrupting every native allocation remains open. The native heap bound uses the specified storage contracts.
 
-Full correspondence with the Rust implementation remains open.
+Applying the results to the pinned Rust executable still assumes correspondence for native instructions, representations, and caller states outside the proved regions. The report calls this assumption E9. See [scope and assumptions](docs/Report.md#4-scope-and-assumptions).
+
+## Parser and character-set correspondence
+
+The command certificate and the invocation checker require semantic evidence tied to the same compiler capture. Lean checks selected computations for interval union, intersection, and subtraction, character-class parsing, escape dispatch, anchor validation, enum equality, and the replay-verdict comparison. See the [semantic admission checks](RegexRel/SourceMatch/Trust/SemanticAdmission12.lean) and the [command theorems](RegexRel/SourceRelation/Checked/Release42.lean).
+
+In the ASCII alphabet, `[^ -~]` matches DEL (U+007F) because the excluded interval ends at tilde (U+007E). The subtraction proof checks the branch that emits the singleton endpoint. See the [subtraction proof](RegexRel/SourceMatch/Trust/CharsetSubtract12.lean).
 
 ## Guard callers and forward relation call closure
 
@@ -151,6 +173,8 @@ The invocation checker recomputes the typed result and measured draft from a che
 ## Pinned Rust build
 
 The proofs target a Rust RegexRel 0.1.2 debug build on x86-64 Linux, compiled with rustc 1.100.1, locked dependencies, and `panic=abort`. Changes to the executable, compiler, or build options require a new correspondence check. See the [pinned Rust source](https://github.com/grigoryfedyukovich/regex_relation_checker/commit/71350b55d632d0b783973564747c9837ac717a00).
+
+The Rust companion adds the manifesto, verification scope, and DEL regression test. See the [Rust companion commit `8af13b9`](https://github.com/grigoryfedyukovich/regex_relation_checker/commit/8af13b95e7888603ec40d3187351b66c60319e86).
 
 | Raw compiler output | SHA-256 |
 | --- | --- |

@@ -1,6 +1,10 @@
 # Proof guide
 
-This guide covers the reference proofs. The [Fix 04 rebase](Fix04Rebase.md) specifies the versioned certificates and the guarded entry points. Its command publication theorem uses the Fix 04 formatter. Timing marker collisions below apply to the legacy comparison model.
+This guide follows the reference proofs by topic. For the current command theorems and the assumptions that connect them to the pinned Rust build, start with the [public report](Report.md). The compact timing-marker collision below concerns the legacy comparison model.
+
+## Parser and character-set correspondence
+
+The command certificate and invocation checker use the same checked compiler capture. The refinements cover interval operations, the class walk, selected escape and anchor decisions, and enum and witness comparisons. The report explains the remaining assumptions about native representations and the values callers supply. See the [decoded computations](../RegexRel/SourceMatch/Trust/SemanticAdmission12.lean) and [scope and assumptions](Report.md#4-scope-and-assumptions).
 
 ## From pattern text to a result
 

@@ -28,6 +28,20 @@ set_option maxHeartbeats 4000000
 variable {pin : Canonical.Capture} {cfg : NativeConfig} {host : Host} {m : Memory}
   {rule : MatchCLI.Rule} {json stats : Bool}
 
+/-- Every accepted command capture carries the admitted instruction programs
+for the Stage 12 character-set and parser decision refinements. These are
+local execution theorems. Native-to-model correspondence outside their
+proved scope remains the explicit E9 release obligation. -/
+def semantic_image (c : Certificate pin) :
+    SemanticAdmission12.Image (Artifact.rows pin.mir) := c.semantic
+
+theorem reject_bad_semantics (pin : Canonical.Capture)
+    (bad : SemanticAdmission12.admit Fix04.PublicPin.pinBodies = false) :
+    Command42.certify pin = none := by
+  cases h : Command42.certify pin with
+  | none => rfl
+  | some c => exact Bool.noConfusion (c.semantic.admitted.symm.trans bad)
+
 /-- The match and relation projections use the same checked library
 image as the command capture. No separate guard image is supplied. -/
 theorem guard_image (c : Certificate pin) :

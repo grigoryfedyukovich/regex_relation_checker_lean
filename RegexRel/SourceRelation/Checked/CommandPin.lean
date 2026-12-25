@@ -1,6 +1,7 @@
 module
 
 public import RegexRel.SourceMatch.Trust.CallerAdmission11
+public import RegexRel.SourceMatch.Trust.SemanticAdmission12
 public import RegexRel.SourceRelation.Checked.ReachProjection11
 public import RegexRel.SourceRelation.Checked.CommandRelation
 public import RegexRel.SourceRelation.Checked.CommandConfig
@@ -72,6 +73,7 @@ def libraryBoundary : List (Nat × String) := [
 structure Certificate (pin : Canonical.Capture) where
   relation : Relation42.Certificate pin
   callers : CallerAdmission11.Image (Artifact.rows pin.mir)
+  semantic : SemanticAdmission12.Image (Artifact.rows pin.mir)
   routes : Reach11.Image pin.mir relation.command.trace.cli
   additional : PublicPin.checkImage pin.files.builtin.publicFiles.nfa.mir Reach.supplements = true
   startup : StartupRoute.Program pin.mir relation.command.trace.cli
@@ -95,6 +97,7 @@ def Certificate.cursor (c : Certificate pin) :=
 def extend (r : Relation42.Certificate pin) : Option (Certificate pin) := do
   let cli := r.command.trace.cli
   let callers ← CallerAdmission11.load (Artifact.rows pin.mir)
+  let semantic ← SemanticAdmission12.load (Artifact.rows pin.mir)
   let routes ← Reach11.decode pin.mir cli
   let start ← StartupRoute.decode pin.mir cli
   let json ← RenderContinuation.decode pin.mir cli
@@ -102,7 +105,7 @@ def extend (r : Relation42.Certificate pin) : Option (Certificate pin) := do
     if shape : json.code = RenderContinuation.canonical04 then
       if fixed : ClockSites.fixed (Artifact.rows cli).toArray cliBoundary = true then
         if lib : ClockSites.fixed (Artifact.rows pin.mir).toArray libraryBoundary = true then
-          return ⟨r,callers,routes,h,start,json,shape,fixed,lib⟩
+          return ⟨r,callers,semantic,routes,h,start,json,shape,fixed,lib⟩
         else none
       else none
     else none
@@ -111,7 +114,8 @@ def extend (r : Relation42.Certificate pin) : Option (Certificate pin) := do
 def certify (pin : Canonical.Capture) : Option (Certificate pin) :=
   GuardAdmission10.enter Fix04.PublicPin.pinBodies fun _ =>
     CallerAdmission11.enter Fix04.PublicPin.pinBodies fun _ =>
-      (Relation42.certify pin).bind extend
+      SemanticAdmission12.enter Fix04.PublicPin.pinBodies fun _ =>
+        (Relation42.certify pin).bind extend
 
 theorem certify_iff {c : Certificate pin} :
     certify pin = some c ↔
@@ -120,6 +124,8 @@ theorem certify_iff {c : Certificate pin} :
   rw [dite_eq_left c.matcher.live.guards.build.semantic]
   unfold CallerAdmission11.enter
   rw [ite_eq_left c.callers.admitted]
+  unfold SemanticAdmission12.enter
+  rw [ite_eq_left c.semantic.admitted]
   exact Option.bind_eq_some_iff
 
 theorem capture (c : Certificate pin) :

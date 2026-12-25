@@ -96,4 +96,12 @@ theorem reject_bad_callers (bad : Trust.CallerAdmission11.admit Fix04.PublicPin.
   | none => rfl
   | some files => exact Bool.noConfusion (files.cert.callers.admitted.symm.trans bad)
 
+theorem reject_bad_semantics (bad : Trust.SemanticAdmission12.admit Fix04.PublicPin.pinBodies = false)
+    (sources : ProcessPin.Files) (library command supplementary : ByteArray)
+    (libLayout cliLayout : String) :
+    load sources library command supplementary libLayout cliLayout = none := by
+  cases load sources library command supplementary libLayout cliLayout with
+  | none => rfl
+  | some files => exact Bool.noConfusion (files.cert.semantic.admitted.symm.trans bad)
+
 end RegexRel.SourceRelation.Checked.Record

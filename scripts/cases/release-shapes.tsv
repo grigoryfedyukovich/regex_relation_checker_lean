@@ -50,8 +50,13 @@ type	RegexRel.Release42.MatchDenied.storage	3191867617
 type	RegexRel.Release42.MatchDenied.unfunded	1207574840
 type	RegexRel.SourceRelation.Checked.Command42.Presented.writes	2253269612
 type	RegexRel.SourceMatch.Trust.Match42.Decision.worker	437614937
-value	RegexRel.SourceRelation.Checked.Command42.certify	4285483202
-value	RegexRel.SourceRelation.Checked.Command42.extend	4148820423
+value	RegexRel.SourceMatch.Trust.SemanticAdmission12.checks	3023008756
+value	RegexRel.SourceMatch.Trust.SemanticAdmission12.admit	2469740867
+value	RegexRel.SourceMatch.Trust.SemanticAdmission12.enter	3069302906
+value	RegexRel.SourceMatch.Trust.SemanticAdmission12.load	2640506106
+value	RegexRel.SourceRelation.Checked.Command42.certify	1271420409
+value	RegexRel.SourceRelation.Checked.Command42.extend	3496731959
+value	RegexRel.SourceRelation.Checked.Record.load	4251468221
 value	RegexRel.SourceRelation.Checked.Command42.Certificate.atomImage	4128474565
 value	RegexRel.SourceRelation.Checked.CallerEvidence11.run	910412375
 value	RegexRel.SourceMatch.Trust.Handoff11.execute	2575547831
@@ -65,6 +70,8 @@ value	RegexRel.SourceRelation.Checked.CallerEvidence11.Relation	518539997
 value	RegexRel.Release42.RelationStorage	3679852244
 value	RegexRel.Release42.MatchStorage	3651334250
 value	RegexRel.SourceRelation.Checked.Relation42.Correct	1111699329
+type	RegexRel.SourceRelation.Checked.Command42.Certificate.mk	4200632777
+type	RegexRel.SourceMatch.Trust.SemanticAdmission12.Image.mk	3239816176
 value	RegexRel.SourceMatch.Trust.Handoff11.evaluate	1771350021
 value	RegexRel.SourceMatch.Trust.Handoff11.observe	4230733308
 value	RegexRel.SourceMatch.Trust.RepeatCaller11.Program.cursorLayer	2635470103

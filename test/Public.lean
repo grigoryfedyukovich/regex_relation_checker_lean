@@ -4919,3 +4919,27 @@ run_cmd do
 #print axioms RegexRel.SourceRelation.Checked.CallerEvidence11.relation_return
 #print axioms RegexRel.SourceRelation.Checked.MatchTransfer11.completed
 #print axioms RegexRel.SourceRelation.Checked.MatchTransfer11.denied
+
+-- Stage 12 conditional checkpoint: semantic admission and local refinements.
+#check RegexRel.SourceMatch.Trust.CharsetAdmission12.Program.subtract_exact
+#check RegexRel.SourceMatch.Trust.CharsetAdmission12.Program.union_exact
+#check RegexRel.SourceMatch.Trust.CharsetAdmission12.Program.intersect_exact
+#check RegexRel.SourceMatch.Trust.CharsetAdmission12.Program.complement_exact
+#check RegexRel.SourceMatch.Trust.ClassAdmission12.Image.walk_exact
+#check RegexRel.SourceMatch.Trust.ClassAdmission12.Image.class_node_exact
+#check RegexRel.SourceMatch.Trust.ParserBranch12.alt_node_exact
+#check RegexRel.SourceMatch.Trust.ParserBranch12.digit_exact
+#check RegexRel.SourceMatch.Trust.ParserBranch12.part_exact
+#check RegexRel.SourceMatch.Trust.ParserBranch12.enum_exact
+#check RegexRel.SourceMatch.Trust.ParserBranch12.witness_exact
+#check RegexRel.Release42.semantic_image
+#check RegexRel.Release42.reject_bad_semantics
+#check RegexRel.SourceRelation.Checked.Record.reject_bad_semantics
+#check RegexRel.SourceMatch.Trust.ParserBridge12.dispatch_exact
+#check RegexRel.SourceMatch.Trust.EnumBridge12.orientation_exact
+#check RegexRel.SourceMatch.Trust.EnumBridge12.alphabet_exact
+#check RegexRel.SourceMatch.Trust.EnumBridge12.error_exact
+#check RegexRel.SourceMatch.Trust.EnumBridge12.verdict_exact
+#check RegexRel.SourceMatch.Trust.ClassAdmission12.Image.class_arm_exact
+#check RegexRel.SourceMatch.Trust.AnchorBridge12.validate_exact
+#check RegexRel.SourceMatch.Trust.AnchorBridge12.admitted_exact
