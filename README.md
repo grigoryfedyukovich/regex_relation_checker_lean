@@ -152,6 +152,8 @@ In the ASCII alphabet, `[^ -~]` matches DEL (U+007F) because the excluded interv
 
 Additional parser proofs check span operand order and relate the decoded concatenation and alternation loops, their result spans, and parser entry to the recursive model. These proofs use model services for recursive calls. See the [parser span and control-flow proofs](docs/ProofGuide.md#parser-spans-and-control-flow).
 
+For a dot atom, the decoded character-set computation agrees with the model for the selected alphabet and newline setting. The caller proof ties those inputs and the resulting span to the dot arm of the parser. See the [dot character-set proofs](docs/ProofGuide.md#dot-character-sets).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).

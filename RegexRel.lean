@@ -658,3 +658,6 @@ public import RegexRel.SourceMatch.Trust.ParserSequence13
 public import RegexRel.SourceMatch.Trust.ParserChoiceBridge13
 public import RegexRel.SourceMatch.Trust.ParserLoop13
 public import RegexRel.SourceMatch.Trust.ParserEntry13
+public import RegexRel.SourceMatch.Trust.CharsetAny13
+public import RegexRel.SourceMatch.Trust.CharsetAnyBridge13
+public import RegexRel.SourceMatch.Trust.DotCaller13

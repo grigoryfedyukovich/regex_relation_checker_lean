@@ -12,6 +12,10 @@ The [span invariant](../RegexRel/SourceMatch/Trust/ParserSpanInvariant13.lean) p
 
 The [sequence proofs](../RegexRel/SourceMatch/Trust/ParserSequence13.lean) and [loop proofs](../RegexRel/SourceMatch/Trust/ParserLoop13.lean) use the decoded control flow and model parser services to prove agreement for concatenation and alternation. The [entry proof](../RegexRel/SourceMatch/Trust/ParserEntry13.lean) covers propagation of alternative errors, the trailing-character check, and anchor validation at end of input. The command certificate does not yet require these additional checks.
 
+## Dot character sets
+
+The [dot interpreter](../RegexRel/SourceMatch/Trust/CharsetAny13.lean) proves agreement with the model on normal return. The [call bridge](../RegexRel/SourceMatch/Trust/CharsetAnyBridge13.lean) connects it to the checked alphabet, normalization, and subtraction programs and a singleton allocation receipt. The [parser caller proof](../RegexRel/SourceMatch/Trust/DotCaller13.lean) uses the scalar returned by the cursor bump, the two configuration fields, and the same span endpoints. The proofs retain assumptions about native configuration and allocation.
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
