@@ -42,6 +42,15 @@ theorem reject_bad_semantics (pin : Canonical.Capture)
   | none => rfl
   | some c => exact Bool.noConfusion (c.semantic.admitted.symm.trans bad)
 
+/-- Refuse a repinned CLI whose ordinary exit or syntax-help guard is not
+the admitted Fix 04 decision graph. -/
+theorem reject_bad_exit (pin : Canonical.Capture)
+    (bad : CommandExit13.admit Fix04.PublicPin.cliBodies = false) :
+    Command42.certify pin = none := by
+  cases Command42.certify pin with
+  | none => rfl
+  | some c => exact Bool.noConfusion (c.exitSemantic.admitted.symm.trans bad)
+
 /-- The match and relation projections use the same checked library
 image as the command capture. No separate guard image is supplied. -/
 theorem guard_image (c : Certificate pin) :

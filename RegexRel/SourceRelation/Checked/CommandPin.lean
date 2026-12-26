@@ -2,6 +2,7 @@ module
 
 public import RegexRel.SourceMatch.Trust.CallerAdmission11
 public import RegexRel.SourceMatch.Trust.SemanticAdmission12
+public import RegexRel.SourceMatch.Trust.CommandExit13
 public import RegexRel.SourceRelation.Checked.ReachProjection11
 public import RegexRel.SourceRelation.Checked.CommandRelation
 public import RegexRel.SourceRelation.Checked.CommandConfig
@@ -81,6 +82,7 @@ structure Certificate (pin : Canonical.Capture) where
   json04 : json.code = RenderContinuation.canonical04
   cliSites : ClockSites.fixed (Artifact.rows relation.command.trace.cli).toArray cliBoundary = true
   libSites : ClockSites.fixed (Artifact.rows pin.mir).toArray libraryBoundary = true
+  exitSemantic : CommandExit13.Image (Artifact.rows relation.command.trace.cli)
 
 variable {pin : Canonical.Capture}
 
@@ -98,6 +100,7 @@ def extend (r : Relation42.Certificate pin) : Option (Certificate pin) := do
   let cli := r.command.trace.cli
   let callers ← CallerAdmission11.load (Artifact.rows pin.mir)
   let semantic ← SemanticAdmission12.load (Artifact.rows pin.mir)
+  let exitSemantic ← CommandExit13.load (Artifact.rows cli)
   let routes ← Reach11.decode pin.mir cli
   let start ← StartupRoute.decode pin.mir cli
   let json ← RenderContinuation.decode pin.mir cli
@@ -105,7 +108,7 @@ def extend (r : Relation42.Certificate pin) : Option (Certificate pin) := do
     if shape : json.code = RenderContinuation.canonical04 then
       if fixed : ClockSites.fixed (Artifact.rows cli).toArray cliBoundary = true then
         if lib : ClockSites.fixed (Artifact.rows pin.mir).toArray libraryBoundary = true then
-          return ⟨r,callers,semantic,routes,h,start,json,shape,fixed,lib⟩
+          return ⟨r,callers,semantic,routes,h,start,json,shape,fixed,lib,exitSemantic⟩
         else none
       else none
     else none

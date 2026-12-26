@@ -4,13 +4,13 @@ This guide follows the reference proofs by topic. For the current command theore
 
 ## Parser and character-set correspondence
 
-The command certificate and invocation checker use the same checked compiler capture. The refinements cover interval operations, the class walk, selected escape and anchor decisions, and enum and witness comparisons. The report explains the remaining assumptions about native representations and the values callers supply. See the [decoded computations](../RegexRel/SourceMatch/Trust/SemanticAdmission12.lean) and [scope and assumptions](Report.md#4-scope-and-assumptions).
+The command certificate carries decoded library evidence for parser spans and control flow, character sets, escapes, enum callers, and witness and report decisions. It also carries syntax-help and exit evidence from the CLI image. Both command certification and record loading refuse failed checks. See [command certificate loading](../RegexRel/SourceRelation/Checked/CommandPin.lean) and [record refusal](../RegexRel/SourceRelation/Checked/InvocationIntegrity.lean).
 
 ## Parser spans and control flow
 
 The [span invariant](../RegexRel/SourceMatch/Trust/ParserSpanInvariant13.lean) proves that the last child's span ends at the returned cursor in successful model sequences. The [span operand reader](../RegexRel/SourceMatch/Trust/SpanOperands13.lean) checks operand order at the pinned MIR sites.
 
-The [sequence proofs](../RegexRel/SourceMatch/Trust/ParserSequence13.lean) and [loop proofs](../RegexRel/SourceMatch/Trust/ParserLoop13.lean) use the decoded control flow and model parser services to prove agreement for concatenation and alternation. The [entry proof](../RegexRel/SourceMatch/Trust/ParserEntry13.lean) covers propagation of alternative errors, the trailing-character check, and anchor validation at end of input. The command certificate does not yet require these additional checks.
+The [sequence proofs](../RegexRel/SourceMatch/Trust/ParserSequence13.lean) and [loop proofs](../RegexRel/SourceMatch/Trust/ParserLoop13.lean) use the decoded control flow and model parser services to prove agreement for concatenation and alternation. The [entry proof](../RegexRel/SourceMatch/Trust/ParserEntry13.lean) covers propagation of alternative errors, the trailing-character check, and anchor validation at end of input.
 
 ## Dot character sets
 

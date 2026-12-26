@@ -146,7 +146,7 @@ Applying the results to the pinned Rust executable still assumes correspondence 
 
 ## Parser and character-set correspondence
 
-The command certificate and the invocation checker require semantic evidence tied to the same compiler capture. Lean checks selected computations for interval union, intersection, and subtraction, character-class parsing, escape dispatch, anchor validation, enum equality, and the replay-verdict comparison. See the [semantic admission checks](RegexRel/SourceMatch/Trust/SemanticAdmission12.lean) and the [command theorems](RegexRel/SourceRelation/Checked/Release42.lean).
+Command certification and invocation record loading require the expanded semantic checks for the pinned library capture and separate checks of the syntax-help and exit decisions for the pinned CLI capture. Lean proves that both entry points refuse a failed check. See the [library checks](RegexRel/SourceMatch/Trust/SemanticAdmission12.lean) and [command refusal theorems](RegexRel/SourceRelation/Checked/Release42.lean).
 
 In the ASCII alphabet, `[^ -~]` matches DEL (U+007F) because the excluded interval ends at tilde (U+007E). The subtraction proof checks the branch that emits the singleton endpoint. See the [subtraction proof](RegexRel/SourceMatch/Trust/CharsetSubtract12.lean).
 
