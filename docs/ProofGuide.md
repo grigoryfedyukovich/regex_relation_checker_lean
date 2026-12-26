@@ -22,6 +22,12 @@ The [escape cursor](../RegexRel/SourceMatch/Trust/EscapeCursor13.lean) derives t
 
 The [class cursor proof](../RegexRel/SourceMatch/Trust/ClassCursorBridge13.lean) connects cursor and escape results to class scanning. The [class set proof](../RegexRel/SourceMatch/Trust/ClassSetBridge13.lean) connects scanning to union, intersection, and subtraction. The [character-set input reader](../RegexRel/SourceMatch/Trust/CharsetInputs13.lean) checks operands for construction, normalization, and membership. The proofs use logical sets and retain the relevant native allocation and representation assumptions.
 
+## Parser composition and diagnostic handoff
+
+The composition proof combines the decoded atom dispatch and group calls with the dot, class, escape, and repetition results. It proves agreement with the diagnostic parser by induction on the model's recursion budget. See [parser integration](../RegexRel/SourceMatch/Trust/ParserIntegration13.lean).
+
+The boundary proof covers cursor initialization, default hints, and which drop branch a cleanup flag selects. The handoff proof runs the nesting scan first and preserves the outcomes of the existing allocation plan. Native allocation and cleanup still rely on the stated assumptions. See the [diagnostic boundary](../RegexRel/SourceMatch/Trust/ParserBoundary13.lean) and [parser handoff](../RegexRel/SourceMatch/Trust/ParserHandoff13.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
