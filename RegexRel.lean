@@ -661,3 +661,9 @@ public import RegexRel.SourceMatch.Trust.ParserEntry13
 public import RegexRel.SourceMatch.Trust.CharsetAny13
 public import RegexRel.SourceMatch.Trust.CharsetAnyBridge13
 public import RegexRel.SourceMatch.Trust.DotCaller13
+public import RegexRel.SourceMatch.Trust.EscapeCursor13
+public import RegexRel.SourceMatch.Trust.ClassCursorBridge13
+public import RegexRel.SourceMatch.Trust.EscapeValue13
+public import RegexRel.SourceMatch.Trust.ShorthandInputs13
+public import RegexRel.SourceMatch.Trust.ClassSetBridge13
+public import RegexRel.SourceMatch.Trust.CharsetInputs13

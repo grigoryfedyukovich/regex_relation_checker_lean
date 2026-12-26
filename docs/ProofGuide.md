@@ -16,6 +16,12 @@ The [sequence proofs](../RegexRel/SourceMatch/Trust/ParserSequence13.lean) and [
 
 The [dot interpreter](../RegexRel/SourceMatch/Trust/CharsetAny13.lean) proves agreement with the model on normal return. The [call bridge](../RegexRel/SourceMatch/Trust/CharsetAnyBridge13.lean) connects it to the checked alphabet, normalization, and subtraction programs and a singleton allocation receipt. The [parser caller proof](../RegexRel/SourceMatch/Trust/DotCaller13.lean) uses the scalar returned by the cursor bump, the two configuration fields, and the same span endpoints. The proofs retain assumptions about native configuration and allocation.
 
+## Character classes and escapes
+
+The [escape cursor](../RegexRel/SourceMatch/Trust/EscapeCursor13.lean) derives the span or trailing-backslash diagnostic after the opening backslash is consumed. The [escape value reader](../RegexRel/SourceMatch/Trust/EscapeValue13.lean) checks the returned literals and uses the admitted set operations for shorthands. A [separate reader](../RegexRel/SourceMatch/Trust/ShorthandInputs13.lean) checks the shorthand endpoints and constructor inputs.
+
+The [class cursor proof](../RegexRel/SourceMatch/Trust/ClassCursorBridge13.lean) connects cursor and escape results to class scanning. The [class set proof](../RegexRel/SourceMatch/Trust/ClassSetBridge13.lean) connects scanning to union, intersection, and subtraction. The [character-set input reader](../RegexRel/SourceMatch/Trust/CharsetInputs13.lean) checks operands for construction, normalization, and membership. The proofs use logical sets and retain the relevant native allocation and representation assumptions.
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
