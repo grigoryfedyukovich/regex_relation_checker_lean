@@ -650,3 +650,11 @@ public import RegexRel.SourceRelation.Checked.RelationIntervals
 public import RegexRel.SourceRelation.Checked.Command42
 public import RegexRel.SourceRelation.Checked.CommandResolve
 public import RegexRel.SourceRelation.Checked.Peak
+
+public import RegexRel.SourceMatch.Trust.SpanOperands13
+public import RegexRel.SourceMatch.Trust.ParserControls13
+public import RegexRel.SourceMatch.Trust.ParserSpanInvariant13
+public import RegexRel.SourceMatch.Trust.ParserSequence13
+public import RegexRel.SourceMatch.Trust.ParserChoiceBridge13
+public import RegexRel.SourceMatch.Trust.ParserLoop13
+public import RegexRel.SourceMatch.Trust.ParserEntry13

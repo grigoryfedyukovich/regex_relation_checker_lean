@@ -150,6 +150,8 @@ The command certificate and the invocation checker require semantic evidence tie
 
 In the ASCII alphabet, `[^ -~]` matches DEL (U+007F) because the excluded interval ends at tilde (U+007E). The subtraction proof checks the branch that emits the singleton endpoint. See the [subtraction proof](RegexRel/SourceMatch/Trust/CharsetSubtract12.lean).
 
+Additional parser proofs check span operand order and relate the decoded concatenation and alternation loops, their result spans, and parser entry to the recursive model. These proofs use model services for recursive calls. See the [parser span and control-flow proofs](docs/ProofGuide.md#parser-spans-and-control-flow).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).
