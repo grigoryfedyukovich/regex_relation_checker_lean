@@ -28,6 +28,12 @@ The composition proof combines the decoded atom dispatch and group calls with th
 
 The boundary proof covers cursor initialization, default hints, and which drop branch a cleanup flag selects. The handoff proof runs the nesting scan first and preserves the outcomes of the existing allocation plan. Native allocation and cleanup still rely on the stated assumptions. See the [diagnostic boundary](../RegexRel/SourceMatch/Trust/ParserBoundary13.lean) and [parser handoff](../RegexRel/SourceMatch/Trust/ParserHandoff13.lean).
 
+## Enum dispatch, witness rechecks, and command exit
+
+The enum caller proof connects four decoded equality operations to their selected fields and continuations. The witness proofs connect verdict dispatch to the scheduled byte-cursor replay and its mismatch result. The report proof decodes how backend status selects a verdict, witness, or diagnostic. See [enum callers](../RegexRel/SourceMatch/Trust/EnumCallers13.lean), [witness dispatch](../RegexRel/SourceMatch/Trust/WitnessDispatch13.lean), [witness replay](../RegexRel/SourceMatch/Trust/WitnessReplay13.lean), and [report outcomes](../RegexRel/SourceMatch/Trust/ReportOutcome13.lean).
+
+The exit proof reads the syntax-help guard and the ordinary post-write exit decision from the pinned CLI image. It uses the model contract for the failure policy. Native process exit and publication remain subject to the stated assumptions. See [command exit](../RegexRel/SourceMatch/Trust/CommandExit13.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.

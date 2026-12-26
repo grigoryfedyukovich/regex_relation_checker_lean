@@ -673,3 +673,8 @@ public import RegexRel.SourceMatch.Trust.ParserBoundary13
 public import RegexRel.SourceMatch.Trust.ParserHandoff13
 public import RegexRel.SourceMatch.Trust.LeafBridge13
 public import RegexRel.SourceMatch.Trust.ParserIntegration13
+public import RegexRel.SourceMatch.Trust.WitnessDispatch13
+public import RegexRel.SourceMatch.Trust.CommandExit13
+public import RegexRel.SourceMatch.Trust.EnumCallers13
+public import RegexRel.SourceMatch.Trust.WitnessReplay13
+public import RegexRel.SourceMatch.Trust.ReportOutcome13

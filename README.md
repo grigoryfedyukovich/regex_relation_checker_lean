@@ -158,6 +158,8 @@ The escape proofs cover the trailing-backslash diagnostic, literal escape values
 
 The parser composition proof combines the decoded atom, group, and sequence paths and proves agreement with the recursive diagnostic model. The handoff proof carries the result through the existing nesting and allocation checks. See [parser composition and diagnostic handoff](docs/ProofGuide.md#parser-composition-and-diagnostic-handoff).
 
+The report and command proofs relate decoded enum comparisons, witness rechecks, report outcomes, and exit decisions to their models. See the [proofs for witness rechecks and command exit](docs/ProofGuide.md#enum-dispatch-witness-rechecks-and-command-exit).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).
