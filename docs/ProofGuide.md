@@ -46,6 +46,12 @@ The five release wrappers add `Verified` to their existing results, including th
 
 The capture proofs trace an accepted invocation record to the relocated library and CLI images used by its certificate. If either loader refuses its relocated image, record loading fails. The remaining native correspondence is covered by E9. See [capture admission](../RegexRel/SourceRelation/Checked/CaptureAdmission13.lean).
 
+## Typed MIR evidence in command certification
+
+The typed proofs connect cursor operations, scoped borrows, character-set construction and lookup, and selected enum and witness decisions to decoded MIR. The typed command checker requires the existing command certificate and the typed image for the same library capture. Its record loader reads that image from the capture admitted by the existing loader. See [typed command certification](../RegexRel/SourceRelation/Checked/TypedCommand14.lean).
+
+The five release wrappers carry the typed evidence alongside the previous results, including allocation refusal for Match. The remaining native correspondence is still covered by E9. See [typed release theorems](../RegexRel/SourceRelation/Checked/TypedRelease14.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
