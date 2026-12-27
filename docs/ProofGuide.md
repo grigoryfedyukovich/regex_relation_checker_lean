@@ -64,6 +64,12 @@ The byte-heap proofs connect the interval-vector header and payload to the pinne
 
 The paid push model charges the full capacity of each accepted new allocation, including spare slots. The registry history tracks retired identities when addresses are reused. The model takes allocator responses as inputs. See [paid growth](../RegexRel/SourceMatch/Trust/NativePaidGrowth14.lean) and [allocation history](../RegexRel/SourceMatch/Trust/NativeHistory14.lean).
 
+## Paid class scans and dot growth
+
+The class scan combines the typed cursor walk with a byte-backed accumulator. The journal relates the prefix before a refused update to execution of that prefix alone, with the same heap, registry, frame, and allocation identity count. See [class scan replay](../RegexRel/SourceMatch/Trust/NativeClassReplay14.lean) and [class journal](../RegexRel/SourceMatch/Trust/NativeClassJournal14.lean).
+
+The dot growth proof resolves both live operands in the caller's registry and reserves output on the same heap. It checks the charges for vector growth and recovers the loan and frame information at return. See [dot growth](../RegexRel/SourceMatch/Trust/NativeDotGrowth14.lean) and [dot return](../RegexRel/SourceMatch/Trust/NativeDotReturnEntry14.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.

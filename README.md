@@ -170,6 +170,8 @@ The parser proofs follow the cursor through class items and connect selected all
 
 The interval-vector proofs model headers and initialized elements on a byte heap. They connect set operations to the growth rules, account for accepted allocations, and track allocation identities across address reuse. See [vector growth and allocation history](docs/ProofGuide.md#vector-growth-and-allocation-history).
 
+The class scan proofs account for accepted vector updates and preserve the state at the first refused update. The dot growth proof runs the paid subtraction on the caller’s byte heap. See [paid class scans and dot growth](docs/ProofGuide.md#paid-class-scans-and-dot-growth).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).
