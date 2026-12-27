@@ -52,6 +52,12 @@ The typed proofs connect cursor operations, scoped borrows, character-set constr
 
 The five release wrappers carry the typed evidence alongside the previous results, including allocation refusal for Match. The remaining native correspondence is still covered by E9. See [typed release theorems](../RegexRel/SourceRelation/Checked/TypedRelease14.lean).
 
+## Parser and witness capture proofs
+
+The typed class walk passes the updated receiver from one item to the next. The class payment proofs relate accumulation and closing-bracket publication to the existing allocation model. See the [class walk](../RegexRel/SourceMatch/Trust/MirClassWalk14.lean) and the [negated class publication proof](../RegexRel/SourceMatch/Trust/MirPaidClassNegativeAgreement14.lean).
+
+The capture proof binds cursor operations, interval construction, and selected UTF-8 witness transfers to one relocated library image. The witness transfer uses initialized byte regions with supplied allocation metadata. See the [capture proof](../RegexRel/SourceMatch/Trust/NativeCapture14.lean) and [witness byte proofs](../RegexRel/SourceMatch/Trust/NativeWitness14.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
