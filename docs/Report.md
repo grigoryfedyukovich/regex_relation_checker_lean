@@ -118,7 +118,7 @@ The revised certificate rejects the tested endpoint change even when the pins ar
 The simulation represents iterators by the unconsumed suffixes of lists.
 A proof about these suffixes still needs a justification that the native iterator, memory reads and calls supply the represented values.
 This distinction also arises in the parser, where a branch can be correct for a given cursor even if the caller supplied the wrong cursor.
-Both `Command42.certify` and `Record.load` require the decoded computations for the same compiler capture. See [semantic admission](../RegexRel/SourceMatch/Trust/SemanticAdmission12.lean).
+Command certification and invocation record loading require semantic evidence from the library capture and exit evidence from the CLI capture. The capture theorems trace accepted records to those relocated inputs. The five release wrappers carry the verified evidence with their existing conclusions. See [capture admission](../RegexRel/SourceRelation/Checked/CaptureAdmission13.lean) and [release evidence](../RegexRel/SourceRelation/Checked/ReleaseEvidence13.lean).
 
 ## 4. Scope and assumptions
 

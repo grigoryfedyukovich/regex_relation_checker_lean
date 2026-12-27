@@ -162,6 +162,8 @@ The report and command proofs relate decoded enum comparisons, witness rechecks,
 
 The command proofs use evidence from the same certificate to derive parser diagnostics, the allocation handoff, and the witness recheck decision for the worker result. See [parser and witness proofs for admitted commands](docs/ProofGuide.md#parser-and-witness-proofs-for-admitted-commands).
 
+Five release theorems now carry the verified semantic evidence alongside their original results. An accepted invocation record carries the same evidence from its relocated library and CLI captures. See [release evidence and capture admission](docs/ProofGuide.md#release-evidence-and-capture-admission).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).

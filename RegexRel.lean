@@ -683,3 +683,5 @@ public import RegexRel.SourceRelation.Checked.CommandParser13
 public import RegexRel.SourceRelation.Checked.CommandWitness13
 public import RegexRel.SourceRelation.Checked.CommandParserHandoff13
 public import RegexRel.SourceRelation.Checked.CommandOutcome13
+public import RegexRel.SourceRelation.Checked.ReleaseEvidence13
+public import RegexRel.SourceRelation.Checked.CaptureAdmission13

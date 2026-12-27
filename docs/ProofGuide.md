@@ -40,6 +40,12 @@ The parser proofs use the captured parser and character-set images in the comman
 
 The witness proof uses the byte-cursor interpreter from the same capture. The outcome proof takes the verdict and witness from the command's worker result and relates the recheck decision to the returned analysis. See [command witness replay](../RegexRel/SourceRelation/Checked/CommandWitness13.lean) and [command report outcome](../RegexRel/SourceRelation/Checked/CommandOutcome13.lean).
 
+## Release evidence and capture admission
+
+The five release wrappers add `Verified` to their existing results, including the Match allocation-refusal branch. It records the decoded parser, character-set, enum, report, witness, and exit facts. See [release evidence](../RegexRel/SourceRelation/Checked/ReleaseEvidence13.lean).
+
+The capture proofs trace an accepted invocation record to the relocated library and CLI images used by its certificate. If either loader refuses its relocated image, record loading fails. The remaining native correspondence is covered by E9. See [capture admission](../RegexRel/SourceRelation/Checked/CaptureAdmission13.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
