@@ -58,6 +58,12 @@ The typed class walk passes the updated receiver from one item to the next. The 
 
 The capture proof binds cursor operations, interval construction, and selected UTF-8 witness transfers to one relocated library image. The witness transfer uses initialized byte regions with supplied allocation metadata. See the [capture proof](../RegexRel/SourceMatch/Trust/NativeCapture14.lean) and [witness byte proofs](../RegexRel/SourceMatch/Trust/NativeWitness14.lean).
 
+## Vector growth and allocation history
+
+The byte-heap proofs connect the interval-vector header and payload to the pinned set operations. Growth may relocate a vector to a disjoint allocation, and the derived capacity plans use the input lengths. See [vector layout](../RegexRel/SourceMatch/Trust/VecHeader14.lean) and [set calls with growth](../RegexRel/SourceMatch/Trust/NativeGrowingCalls14.lean).
+
+The paid push model charges the full capacity of each accepted new allocation, including spare slots. The registry history tracks retired identities when addresses are reused. The model takes allocator responses as inputs. See [paid growth](../RegexRel/SourceMatch/Trust/NativePaidGrowth14.lean) and [allocation history](../RegexRel/SourceMatch/Trust/NativeHistory14.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
