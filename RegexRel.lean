@@ -678,3 +678,8 @@ public import RegexRel.SourceMatch.Trust.CommandExit13
 public import RegexRel.SourceMatch.Trust.EnumCallers13
 public import RegexRel.SourceMatch.Trust.WitnessReplay13
 public import RegexRel.SourceMatch.Trust.ReportOutcome13
+
+public import RegexRel.SourceRelation.Checked.CommandParser13
+public import RegexRel.SourceRelation.Checked.CommandWitness13
+public import RegexRel.SourceRelation.Checked.CommandParserHandoff13
+public import RegexRel.SourceRelation.Checked.CommandOutcome13

@@ -34,6 +34,12 @@ The enum caller proof connects four decoded equality operations to their selecte
 
 The exit proof reads the syntax-help guard and the ordinary post-write exit decision from the pinned CLI image. It uses the model contract for the failure policy. Native process exit and publication remain subject to the stated assumptions. See [command exit](../RegexRel/SourceMatch/Trust/CommandExit13.lean).
 
+## Parser and witness proofs for admitted commands
+
+The parser proofs use the captured parser and character-set images in the command certificate. They relate the composed parser to the public diagnostic result, sided operand reads, and the allocation handoff. See [command parser](../RegexRel/SourceRelation/Checked/CommandParser13.lean) and [command parser handoff](../RegexRel/SourceRelation/Checked/CommandParserHandoff13.lean).
+
+The witness proof uses the byte-cursor interpreter from the same capture. The outcome proof takes the verdict and witness from the command's worker result and relates the recheck decision to the returned analysis. See [command witness replay](../RegexRel/SourceRelation/Checked/CommandWitness13.lean) and [command report outcome](../RegexRel/SourceRelation/Checked/CommandOutcome13.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.

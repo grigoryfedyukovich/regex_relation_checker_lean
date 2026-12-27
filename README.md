@@ -160,6 +160,8 @@ The parser composition proof combines the decoded atom, group, and sequence path
 
 The report and command proofs relate decoded enum comparisons, witness rechecks, report outcomes, and exit decisions to their models. See the [proofs for witness rechecks and command exit](docs/ProofGuide.md#enum-dispatch-witness-rechecks-and-command-exit).
 
+The command proofs use evidence from the same certificate to derive parser diagnostics, the allocation handoff, and the witness recheck decision for the worker result. See [parser and witness proofs for admitted commands](docs/ProofGuide.md#parser-and-witness-proofs-for-admitted-commands).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).
