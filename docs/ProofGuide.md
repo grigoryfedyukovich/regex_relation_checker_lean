@@ -82,6 +82,12 @@ The entry proof runs the nesting check before charging for cursor collection and
 
 For a supported first dot or class, the proof follows the call into repetition and carries the resulting expression or halt and its journal back to concatenation. A delimiter, an unsupported first atom, and a resource halt have separate outcomes. The proof uses the stated stack and address bounds. See [first-atom execution](../RegexRel/SourceMatch/Trust/NativeRootRoute14.lean).
 
+## Allocation state at the first class refusal
+
+The observer uses the same execution and journal as the paid class parser. At the first refused member update or publication operation, the proof certifies the live allocation registry and the readable vector contents. See the [refusal observer](../RegexRel/SourceMatch/Trust/NativeClassRefusalCapture14.lean) and the [snapshot proofs](../RegexRel/SourceMatch/Trust/NativeSnapshot14.lean).
+
+For a supported first bracketed class, the guarded entry theorem preserves the original cursor and seed charges followed by the accepted class charges. It uses the stated admission and space bounds. Cleanup after refusal remains open. See the [guarded refusal theorem](../RegexRel/SourceMatch/Trust/NativeSnapshotRoot14.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.

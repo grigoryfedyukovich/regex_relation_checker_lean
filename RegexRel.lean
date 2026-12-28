@@ -940,3 +940,17 @@ public import RegexRel.SourceMatch.Trust.NativeConcatClass14
 public import RegexRel.SourceMatch.Trust.NativeConcatClassTrace14
 public import RegexRel.SourceMatch.Trust.NativeRootArena14
 public import RegexRel.SourceMatch.Trust.NativeRootRoute14
+
+public import RegexRel.SourceMatch.Trust.NativeClassRefusalDomain14
+public import RegexRel.SourceMatch.Trust.NativeClassRefusalMember14
+public import RegexRel.SourceMatch.Trust.NativeClassRefusalReplay14
+public import RegexRel.SourceMatch.Trust.NativeClassRefusalGrowth14
+public import RegexRel.SourceMatch.Trust.NativeClassRefusalPublish14
+public import RegexRel.SourceMatch.Trust.NativeClassRefusal14
+public import RegexRel.SourceMatch.Trust.NativeClassRefusalCapture14
+public import RegexRel.SourceMatch.Trust.NativeSnapshotMember14
+public import RegexRel.SourceMatch.Trust.NativeSnapshotReplay14
+public import RegexRel.SourceMatch.Trust.NativeSnapshotDomain14
+public import RegexRel.SourceMatch.Trust.NativeSnapshotPublish14
+public import RegexRel.SourceMatch.Trust.NativeSnapshot14
+public import RegexRel.SourceMatch.Trust.NativeSnapshotRoot14

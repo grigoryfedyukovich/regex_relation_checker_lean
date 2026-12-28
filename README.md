@@ -176,6 +176,8 @@ The atom proofs derive the class and dot inputs from the parser receiver after i
 
 For a pattern starting with a dot or bracketed class, the guarded entry proof follows the first atom into concatenation and accounts for the accepted charges and any resource halt. See [guarded parser entry](docs/ProofGuide.md#guarded-parser-entry-for-dot-and-class).
 
+When the guarded parser reaches a bracketed class as its first atom and a class allocation is refused, the observer returns a certified snapshot of the live allocation registry and preserves the accepted charges, including cursor and seed setup. See [allocation state at the first class refusal](docs/ProofGuide.md#allocation-state-at-the-first-class-refusal).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).
