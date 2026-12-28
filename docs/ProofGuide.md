@@ -94,6 +94,12 @@ The heap model keeps the byte-backed receiver, retained character sets, and expr
 
 The guarded class refusal proof recovers the reached cursor from the observed scan position, including its UTF-8 offset. Restoring the receiver preserves the captured vector reads and accepted payment prefix. See the [class refusal cursor proof](../RegexRel/SourceMatch/Trust/NativeJointHalt14.lean).
 
+## Search storage and witnesses
+
+The queue proofs publish a successor record before enqueueing its ID and preserve the stored keys across buffer growth. The visited proof checks equality of the stored subset keys, including when their hashes collide. See [queue publication](../RegexRel/SourceMatch/Trust/NativeUseSearchEnqueue14.lean) and [visited keys](../RegexRel/SourceMatch/Trust/NativeUseSearchVisited14.lean).
+
+The initialization proof builds the root from the start epsilon closures with no predecessor. Witness reconstruction follows the parent fields of the node table. The scan proof relates the reached physical successor attempts to the typed expansion loop under its storage and clock premises. See [search initialization](../RegexRel/SourceMatch/Trust/NativeUseSearchInit14.lean), [witness reconstruction](../RegexRel/SourceMatch/Trust/NativeUseSearchWitness14.lean), and [successor scan](../RegexRel/SourceMatch/Trust/NativeUseSearchScan14.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
