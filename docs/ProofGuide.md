@@ -76,6 +76,12 @@ The class parser runs the member updates and both publication branches in the sa
 
 The dot atom reads the alphabet and newline flag from that receiver's configuration. The dispatch proof follows construction to the returned expression or the first unfunded growth request on the modeled heap. See [dot dispatch](../RegexRel/SourceMatch/Trust/NativeDotDispatch14.lean).
 
+## Guarded parser entry for dot and class
+
+The entry proof runs the nesting check before charging for cursor collection and the alternation seed. Given the required stack space, it derives the first concatenation call from that entry. See [guarded entry](../RegexRel/SourceMatch/Trust/NativeRootEntryGuard14.lean).
+
+For a supported first dot or class, the proof follows the call into repetition and carries the resulting expression or halt and its journal back to concatenation. A delimiter, an unsupported first atom, and a resource halt have separate outcomes. The proof uses the stated stack and address bounds. See [first-atom execution](../RegexRel/SourceMatch/Trust/NativeRootRoute14.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
