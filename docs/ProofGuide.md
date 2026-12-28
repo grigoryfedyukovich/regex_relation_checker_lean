@@ -100,6 +100,12 @@ The queue proofs publish a successor record before enqueueing its ID and preserv
 
 The initialization proof builds the root from the start epsilon closures with no predecessor. Witness reconstruction follows the parent fields of the node table. The scan proof relates the reached physical successor attempts to the typed expansion loop under its storage and clock premises. See [search initialization](../RegexRel/SourceMatch/Trust/NativeUseSearchInit14.lean), [witness reconstruction](../RegexRel/SourceMatch/Trust/NativeUseSearchWitness14.lean), and [successor scan](../RegexRel/SourceMatch/Trust/NativeUseSearchScan14.lean).
 
+## Graph reads and search representatives
+
+The graph proofs track transition and label storage across updates and scoped borrows. The representative generator reads the borrowed interval slices, sorts their boundaries, and applies the pinned character predicate. See [graph storage](../RegexRel/SourceMatch/Trust/NativeJointGraphHeap14.lean) and [representative generation](../RegexRel/SourceMatch/Trust/NativeUseRepresentatives14.lean).
+
+At a reached search expansion, the iterator preparation reads the node and its label owners from the live store. It installs an iterator over the computed characters and preserves the graph and node table for the next step. See [search alphabet](../RegexRel/SourceMatch/Trust/NativeUseSearchAlphabet14.lean) and [iterator preparation](../RegexRel/SourceMatch/Trust/NativeUseSearchPrepare14.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.

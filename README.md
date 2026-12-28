@@ -182,6 +182,8 @@ The shared-heap proofs relate the parser receiver, retained character sets, and 
 
 The search storage proofs connect the queue, visited keys, and predecessor records to the typed search model. They initialize the store from the start closures and reconstruct a witness by reading parent links in the node table. See [search storage and witnesses](docs/ProofGuide.md#search-storage-and-witnesses).
 
+The search expansion proofs derive representative characters from the interval labels read from live graph storage. They use the node selected for expansion to prepare the character iterator. See [graph reads and search representatives](docs/ProofGuide.md#graph-reads-and-search-representatives).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).
