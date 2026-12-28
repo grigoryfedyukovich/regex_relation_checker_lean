@@ -70,6 +70,12 @@ The class scan combines the typed cursor walk with a byte-backed accumulator. Th
 
 The dot growth proof resolves both live operands in the caller's registry and reserves output on the same heap. It checks the charges for vector growth and recovers the loan and frame information at return. See [dot growth](../RegexRel/SourceMatch/Trust/NativeDotGrowth14.lean) and [dot return](../RegexRel/SourceMatch/Trust/NativeDotReturnEntry14.lean).
 
+## Class publication and dot dispatch
+
+The class parser runs the member updates and both publication branches in the same caller and carries the paid journal through return. The class atom proof derives the scalar position and byte offset from the receiver used for dispatch. See [class parser](../RegexRel/SourceMatch/Trust/NativeClassParser14.lean) and [class atom](../RegexRel/SourceMatch/Trust/NativeAtomClass14.lean).
+
+The dot atom reads the alphabet and newline flag from that receiver's configuration. The dispatch proof follows construction to the returned expression or the first unfunded growth request on the modeled heap. See [dot dispatch](../RegexRel/SourceMatch/Trust/NativeDotDispatch14.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
