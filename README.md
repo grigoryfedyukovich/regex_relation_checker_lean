@@ -178,6 +178,8 @@ For a pattern starting with a dot or bracketed class, the guarded entry proof fo
 
 When the guarded parser reaches a bracketed class as its first atom and a class allocation is refused, the observer returns a certified snapshot of the live allocation registry and preserves the accepted charges, including cursor and seed setup. See [allocation state at the first class refusal](docs/ProofGuide.md#allocation-state-at-the-first-class-refusal).
 
+The shared-heap proofs relate the parser receiver, retained character sets, and the expression vector. They account for the first plain dot append and recover the receiver position at a class refusal while preserving the captured vector reads and accepted charges. See [shared parser heap](docs/ProofGuide.md#shared-parser-heap).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).

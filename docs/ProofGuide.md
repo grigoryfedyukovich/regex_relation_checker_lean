@@ -88,6 +88,12 @@ The observer uses the same execution and journal as the paid class parser. At th
 
 For a supported first bracketed class, the guarded entry theorem preserves the original cursor and seed charges followed by the accepted class charges. It uses the stated admission and space bounds. Cleanup after refusal remains open. See the [guarded refusal theorem](../RegexRel/SourceMatch/Trust/NativeSnapshotRoot14.lean).
 
+## Shared parser heap
+
+The heap model keeps the byte-backed receiver, retained character sets, and expression vector readable across disjoint writes. The guarded first plain dot proof accounts for set construction and the expression-vector append, including a refusal at either payment. See the [heap invariant](../RegexRel/SourceMatch/Trust/NativeJointHeap14.lean) and the [paid dot append](../RegexRel/SourceMatch/Trust/NativeJointPaid14.lean).
+
+The guarded class refusal proof recovers the reached cursor from the observed scan position, including its UTF-8 offset. Restoring the receiver preserves the captured vector reads and accepted payment prefix. See the [class refusal cursor proof](../RegexRel/SourceMatch/Trust/NativeJointHalt14.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
