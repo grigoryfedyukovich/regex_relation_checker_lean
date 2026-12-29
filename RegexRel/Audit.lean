@@ -1,4 +1,5 @@
 import RegexRel
+import RegexRel.OneReader
 import Lean.Util.CollectAxioms
 
 /-!

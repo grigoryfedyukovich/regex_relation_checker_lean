@@ -190,6 +190,8 @@ The NFA storage proofs preserve the state vectors, start and accept states, and 
 
 The allocation meter has a finite budget threshold for programs built from its request primitives. Below the threshold it identifies the first unpaid request. At and above it the accepted prefix and terminal outcome are fixed, even when placement remains unavailable. See [allocation budget thresholds](docs/ProofGuide.md#allocation-budget-thresholds).
 
+The callback routing proofs classify calls for Match and the relation workers. They give callback-bearing wrappers their own rules and reserve the external-call path for eligible library calls. See [callback routing](docs/ProofGuide.md#callback-routing-and-traces).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).

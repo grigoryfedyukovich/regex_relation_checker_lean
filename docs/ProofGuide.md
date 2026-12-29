@@ -124,6 +124,14 @@ For a successful reference run, the accepted requests at a lower budget are the 
 
 The threshold theorem also covers programs with an unavailable or invalid terminal outcome. At and above the boundary the outcome and accepted request prefix are fixed, and extra funds add to the remaining balance. These statements apply to programs built from the placement meter primitives with fixed storage decisions. See the [terminal threshold proof](../RegexRel/SourceMatch/Trust/NativePlacementTerminal14.lean).
 
+## Callback routing and traces
+
+Use `import RegexRel.OneReader` to load the callback and trace proofs. Both entry points are built by `lake build RegexRel` and covered by the axiom audit and kernel replay.
+
+The callback catalog defines 36 distinct wrapper rules. A wrapper takes precedence over an external classification in either call census. The scope proof checks the child names requested by a dispatched wrapper. See the [callback catalog](../RegexRel/OneReader/ClosedCallbacks.lean), [routing policy](../RegexRel/OneReader/ClosedRouting.lean), and [callback scope](../RegexRel/OneReader/ClosedCallbackScope.lean).
+
+In the plain value-memory model, a successful run corresponds to a trace when the registry satisfies the stated completeness conditions. See [trace existence](../RegexRel/OneReader/ValueTraceRealize.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
