@@ -1120,3 +1120,8 @@ public import RegexRel.SourceMatch.Trust.NativeUseSearchExpansionCheck14
 public import RegexRel.SourceMatch.Trust.NativeUseSearchExpansionCert14
 public import RegexRel.SourceMatch.Trust.NativeUseSearchDriveCert14
 public import RegexRel.SourceMatch.Trust.NativeUseSearchEntryCert14
+
+public import RegexRel.SourceMatch.Trust.NativeUseSearchNfaObject14
+public import RegexRel.SourceMatch.Trust.NativeUseSearchNfaPair14
+public import RegexRel.SourceMatch.Trust.NativeUseSearchObserveCert14
+public import RegexRel.SourceMatch.Trust.NativeUseSearchSourceCert14

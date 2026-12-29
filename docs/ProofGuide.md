@@ -112,6 +112,12 @@ The byte-backed driver composes node handling, representative generation, succes
 
 The certificate checks the initial writes and the heap layouts of the operations reached by the driver. With represented graphs and starts, an admitted execution context, and successful capacity, arithmetic, and timing checks, the theorem gives a definitive Boolean for emptiness, overlap, inclusion, or equivalence. See the [driver certificate](../RegexRel/SourceMatch/Trust/NativeUseSearchDriveCert14.lean) and [entry certificate](../RegexRel/SourceMatch/Trust/NativeUseSearchEntryCert14.lean).
 
+## Stored NFAs and expression languages
+
+The packing proofs store each NFA's state vector and start and accept IDs while preserving its labelled and epsilon rows. Packing a second object leaves the first graph readable. See the [NFA object](../RegexRel/SourceMatch/Trust/NativeUseSearchNfaObject14.lean) and [paired objects](../RegexRel/SourceMatch/Trust/NativeUseSearchNfaPair14.lean).
+
+With successful compilation and the graph, start, and entry-check premises, the source theorems relate definitive answers for emptiness, overlap, inclusion, and equivalence to the expression denotations. The observation theorem handles partial resources and classifies either timeout and the state limit as inconclusive. Release-wide resource and native correspondence obligations remain open. See the [source theorems](../RegexRel/SourceMatch/Trust/NativeUseSearchSourceCert14.lean) and [search outcomes](../RegexRel/SourceMatch/Trust/NativeUseSearchObserveCert14.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
