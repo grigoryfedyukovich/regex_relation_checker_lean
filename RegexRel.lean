@@ -1125,3 +1125,6 @@ public import RegexRel.SourceMatch.Trust.NativeUseSearchNfaObject14
 public import RegexRel.SourceMatch.Trust.NativeUseSearchNfaPair14
 public import RegexRel.SourceMatch.Trust.NativeUseSearchObserveCert14
 public import RegexRel.SourceMatch.Trust.NativeUseSearchSourceCert14
+
+public import RegexRel.SourceMatch.Trust.NativePlacementPrefix14
+public import RegexRel.SourceMatch.Trust.NativePlacementTerminal14

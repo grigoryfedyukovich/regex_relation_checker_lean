@@ -188,6 +188,8 @@ The search certificate checks the storage used at initialization and along the r
 
 The NFA storage proofs preserve the state vectors, start and accept states, and epsilon closures used by search. Under the compiler, representation, and certificate hypotheses, definitive answers agree with the languages of the compiled expressions. Timeouts and state limits are inconclusive. See [stored NFAs and expression languages](docs/ProofGuide.md#stored-nfas-and-expression-languages).
 
+The allocation meter has a finite budget threshold for programs built from its request primitives. Below the threshold it identifies the first unpaid request. At and above it the accepted prefix and terminal outcome are fixed, even when placement remains unavailable. See [allocation budget thresholds](docs/ProofGuide.md#allocation-budget-thresholds).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).

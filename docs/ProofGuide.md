@@ -118,6 +118,12 @@ The packing proofs store each NFA's state vector and start and accept IDs while 
 
 With successful compilation and the graph, start, and entry-check premises, the source theorems relate definitive answers for emptiness, overlap, inclusion, and equivalence to the expression denotations. The observation theorem handles partial resources and classifies either timeout and the state limit as inconclusive. Release-wide resource and native correspondence obligations remain open. See the [source theorems](../RegexRel/SourceMatch/Trust/NativeUseSearchSourceCert14.lean) and [search outcomes](../RegexRel/SourceMatch/Trust/NativeUseSearchObserveCert14.lean).
 
+## Allocation budget thresholds
+
+For a successful reference run, the accepted requests at a lower budget are the longest affordable prefix. The retry amount for the refused request is its cost minus the remaining balance. See the [prefix and retry proofs](../RegexRel/SourceMatch/Trust/NativePlacementPrefix14.lean).
+
+The threshold theorem also covers programs with an unavailable or invalid terminal outcome. At and above the boundary the outcome and accepted request prefix are fixed, and extra funds add to the remaining balance. These statements apply to programs built from the placement meter primitives with fixed storage decisions. See the [terminal threshold proof](../RegexRel/SourceMatch/Trust/NativePlacementTerminal14.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
