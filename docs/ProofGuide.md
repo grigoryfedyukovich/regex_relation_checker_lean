@@ -106,6 +106,12 @@ The graph proofs track transition and label storage across updates and scoped bo
 
 At a reached search expansion, the iterator preparation reads the node and its label owners from the live store. It installs an iterator over the computed characters and preserves the graph and node table for the next step. See [search alphabet](../RegexRel/SourceMatch/Trust/NativeUseSearchAlphabet14.lean) and [iterator preparation](../RegexRel/SourceMatch/Trust/NativeUseSearchPrepare14.lean).
 
+## Certified search execution
+
+The byte-backed driver composes node handling, representative generation, successor scans, and temporary storage cleanup. Its receipt distinguishes a witness, exhaustion, a state limit, and the two timeout sites. See the [search driver](../RegexRel/SourceMatch/Trust/NativeUseSearchDrive14.lean).
+
+The certificate checks the initial writes and the heap layouts of the operations reached by the driver. With represented graphs and starts, an admitted execution context, and successful capacity, arithmetic, and timing checks, the theorem gives a definitive Boolean for emptiness, overlap, inclusion, or equivalence. See the [driver certificate](../RegexRel/SourceMatch/Trust/NativeUseSearchDriveCert14.lean) and [entry certificate](../RegexRel/SourceMatch/Trust/NativeUseSearchEntryCert14.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.

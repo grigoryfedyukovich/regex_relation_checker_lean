@@ -184,6 +184,8 @@ The search storage proofs connect the queue, visited keys, and predecessor recor
 
 The search expansion proofs derive representative characters from the interval labels read from live graph storage. They use the node selected for expansion to prepare the character iterator. See [graph reads and search representatives](docs/ProofGuide.md#graph-reads-and-search-representatives).
 
+The search certificate checks the storage used at initialization and along the reached search path. When the checks succeed under the stated capacity, arithmetic, and clock conditions, the returned Boolean is true exactly when the requested relation holds. See [certified search execution](docs/ProofGuide.md#certified-search-execution).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).
