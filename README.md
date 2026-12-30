@@ -194,6 +194,8 @@ The callback routing proofs classify calls for Match and the relation workers. T
 
 The callback frame proofs give each listed first-party child a unique pinned capture. Successful selection checks the capture and typed code and starts the child at its entry instruction. See [pinned callback frames](docs/ProofGuide.md#pinned-callback-frames).
 
+The Forward startup proof follows the captured CLI to dispatch with the checked default configuration. Given an input diagnostic returned by analysis, the runner proof follows error rendering and cleanup to the final return. See [Forward startup and diagnostics](docs/ProofGuide.md#forward-startup-and-diagnostics).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).

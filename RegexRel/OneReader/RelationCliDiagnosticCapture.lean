@@ -1,0 +1,45 @@
+import RegexRel.OneReader.RelationCliCode
+namespace RegexRel.OneReader.RelationCliDiagnostic
+open LinkedBodies (Capture)
+set_option maxRecDepth 16000
+set_option maxHeartbeats 2000000
+def diagnosticCapture : Capture := ⟨19168,19266,
+  "fn render_analysis_error(_1: AnalyzeError) -> (u8, std::string::String) {",
+  [(["_2 = discriminant(_1);"], "switchInt(move _2) -> [0: bb3, 1: bb2, otherwise: bb1];"),
+   ([], "unreachable;"),
+   (["_37 = move ((_1 as Internal).0: std::string::String);"], "_43 = args() -> [return: bb23, unwind unreachable];"),
+   (["_3 = move ((_1 as Input).0: regexrel::FrontendError);", "_10 = discriminant((_3.0: regexrel::FrontendErrorKind));"], "switchInt(move _10) -> [0: bb5, 1: bb4, otherwise: bb1];"),
+   (["_9 = const \"unsupported\";"], "goto -> bb6;"),
+   (["_9 = const \"syntax\";"], "goto -> bb6;"),
+   (["_8 = &_9;", "_11 = &(_3.2: usize);", "_12 = &(_3.3: usize);", "_13 = &(_3.1: std::string::String);", "_7 = (move _8, move _11, move _12, move _13);", "_56 = no_retag copy (_7.0: &&str);"], "_15 = core::fmt::rt::Argument::<'_>::new_display::<&str>(copy _56) -> [return: bb7, unwind unreachable];"),
+   (["_57 = no_retag copy (_7.1: &usize);"], "_16 = core::fmt::rt::Argument::<'_>::new_display::<usize>(copy _57) -> [return: bb8, unwind unreachable];"),
+   (["_58 = no_retag copy (_7.2: &usize);"], "_17 = core::fmt::rt::Argument::<'_>::new_display::<usize>(copy _58) -> [return: bb9, unwind unreachable];"),
+   (["_59 = no_retag copy (_7.3: &std::string::String);"], "_18 = core::fmt::rt::Argument::<'_>::new_display::<std::string::String>(copy _59) -> [return: bb10, unwind unreachable];"),
+   (["_14 = [move _15, move _16, move _17, move _18];", "_19 = const b\"\\rinput error [\\xc0\\x0b] at bytes \\xc0\\x02..\\xc0\\x02: \\xc0\\x00\";", "_20 = &_14;"], "_6 = Arguments::<'_>::new::<37, 4>(move _19, copy _20) -> [return: bb11, unwind unreachable];"),
+   ([], "_5 = format(move _6) -> [return: bb12, unwind unreachable];"),
+   ([], "_4 = must_use::<std::string::String>(move _5) -> [return: bb13, unwind unreachable];"),
+   (["_21 = discriminant((_3.4: std::option::Option<std::string::String>));"], "switchInt(move _21) -> [1: bb14, 0: bb22, otherwise: bb1];"),
+   (["_22 = move (((_3.4: std::option::Option<std::string::String>) as Some).0: std::string::String);", "_24 = &mut _4;", "_31 = &_22;", "_30 = (move _31,);", "_60 = no_retag copy (_30.0: &std::string::String);"], "_33 = core::fmt::rt::Argument::<'_>::new_display::<std::string::String>(copy _60) -> [return: bb15, unwind unreachable];"),
+   (["_32 = [move _33];", "_34 = const b\"\\x07\\nhint: \\xc0\\x00\";", "_35 = &_32;"], "_29 = Arguments::<'_>::new::<10, 1>(move _34, copy _35) -> [return: bb16, unwind unreachable];"),
+   ([], "_28 = format(move _29) -> [return: bb17, unwind unreachable];"),
+   ([], "_27 = must_use::<std::string::String>(move _28) -> [return: bb18, unwind unreachable];"),
+   (["_26 = &_27;"], "_25 = <std::string::String as Deref>::deref(copy _26) -> [return: bb19, unwind unreachable];"),
+   ([], "_23 = std::string::String::push_str(move _24, copy _25) -> [return: bb20, unwind unreachable];"),
+   ([], "drop(_27) -> [return: bb21, unwind unreachable];"),
+   ([], "drop(_22) -> [return: bb22, unwind unreachable];"),
+   (["_36 = move _4;", "_0 = (const INPUT_ERROR_EXIT, move _36);"], "drop((_3.1: std::string::String)) -> [return: bb35, unwind unreachable];"),
+   ([], "_42 = <std::env::Args as Iterator>::map::<std::string::String, {closure@src/main.rs:720:22: 720:27}>(move _43, const ZeroSized: {closure@src/main.rs:720:22: 720:27}) -> [return: bb24, unwind unreachable];"),
+   ([], "_41 = <std::iter::Map<std::env::Args, {closure@src/main.rs:720:22: 720:27}> as Iterator>::collect::<Vec<std::string::String>>(move _42) -> [return: bb25, unwind unreachable];"),
+   (["_40 = &_41;"], "_39 = <Vec<std::string::String> as Deref>::deref(move _40) -> [return: bb26, unwind unreachable];"),
+   (["_44 = const \" \";"], "_38 = std::slice::<impl [std::string::String]>::join::<&str>(copy _39, move _44) -> [return: bb27, unwind unreachable];"),
+   ([], "drop(_41) -> [return: bb28, unwind unreachable];"),
+   (["_49 = &_37;", "_50 = &_38;", "_48 = (move _49, move _50);", "_61 = no_retag copy (_48.0: &std::string::String);"], "_52 = core::fmt::rt::Argument::<'_>::new_display::<std::string::String>(copy _61) -> [return: bb29, unwind unreachable];"),
+   (["_62 = no_retag copy (_48.1: &std::string::String);"], "_53 = core::fmt::rt::Argument::<'_>::new_display::<std::string::String>(copy _62) -> [return: bb30, unwind unreachable];"),
+   (["_51 = [move _52, move _53];", "_54 = const b\"\\x10internal error: \\xc0\\x19\\nreproduce locally with: \\xc0\\x15\\nno data was uploaded\\x00\";", "_55 = &_51;"], "_47 = Arguments::<'_>::new::<68, 2>(move _54, copy _55) -> [return: bb31, unwind unreachable];"),
+   ([], "_46 = format(move _47) -> [return: bb32, unwind unreachable];"),
+   ([], "_45 = must_use::<std::string::String>(move _46) -> [return: bb33, unwind unreachable];"),
+   (["_0 = (const INTERNAL_ERROR_EXIT, move _45);"], "drop(_38) -> [return: bb34, unwind unreachable];"),
+   ([], "drop(_37) -> [return: bb35, unwind unreachable];"),
+   ([], "return;")]⟩
+
+end RegexRel.OneReader.RelationCliDiagnostic
