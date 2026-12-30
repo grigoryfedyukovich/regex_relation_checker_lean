@@ -196,6 +196,8 @@ The callback frame proofs give each listed first-party child a unique pinned cap
 
 The Forward startup proof follows the captured CLI to dispatch with the checked default configuration. Given an input diagnostic returned by analysis, the runner proof follows error rendering and cleanup to the final return. See [Forward startup and diagnostics](docs/ProofGuide.md#forward-startup-and-diagnostics).
 
+The store relocation proof transfers a checked execution to paired locations and preserves caller cells outside the mapping. The parser frame theorem applies it to the installed borrowed receiver under its child-call and library premises. See [store and parser frame relocation](docs/ProofGuide.md#store-and-parser-frame-relocation).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).

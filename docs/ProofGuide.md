@@ -140,6 +140,12 @@ The frame selector builds child inputs for parser operations, leaf helpers, NFA 
 
 The startup theorem follows the captured CLI to public dispatch with a live CLI packet, the default configuration, and the Forward backend. The diagnostic theorem uses the analysis service's input error and the checked diagnostic code to derive the rendered error, retirement receipts, and final return. See [default startup](../RegexRel/OneReader/ForwardCliDefaultStartup.lean) and the [diagnostic runner](../RegexRel/OneReader/ForwardCliDefaultDiagnostic.lean).
 
+## Store and parser frame relocation
+
+The store theorem transfers a recorded run to paired cells or fields. It requires compatible operations, code that respects the map, and corresponding answers for reached calls. It preserves the caller outside the mapped storage. See the [store transfer theorem](../RegexRel/OneReader/Relocate.lean).
+
+The parser frame theorem applies this transfer when the reference execution works on a copied parser owner and the installed execution borrows the owner's cell. It derives the returned value and the update to the borrowed owner under the stated frame and service conditions. See the [parser frame theorem](../RegexRel/OneReader/RelocateFrame.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
