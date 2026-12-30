@@ -128,13 +128,13 @@ The threshold theorem also covers programs with an unavailable or invalid termin
 
 Use `import RegexRel.OneReader` to load the callback and trace proofs. Both entry points are built by `lake build RegexRel` and covered by the axiom audit and kernel replay.
 
-The callback catalog defines 36 distinct wrapper rules. A wrapper takes precedence over an external classification in either call census. The scope proof checks the child names requested by a dispatched wrapper. See the [callback catalog](../RegexRel/OneReader/ClosedCallbacks.lean), [routing policy](../RegexRel/OneReader/ClosedRouting.lean), and [callback scope](../RegexRel/OneReader/ClosedCallbackScope.lean).
+The callback catalog defines 37 distinct wrapper rules. The interval slice-copy rule dispatches a clone callback for each element of the borrowed slice. A wrapper takes precedence over an external classification in either call census. The scope proof checks the child names requested by a dispatched wrapper. See the [callback catalog](../RegexRel/OneReader/ClosedCallbacks.lean), [routing policy](../RegexRel/OneReader/ClosedRouting.lean), and [callback scope](../RegexRel/OneReader/ClosedCallbackScope.lean).
 
 In the plain value-memory model, a successful run corresponds to a trace when the registry satisfies the stated completeness conditions. See [trace existence](../RegexRel/OneReader/ValueTraceRealize.lean).
 
 ## Pinned callback frames
 
-The frame selector builds child inputs for parser operations, leaf helpers, NFA operations, and report helpers. Each listed child name resolves to exactly one capture. Successful selection proves the typed capture check, the callee identity, and entry at program counter zero. See the [callback frame inventory](../RegexRel/OneReader/ClosedCallbackFrames.lean) and [frame gate](../RegexRel/OneReader/ClosedCallbackFrame.lean).
+The frame selector builds child inputs for parser operations, leaf helpers, NFA operations, and report helpers. Each listed child name resolves to exactly one capture. Successful selection proves the typed capture check, the callee identity, and entry at program counter zero. The frame reserves a private allocation cell for interval constructors. See the [callback frame inventory](../RegexRel/OneReader/ClosedCallbackFrames.lean) and [frame gate](../RegexRel/OneReader/ClosedCallbackFrame.lean).
 
 ## Forward startup and diagnostics
 

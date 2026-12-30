@@ -53,11 +53,15 @@ end
 
 /-- The callee also owns the logical scratch locations used by the
 parser services. In particular the new_uninit call writes a slot outside
-the numbered MIR locals. Slot 200 belongs to the checked character cast. This slot must never alias a caller reference. -/
+the numbered MIR locals. Slot 200 belongs to the checked character cast. Slot 201 is the allocation cell of the interval constructors. Neither can overlap the caller. -/
 def width (b : Body) : Nat :=
-  1 + max 200 (max ParserGroup.allocation ((b.locals.map Prod.fst).foldr Nat.max 0))
+  1 + max 201 (max ParserGroup.allocation ((b.locals.map Prod.fst).foldr Nat.max 0))
 
 theorem cast_private (b : Body) : 200 < width b := by
+  unfold width
+  omega
+
+theorem interval_private (b : Body) : 201 < width b := by
   unfold width
   omega
 

@@ -30,6 +30,7 @@ def outgoingFlatMapName :=
 def sortName :=
   "std::slice::<impl [Interval]>::sort_by_key::<(u32, u32), {closure@src/charset.rs:54:31: 54:41}>"
 def cloneIntervalsName := "<Vec<Interval> as Clone>::clone"
+def sliceIntervalsName := "std::slice::<impl [Interval]>::to_vec"
 
 def anyClosureName := "representative_chars::{closure#0}::{closure#0}"
 def collectClosureName := "representative_chars::{closure#0}"
@@ -168,6 +169,14 @@ def cloneProgram (id : Nat) (args : List Val) (s : Store) : Protocol :=
   | [r@(.ref root path)] =>
     match readRef s r with
     | some (.node "slice" values) => cloneWalk id root path 0 values.length [] s
+    | _ => .refuse
+  | _ => .refuse
+
+def sliceIntervalsProgram (id : Nat) (args : List Val) (s : Store) : Protocol :=
+  match args with
+  | [r@(.ref root path)] =>
+    match readRef s r with
+    | some (.node "[]" values) => cloneWalk id root path 0 values.length [] s
     | _ => .refuse
   | _ => .refuse
 

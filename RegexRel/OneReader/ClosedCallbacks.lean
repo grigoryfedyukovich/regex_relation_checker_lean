@@ -13,7 +13,7 @@ set_option maxHeartbeats 5000000
 inductive Rule where
   | combinator (kind : Combinator) (callback : String)
   | lazyIterator (kind : LazyIterator)
-  | seedNext | any | collectChars | sort | cloneIntervals | intoString | alphabetArgument | format
+  | seedNext | any | collectChars | sort | cloneIntervals | sliceIntervals | intoString | alphabetArgument | format
   | collectMarks | allWindows | partitionPoint | chain | collectOutgoing
   | insertKey (hash equality : String)
 
@@ -21,7 +21,7 @@ def rules : List (String × Rule) :=
   (combinators.map (fun (name, kind, child) => (name, .combinator kind child))) ++
   (lazyRules.map (fun (name, kind) => (name, .lazyIterator kind))) ++
   [(seedNextName, .seedNext), (repAnyName, .any), (repCollectName, .collectChars), (sortName, .sort),
-    (cloneIntervalsName, .cloneIntervals), (intoStringName, .intoString),
+    (cloneIntervalsName, .cloneIntervals), (sliceIntervalsName, .sliceIntervals), (intoStringName, .intoString),
     (alphabetArgumentName, .alphabetArgument), (formatName, .format),
     (markCollectName, .collectMarks), (windowsAllName, .allWindows), (partitionPointName, .partitionPoint),
     (outgoingChainName, .chain), (outgoingCollectName, .collectOutgoing), (chainCollectName, .collectOutgoing),
@@ -66,6 +66,7 @@ def Rule.program (format : ScalarFormat) (id : Nat) (args : List Val) (s : Store
   | .collectChars => representativeCollect id args s
   | .sort => sortProgram id args s
   | .cloneIntervals => cloneProgram id args s
+  | .sliceIntervals => sliceIntervalsProgram id args s
   | .intoString => ClosedCallbacks.intoString args s
   | .alphabetArgument => ClosedCallbacks.alphabetArgument args s
   | .format => formatProgram format id args s
@@ -131,9 +132,9 @@ def registry {State Ref : Type} (m : Memory State Ref) (format : ScalarFormat)
   protocolRegistry m enabled (program format)
 
 theorem inventory :
-    rules.length = 36 ∧ (rules.map Prod.fst).Nodup ∧
-      ((rules.filter fun rule => isMatchName rule.1).length = 26) ∧
-      ((rules.filter fun rule => isRelationName rule.1).length = 30) := by decide
+    rules.length = 37 ∧ (rules.map Prod.fst).Nodup ∧
+      ((rules.filter fun rule => isMatchName rule.1).length = 27) ∧
+      ((rules.filter fun rule => isRelationName rule.1).length = 31) := by decide
 
 theorem wrapperChildDisjoint :
     (rules.map Prod.fst).all (fun name => !isChildName name) = true := by decide

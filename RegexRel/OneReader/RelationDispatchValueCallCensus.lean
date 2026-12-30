@@ -154,6 +154,7 @@ def relationCallbackBearingNames : List String := [
   "std::option::Option::<usize>::and_then::<usize, {closure@src/parser.rs:281:27: 281:34}>",
   "std::option::Option::<usize>::ok_or_else::<FrontendError, {closure@src/parser.rs:200:51: 200:53}>",
   "std::option::Option::<usize>::ok_or_else::<FrontendError, {closure@src/parser.rs:282:29: 282:31}>",
+  "std::slice::<impl [Interval]>::to_vec",
   "std::slice::<impl [Interval]>::sort_by_key::<(u32, u32), {closure@src/charset.rs:54:31: 54:41}>"
 ]
 
@@ -366,7 +367,6 @@ def relationE3CandidateNames : List String := [
   "std::option::Option::<std::string::String>::unwrap_or_default",
   "std::option::Option::<usize>::ok_or::<NfaBuildError>",
   "std::option::Option::<usize>::unwrap_or",
-  "std::slice::<impl [Interval]>::to_vec",
   "std::str::<impl str>::to_lowercase",
   "std::vec::from_elem::<bool>"
 ]
