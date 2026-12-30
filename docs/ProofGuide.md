@@ -150,6 +150,10 @@ The parser frame theorem applies this transfer when the reference execution work
 
 The proofs show that encoded expressions contain no store references. Repetition stores its child in an owned node, and concatenation and alternation store their children in owned slices. The encoded brace errors and cursor results satisfy the same property. See the [parser value proofs](../RegexRel/OneReader/RelocateSolidValue.lean).
 
+## Non-group atom calls
+
+The non-group atom service checks the compiler capture and dispatches literal, dot, escape, and class calls using the decoded bodies. The class proof relates the invoked body to the class model under its gate and resource premises. Recursive group calls use a separate parser service. See the [atom service](../RegexRel/OneReader/ParserAtomLeavesWorld.lean) and [class-call proof](../RegexRel/OneReader/ClassParserInvokeFinal.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.

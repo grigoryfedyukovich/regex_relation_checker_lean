@@ -200,6 +200,8 @@ The store relocation proof transfers a checked execution to paired locations and
 
 The parser value proofs show that encoded expressions, brace errors, and cursor results contain no store references. This supplies a premise for moving those results between parser frames. See [parser result ownership](docs/ProofGuide.md#parser-result-ownership).
 
+The non-group atom dispatcher uses captured code for literals, dots, escapes, and bracketed classes. The class-call proof connects the checked body to the parser model. See [non-group atom calls](docs/ProofGuide.md#non-group-atom-calls).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).
