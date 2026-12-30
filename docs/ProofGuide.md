@@ -146,6 +146,10 @@ The store theorem transfers a recorded run to paired cells or fields. It require
 
 The parser frame theorem applies this transfer when the reference execution works on a copied parser owner and the installed execution borrows the owner's cell. It derives the returned value and the update to the borrowed owner under the stated frame and service conditions. See the [parser frame theorem](../RegexRel/OneReader/RelocateFrame.lean).
 
+## Parser result ownership
+
+The proofs show that encoded expressions contain no store references. Repetition stores its child in an owned node, and concatenation and alternation store their children in owned slices. The encoded brace errors and cursor results satisfy the same property. See the [parser value proofs](../RegexRel/OneReader/RelocateSolidValue.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.

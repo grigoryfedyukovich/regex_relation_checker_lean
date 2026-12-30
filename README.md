@@ -198,6 +198,8 @@ The Forward startup proof follows the captured CLI to dispatch with the checked 
 
 The store relocation proof transfers a checked execution to paired locations and preserves caller cells outside the mapping. The parser frame theorem applies it to the installed borrowed receiver under its child-call and library premises. See [store and parser frame relocation](docs/ProofGuide.md#store-and-parser-frame-relocation).
 
+The parser value proofs show that encoded expressions, brace errors, and cursor results contain no store references. This supplies a premise for moving those results between parser frames. See [parser result ownership](docs/ProofGuide.md#parser-result-ownership).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).
