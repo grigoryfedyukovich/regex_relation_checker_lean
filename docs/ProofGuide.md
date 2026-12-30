@@ -132,6 +132,10 @@ The callback catalog defines 36 distinct wrapper rules. A wrapper takes preceden
 
 In the plain value-memory model, a successful run corresponds to a trace when the registry satisfies the stated completeness conditions. See [trace existence](../RegexRel/OneReader/ValueTraceRealize.lean).
 
+## Pinned callback frames
+
+The frame selector builds child inputs for parser operations, leaf helpers, NFA operations, and report helpers. Each listed child name resolves to exactly one capture. Successful selection proves the typed capture check, the callee identity, and entry at program counter zero. See the [callback frame inventory](../RegexRel/OneReader/ClosedCallbackFrames.lean) and [frame gate](../RegexRel/OneReader/ClosedCallbackFrame.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
