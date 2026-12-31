@@ -160,6 +160,12 @@ The ranked parser proofs compose the captured alternation, concatenation, repeti
 
 The relocation theorems transfer alternation, concatenation, and repetition from a copied parser state to the installed frame with a borrowed parser and configuration. They require the stated frame room, library compatibility, and corresponding child-call replies. See the [relocated parser bodies](../RegexRel/OneReader/RelocateParser.lean).
 
+## Cursor and atom relocation
+
+The cursor proofs transfer peek, byte-offset calculation, and bump to the installed borrowed frame. The atom proof transfers the captured body while retaining the caller's actual configuration. See [cursor relocation](../RegexRel/OneReader/RelocateCursor.lean) and [atom relocation](../RegexRel/OneReader/RelocateAtom.lean).
+
+The ranked parser theorem gives a sufficient call schedule for either public configuration form under the checked capture and input-size bounds. The canonical input scope supplies those bounds. See the [parser budget theorem](../RegexRel/OneReader/RelocateSccNative.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.

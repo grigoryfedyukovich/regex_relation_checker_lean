@@ -204,6 +204,8 @@ The non-group atom dispatcher uses captured code for literals, dots, escapes, an
 
 The parser proofs transfer the captured alternation, concatenation, and repetition bodies to frames that borrow the caller’s parser state. The theorems preserve the returned value and cursor update under the stated call and frame conditions. See [recursive parser frame transfer](docs/ProofGuide.md#recursive-parser-frame-transfer).
 
+The parser relocation proofs cover cursor reads, cursor advance, and atom execution on the borrowed frame. A separate theorem derives ranked parser budgets for both public configuration forms under the capture and input-width bounds. See [cursor and atom relocation](docs/ProofGuide.md#cursor-and-atom-relocation).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).

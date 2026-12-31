@@ -6,3 +6,6 @@ import RegexRel.OneReader.RelocateFrame
 import RegexRel.OneReader.RelocateSolidValue
 import RegexRel.OneReader.ParserAtomLeavesWorld
 import RegexRel.OneReader.RelocateParser
+import RegexRel.OneReader.RelocateCursor
+import RegexRel.OneReader.RelocateAtom
+import RegexRel.OneReader.RelocateSccNative
