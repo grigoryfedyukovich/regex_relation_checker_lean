@@ -154,6 +154,12 @@ The proofs show that encoded expressions contain no store references. Repetition
 
 The non-group atom service checks the compiler capture and dispatches literal, dot, escape, and class calls using the decoded bodies. The class proof relates the invoked body to the class model under its gate and resource premises. Recursive group calls use a separate parser service. See the [atom service](../RegexRel/OneReader/ParserAtomLeavesWorld.lean) and [class-call proof](../RegexRel/OneReader/ClassParserInvokeFinal.lean).
 
+## Recursive parser frame transfer
+
+The ranked parser proofs compose the captured alternation, concatenation, repetition, and atom dispatch under the stated recursion and capture conditions. See the [ranked parser composition](../RegexRel/OneReader/GroupSccNextRankCompose.lean).
+
+The relocation theorems transfer alternation, concatenation, and repetition from a copied parser state to the installed frame with a borrowed parser and configuration. They require the stated frame room, library compatibility, and corresponding child-call replies. See the [relocated parser bodies](../RegexRel/OneReader/RelocateParser.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.

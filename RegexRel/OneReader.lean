@@ -5,3 +5,4 @@ import RegexRel.OneReader.ForwardCliDefaultDiagnostic
 import RegexRel.OneReader.RelocateFrame
 import RegexRel.OneReader.RelocateSolidValue
 import RegexRel.OneReader.ParserAtomLeavesWorld
+import RegexRel.OneReader.RelocateParser
