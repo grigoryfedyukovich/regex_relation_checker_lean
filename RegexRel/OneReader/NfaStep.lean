@@ -410,6 +410,10 @@ private theorem row_returns (g : Nfa) (slots : Nat) (c : Char) (contains : Conta
 def outcome (history : List Val) (final : Worklist) (result : List Nat) (t : Store) : Prop :=
   t 0 = encoded result ∧ t 4 = .released ∧ releases t = history ++ [packedMarks final.marks]
 
+private def outcomeKeeps (g : Nfa) (ids : List Nat) (history : List Val) (final : Worklist)
+    (result : List Nat) (t : Store) : Prop :=
+  outcome history final result t ∧ t 37 = packedGraph g ∧ t 38 = encoded ids ∧ t 1 = graphRef
+
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 4500000 in
 set_option linter.unusedSimpArgs false in
@@ -422,7 +426,7 @@ private theorem rows_returns (g : Nfa) (slots : Nat) (c : Char) (contains : Cont
     (closed : closure final.pending.reverse = some result) (s : Store) (fixed : Fixed g ids c history s)
     (cursor : s 9 = iterator 38 [] passed.length suffix.length)
     (marks : s 4 = packedMarks work.marks) (targets : s 7 = packedTargets work) :
-    Within (world slots contains closure) code (scanFuel g suffix) 5 s (outcome history final result) := by
+    Within (world slots contains closure) code (scanFuel g suffix) 5 s (outcomeKeeps g ids history final result) := by
   induction suffix generalizing passed work s with
   | nil =>
     rw [scanFuel]
@@ -433,7 +437,7 @@ private theorem rows_returns (g : Nfa) (slots : Nat) (c : Char) (contains : Cont
     stepBlock [fixed.receiver, targets, packedTargets, closed]
     stepBlock [marks]
     refine ⟨_, ?_, rfl⟩
-    simp [outcome, fixed.released]
+    simp [outcomeKeeps, outcome, fixed.released, fixed.graph, fixed.subset, fixed.receiver]
   | cons origin tail ih =>
     cases located : RustNfaArena.readState g.states origin with
     | none => simp [RustNfaStep.collectRows, located] at computed
@@ -455,7 +459,7 @@ private theorem rows_returns (g : Nfa) (slots : Nat) (c : Char) (contains : Cont
         stepBlock []
         apply row_returns g slots c contains closure ids history
           (iterator 38 [] (passed ++ [origin]).length tail.length) origin row atRow
-          (test row (List.mem_of_getElem? atRow)) (outcome history final result) (scanFuel g tail)
+          (test row (List.mem_of_getElem? atRow)) (outcomeKeeps g ids history final result) (scanFuel g tail)
           [] row.transitions rfl work middle seen
         · exact ⟨by simp [fixed.receiver], by simp [fixed.graph], by simp [fixed.subset],
             by simp [fixed.char], by simp [fixed.released]⟩
@@ -477,7 +481,7 @@ private theorem returnsWithin (g : Nfa) (slots : Nat) (c : Char) (contains : Con
       (RustNfaClosure.initial g.states.length) = some final)
     (closed : closure final.pending.reverse = some result) (s : Store) :
     Within (world slots contains closure) code (fuel g ids) 0 (enter g ids c s)
-      (outcome (releases s) final result) := by
+      (outcomeKeeps g ids (releases s) final result) := by
   rw [fuel]
   stepBlock [enter, packedGraph, packedRows]
   stepBlock []
@@ -501,7 +505,21 @@ theorem returns (g : Nfa) (slots : Nat) (c : Char) (contains : Contains) (closur
     (closed : closure final.pending.reverse = some result) (s : Store) :
     Returns (world slots contains closure) code 0 (enter g ids c s) (outcome (releases s) final result) := by
   obtain ⟨t, post, ran⟩ := returnsWithin g slots c contains closure test ids final result computed closed s
-  exact ⟨fuel g ids, t, post, run_add_fuel ran⟩
+  exact ⟨fuel g ids, t, post.1, run_add_fuel ran⟩
+
+/-- A successful archived subset step returns its result and keeps both
+read-only inputs intact. -/
+theorem step_run_keeps (g : Nfa) (slots : Nat) (c : Char) (contains : Contains) (closure : Closure)
+    (test : ∀ row ∈ g.states, ∀ e ∈ row.transitions, contains (packedLabel e.label.val) c =
+      some (RustNfaStep.labelMatches (RustDebugChar.ofChar c) e))
+    (ids : List Nat) (final : Worklist) (result : List Nat)
+    (computed : RustNfaStep.collectRows g slots (RustDebugChar.ofChar c) ids
+      (RustNfaClosure.initial g.states.length) = some final)
+    (closed : closure final.pending.reverse = some result) (s : Store) :
+    ∃ t, outcome (releases s) final result t ∧ t 37 = packedGraph g ∧ t 38 = encoded ids ∧ t 1 = graphRef ∧
+      run (world slots contains closure) code (fuel g ids) 0 (enter g ids c s) = some t := by
+  obtain ⟨t,⟨ret,graph,subset,receiver⟩,ran⟩ := returnsWithin g slots c contains closure test ids final result computed closed s
+  exact ⟨t,ret,graph,subset,receiver,ran⟩
 
 def check (image : Array String) : Bool :=
   capture.check image && decide (compile capture.text = some code)
@@ -528,7 +546,7 @@ theorem checked_with_closure_at_budget {image : Array String} (ok : check image 
       some (encoded result, .released, releases s ++ [packedMarks final.marks]) := by
   have lowering := ok
   simp only [check, Bool.and_eq_true, decide_eq_true_eq] at lowering
-  obtain ⟨t, ⟨output, dropped, log⟩, ran⟩ :=
+  obtain ⟨t, ⟨⟨output, dropped, log⟩, _⟩, ran⟩ :=
     returnsWithin g slots c contains closure test ids final result computed closed s
   simp [runChecked, ok, lowering.2, run_add_fuel ran more, output, dropped, log]
 
@@ -549,7 +567,7 @@ theorem checked_at_budget {image : Array String} (ok : check image = true) (g : 
   | some final =>
     have closed : RustNfaSubset.closureSubset g slots final.pending.reverse = some result := by
       simpa [RustNfaStep.step, RustNfaStep.targets, computed] using modelStep
-    obtain ⟨t, ⟨output, dropped, log⟩, ran⟩ :=
+    obtain ⟨t, ⟨⟨output, dropped, log⟩, _⟩, ran⟩ :=
       returnsWithin g slots c contains (RustNfaSubset.closureSubset g slots) test ids final result computed closed s
     exact ⟨final, rfl, fun more => by
       simp [runChecked, ok, lowering.2, run_add_fuel ran more, output, dropped, log]⟩

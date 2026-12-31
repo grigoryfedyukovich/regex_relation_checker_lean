@@ -73,8 +73,15 @@ def indexRef (s : Store) (v : Val) (i : Nat) : Option (Val × Store) := do
   let _ ← data[i]?
   return (.ref r (path ++ [i]), s)
 
+def decodeSeedPacket : Val → Option (List Nat)
+  | .node "[]" [.nat id] => some [id]
+  | v => decodeSubset v
+
+@[simp] theorem decodeSeedPacket_encoded (ids : List Nat) : decodeSeedPacket (encoded ids) = some ids :=
+  NfaMatches.decode_encoded ids
+
 def intoSeeds (s : Store) (v : Val) : Option (Val × Store) := do
-  let ids ← decodeSubset v
+  let ids ← decodeSeedPacket v
   return (seedIter ids, s)
 
 def nextSeed (s : Store) (v : Val) : Option (Val × Store) := do

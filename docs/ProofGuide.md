@@ -172,6 +172,12 @@ The checked frontend composes parser, size, and builder runs and chooses their e
 
 The canonical scope supplies the input-width bounds and state-cap limit used by the arena plan. With the captured parser and builder checks, the resulting budgets suffice for agreement with the frontend model. See the [canonical scope theorem](../RegexRel/OneReader/RankedFrontendScoped.lean).
 
+## Installed calls and relation observations
+
+The installed machine selects direct-call frames using their pinned captures, arguments, and live store. Callback-bearing library calls use the callback programs. The relation observer records information in private slots while retaining the installed policy, selected code, and entry point. See the [installed machine](../RegexRel/OneReader/ClosedInstall.lean) and [relation observer](../RegexRel/OneReader/LiveRelationMachine.lean).
+
+The NFA closure reader accepts a single seed in a slice packet, and the subset-step proof preserves the graph and input subset on successful return. See [closure seed decoding](../RegexRel/OneReader/NfaClosureRun.lean) and [subset-step preservation](../RegexRel/OneReader/NfaStep.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
