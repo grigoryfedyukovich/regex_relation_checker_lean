@@ -9,3 +9,4 @@ import RegexRel.OneReader.RelocateParser
 import RegexRel.OneReader.RelocateCursor
 import RegexRel.OneReader.RelocateAtom
 import RegexRel.OneReader.RelocateSccNative
+import RegexRel.OneReader.RankedFrontendScoped

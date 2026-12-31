@@ -166,6 +166,12 @@ The cursor proofs transfer peek, byte-offset calculation, and bump to the instal
 
 The ranked parser theorem gives a sufficient call schedule for either public configuration form under the checked capture and input-size bounds. The canonical input scope supplies those bounds. See the [parser budget theorem](../RegexRel/OneReader/RelocateSccNative.lean).
 
+## Ranked frontend budgets
+
+The checked frontend composes parser, size, and builder runs and chooses their evaluator fuel and recursion schedules. The composition covers parser diagnostics, size refusal, and successful construction. See the [ranked frontend proof](../RegexRel/OneReader/RankedFrontend.lean).
+
+The canonical scope supplies the input-width bounds and state-cap limit used by the arena plan. With the captured parser and builder checks, the resulting budgets suffice for agreement with the frontend model. See the [canonical scope theorem](../RegexRel/OneReader/RankedFrontendScoped.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
