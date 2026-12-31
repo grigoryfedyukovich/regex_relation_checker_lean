@@ -178,6 +178,12 @@ The installed machine selects direct-call frames using their pinned captures, ar
 
 The NFA closure reader accepts a single seed in a slice packet, and the subset-step proof preserves the graph and input subset on successful return. See [closure seed decoding](../RegexRel/OneReader/NfaClosureRun.lean) and [subset-step preservation](../RegexRel/OneReader/NfaStep.lean).
 
+## Installed parser calls
+
+The cursor proofs follow the installed peek, offset, and bump calls. Ranked induction transfers the recursive parser calls under the checked selector and leaf-service premises. See [cursor evaluation](../RegexRel/OneReader/RelocateCursorEval.lean) and [ranked parser evaluation](../RegexRel/OneReader/RelocateRanked.lean).
+
+The numeric selector covers the byte-offset call from a brace callback. The relocated diagnostic bodies cover the error constructors, default hint, and error join under their frame and fuel conditions. See the [numeric selector](../RegexRel/OneReader/RelocateNumericSelect.lean) and [diagnostic bodies](../RegexRel/OneReader/RelocateValueBodies.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.

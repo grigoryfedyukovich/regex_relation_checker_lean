@@ -210,6 +210,8 @@ The ranked frontend composition connects parsing, state counting, and NFA constr
 
 The installed evaluator selects checked direct-call frames from the live arguments and store. The relation observer records execution details while preserving the selected code and entry point. See [installed calls and relation observations](docs/ProofGuide.md#installed-calls-and-relation-observations).
 
+The parser evaluator proofs connect relocated cursor operations and recursive calls to the installed machine. They use the ranked schedule, checked code selection, and the stated parser service conditions. See [installed parser calls](docs/ProofGuide.md#installed-parser-calls).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).
