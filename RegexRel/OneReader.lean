@@ -14,3 +14,4 @@ import RegexRel.OneReader.LiveRelationMachine
 import RegexRel.OneReader.RelocateRanked
 import RegexRel.OneReader.RelocateNumericSelect
 import RegexRel.OneReader.RelocateValueBodies
+import RegexRel.OneReader.ForwardCliDefaultInstallation

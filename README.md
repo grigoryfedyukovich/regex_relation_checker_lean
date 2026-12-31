@@ -212,6 +212,8 @@ The installed evaluator selects checked direct-call frames from the live argumen
 
 The parser evaluator proofs connect relocated cursor operations and recursive calls to the installed machine. They use the ranked schedule, checked code selection, and the stated parser service conditions. See [installed parser calls](docs/ProofGuide.md#installed-parser-calls).
 
+The installed default Forward runner connects checked startup and dispatch to the ranked machine. Its reached call directory excludes the orientation clone bodies under the stated checks. See [installed Forward dispatch](docs/ProofGuide.md#installed-forward-dispatch).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).

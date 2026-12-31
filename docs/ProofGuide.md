@@ -184,6 +184,12 @@ The cursor proofs follow the installed peek, offset, and bump calls. Ranked indu
 
 The numeric selector covers the byte-offset call from a brace callback. The relocated diagnostic bodies cover the error constructors, default hint, and error join under their frame and fuel conditions. See the [numeric selector](../RegexRel/OneReader/RelocateNumericSelect.lean) and [diagnostic bodies](../RegexRel/OneReader/RelocateValueBodies.lean).
 
+## Installed Forward dispatch
+
+The default runner connects checked startup to the public frames selected from the live arguments. The proof relates its execution to the reference runner with the same analysis and output services. A separate theorem derives the diagnostic return once the selected analysis supplies the input error. See [runner installation](../RegexRel/OneReader/ForwardCliDefaultInstallation.lean).
+
+The directory proof checks the pinned code of each reached analysis frame and excludes the orientation clone bodies on this Forward route. See the [checked directory](../RegexRel/OneReader/NoClonesOrdinaryRunner.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
