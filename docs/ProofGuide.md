@@ -190,6 +190,12 @@ The default runner connects checked startup to the public frames selected from t
 
 The directory proof checks the pinned code of each reached analysis frame and excludes the orientation clone bodies on this Forward route. See the [checked directory](../RegexRel/OneReader/NoClonesOrdinaryRunner.lean).
 
+## Installed public command comparisons
+
+The comparison theorems cover Match, Empty, Overlap, Includes, and Equivalent. Given a successful reference execution and corresponding replies for its reached direct child calls, they transfer the public observation to the installed execution. See [the five comparison theorems](../RegexRel/OneReader/ClosedFive.lean) and the [observation comparison](../RegexRel/OneReader/SyncObservation.lean).
+
+A separate control-flow proof shows that the ordinary relation bodies stay out of the wrong-query formatter after dispatch. See [ordinary relation dispatch](../RegexRel/OneReader/ClosedOrdinary.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.

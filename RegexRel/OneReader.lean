@@ -15,3 +15,4 @@ import RegexRel.OneReader.RelocateRanked
 import RegexRel.OneReader.RelocateNumericSelect
 import RegexRel.OneReader.RelocateValueBodies
 import RegexRel.OneReader.ForwardCliDefaultInstallation
+import RegexRel.OneReader.ClosedFive
