@@ -208,9 +208,11 @@ The checked canonical interpreter relates the Match result to the source decisio
 
 The ranked comparison uses the source-derived operand budget and proves the replies for state counting, remaining budget, error-kind comparison, and analysis-error conversion. The public agreement still requires exact replies for the other reached calls. See the [ranked Match comparison](../RegexRel/OneReader/RankMatch.lean).
 
-## Exact single-graph worker execution
+## Exact relation worker execution
 
 `RelationDispatch.single_worker_from_source` starts from a successful source search run and proves that the checked worker returns the corresponding outcome and a clock and drop journal. `RelationDispatch.single_worker_total` derives the source report from search totality. The theorems require the checked image and alphabet callbacks, a well-formed graph, an admissible allocation service, a monotone clock, and the stated resource bounds. See the [single-graph worker theorems](../RegexRel/OneReader/RelationDispatchSingleWorkerExact.lean).
+
+`RelationDispatch.product_model_total` derives the source report and its store bound for two-graph search. `RelationDispatch.product_worker_total` relates that report to the checked worker's outcome and journal under its image, graph, service, and resource hypotheses. The return-path theorems handle Empty and binary relation calls with or without a witness under the corresponding validator and report assumptions. See the [product worker theorems](../RegexRel/OneReader/RelationDispatchProductWorkerExact.lean) and [worker-to-return proofs](../RegexRel/OneReader/RelationDispatchFullSuffix.lean).
 
 ## From pattern text to a result
 
