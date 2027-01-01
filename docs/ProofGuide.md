@@ -196,6 +196,12 @@ The comparison theorems cover Match, Empty, Overlap, Includes, and Equivalent. G
 
 A separate control-flow proof shows that the ordinary relation bodies stay out of the wrong-query formatter after dispatch. See [ordinary relation dispatch](../RegexRel/OneReader/ClosedOrdinary.lean).
 
+## Checked validator replies
+
+The Match validator proof derives a consistent replay result and the checked report refresh from the canonical source-worker contract, the image checks, and the width bound. See the [Match recheck theorem](../RegexRel/OneReader/MatchValidatorLeafCanonical.lean).
+
+The relation validator proof handles a reached call with an absent witness under the validator gate and service and fuel conditions. The remaining-call predicate excludes that handled case and retains the reply obligations for other calls. See the [no-witness reply theorem](../RegexRel/OneReader/RankValidator.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.

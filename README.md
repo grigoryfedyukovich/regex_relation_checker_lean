@@ -216,6 +216,8 @@ The installed default Forward runner connects checked startup and dispatch to th
 
 The public-entry comparison proofs relate installed execution to the five checked command interpreters. Agreement uses the corresponding replies for direct child calls reached in the reference run. See [installed public command comparisons](docs/ProofGuide.md#installed-public-command-comparisons).
 
+The validator proofs derive the Match recheck on canonical worker reports and the relation validator reply when the reached call has no witness. Both results use checked captures and the stated call conditions. See [checked validator replies](docs/ProofGuide.md#checked-validator-replies).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).

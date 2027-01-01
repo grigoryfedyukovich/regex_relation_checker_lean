@@ -16,3 +16,5 @@ import RegexRel.OneReader.RelocateNumericSelect
 import RegexRel.OneReader.RelocateValueBodies
 import RegexRel.OneReader.ForwardCliDefaultInstallation
 import RegexRel.OneReader.ClosedFive
+import RegexRel.OneReader.MatchValidatorLeafCanonical
+import RegexRel.OneReader.RankValidator
