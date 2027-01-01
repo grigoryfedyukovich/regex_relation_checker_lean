@@ -294,6 +294,8 @@ The [guarded theorem statements](RegexRel/Fix04Release.lean) and the reference r
 
 `RelationDispatch.product_worker_total` proves the corresponding result for two-graph searches. The return-path proofs connect checked worker results to validation and report handling, with separate cases for present and absent witnesses. See the [product worker](RegexRel/OneReader/RelationDispatchProductWorkerExact.lean) and the [relation return proofs](RegexRel/OneReader/RelationDispatchFullSuffix.lean).
 
+For canonical Forward Automata requests, `ClosedRegistry.canonical_empty` and `ClosedRegistry.canonical_binary` derive the reference public result. They prove that the installed invocation agrees when its reached child calls provide the corresponding replies. The theorems use a checked image and valid measurement records. See the [canonical relation proofs](RegexRel/OneReader/ClosedCanonicalRelation.lean).
+
 ## License
 
 [MIT](LICENSE)

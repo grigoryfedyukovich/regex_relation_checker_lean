@@ -24,3 +24,5 @@ import RegexRel.OneReader.RankMatch
 import RegexRel.OneReader.RelationDispatchSingleWorkerExact
 import RegexRel.OneReader.RelationDispatchProductWorkerExact
 import RegexRel.OneReader.RelationDispatchFullSuffix
+import RegexRel.OneReader.ClosedCanonicalRelation
+import RegexRel.OneReader.RankRelation

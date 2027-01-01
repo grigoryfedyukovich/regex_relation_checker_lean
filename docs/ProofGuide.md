@@ -214,6 +214,10 @@ The ranked comparison uses the source-derived operand budget and proves the repl
 
 `RelationDispatch.product_model_total` derives the source report and its store bound for two-graph search. `RelationDispatch.product_worker_total` relates that report to the checked worker's outcome and journal under its image, graph, service, and resource hypotheses. The return-path theorems handle Empty and binary relation calls with or without a witness under the corresponding validator and report assumptions. See the [product worker theorems](../RegexRel/OneReader/RelationDispatchProductWorkerExact.lean) and [worker-to-return proofs](../RegexRel/OneReader/RelationDispatchFullSuffix.lean).
 
+## Canonical relation comparisons
+
+`ClosedRegistry.canonical_empty` and `ClosedRegistry.canonical_binary` derive `EmptyPublicSpec` and `BinaryPublicSpec` from the canonical input scope, checked image, and valid measurement records. Their agreement conclusions require `completeOnChildren` for the reached calls. The ranked variants `ranked_empty` and `ranked_binary` use checked validator replies and state the remaining call obligations through `LiveRelation.pending`. See the [canonical comparisons](../RegexRel/OneReader/ClosedCanonicalRelation.lean) and [ranked comparisons](../RegexRel/OneReader/RankRelation.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.
