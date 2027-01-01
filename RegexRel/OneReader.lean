@@ -21,3 +21,4 @@ import RegexRel.OneReader.RankValidator
 import RegexRel.OneReader.MatchCanonicalStrictPublic
 import RegexRel.OneReader.MatchNativeStrictCanonical
 import RegexRel.OneReader.RankMatch
+import RegexRel.OneReader.RelationDispatchSingleWorkerExact

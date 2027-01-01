@@ -208,6 +208,10 @@ The checked canonical interpreter relates the Match result to the source decisio
 
 The ranked comparison uses the source-derived operand budget and proves the replies for state counting, remaining budget, error-kind comparison, and analysis-error conversion. The public agreement still requires exact replies for the other reached calls. See the [ranked Match comparison](../RegexRel/OneReader/RankMatch.lean).
 
+## Exact single-graph worker execution
+
+`RelationDispatch.single_worker_from_source` starts from a successful source search run and proves that the checked worker returns the corresponding outcome and a clock and drop journal. `RelationDispatch.single_worker_total` derives the source report from search totality. The theorems require the checked image and alphabet callbacks, a well-formed graph, an admissible allocation service, a monotone clock, and the stated resource bounds. See the [single-graph worker theorems](../RegexRel/OneReader/RelationDispatchSingleWorkerExact.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.

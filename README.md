@@ -288,6 +288,10 @@ At 128 nested groups the grammar can have 516 pending phase frames. The returned
 
 The [guarded theorem statements](RegexRel/Fix04Release.lean) and the reference results use their respective image assumptions. Full correspondence for additional command routes remains open.
 
+## Single-graph relation search
+
+`RelationDispatch.single_worker_total` proves that the checked single-graph worker returns the source search outcome, with a journal of clock reads and drops. The theorem derives the source report under the checked image, graph, service, and resource conditions. See the [worker proof](RegexRel/OneReader/RelationDispatchSingleWorkerExact.lean).
+
 ## License
 
 [MIT](LICENSE)
