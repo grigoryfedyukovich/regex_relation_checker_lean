@@ -202,6 +202,12 @@ The Match validator proof derives a consistent replay result and the checked rep
 
 The relation validator proof handles a reached call with an absent witness under the validator gate and service and fuel conditions. The remaining-call predicate excludes that handled case and retains the reply obligations for other calls. See the [no-witness reply theorem](../RegexRel/OneReader/RankValidator.lean).
 
+## Canonical Match comparison
+
+The checked canonical interpreter relates the Match result to the source decision, including refusal paths. It uses the image checks, canonical input scope, and measurement bounds. See the [canonical interpreter](../RegexRel/OneReader/MatchNativeStrictCanonical.lean).
+
+The ranked comparison uses the source-derived operand budget and proves the replies for state counting, remaining budget, error-kind comparison, and analysis-error conversion. The public agreement still requires exact replies for the other reached calls. See the [ranked Match comparison](../RegexRel/OneReader/RankMatch.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.

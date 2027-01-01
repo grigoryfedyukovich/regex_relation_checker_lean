@@ -218,6 +218,8 @@ The public-entry comparison proofs relate installed execution to the five checke
 
 The validator proofs derive the Match recheck on canonical worker reports and the relation validator reply when the reached call has no witness. Both results use checked captures and the stated call conditions. See [checked validator replies](docs/ProofGuide.md#checked-validator-replies).
 
+The canonical Match comparison derives the source observation and ranked call budgets from the checked interpreter. It transfers that observation to the installed Match core when the remaining reached calls agree. See [canonical Match comparison](docs/ProofGuide.md#canonical-match-comparison).
+
 ## Guard callers and forward relation call closure
 
 The caller proofs follow braced repetition from the online atom return and identify the parsed bounds and source span passed to its guard. The analyzers compute construction time from clock readings, propagate the first error, and pass the remaining budget to the backend. The constructor checks the state count of the graph returned by the decoded builder. The command theorems carry these equalities alongside the guard evidence. See the [caller proofs](RegexRel/SourceRelation/Checked/CallerEvidence11.lean).

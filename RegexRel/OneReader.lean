@@ -18,3 +18,6 @@ import RegexRel.OneReader.ForwardCliDefaultInstallation
 import RegexRel.OneReader.ClosedFive
 import RegexRel.OneReader.MatchValidatorLeafCanonical
 import RegexRel.OneReader.RankValidator
+import RegexRel.OneReader.MatchCanonicalStrictPublic
+import RegexRel.OneReader.MatchNativeStrictCanonical
+import RegexRel.OneReader.RankMatch
