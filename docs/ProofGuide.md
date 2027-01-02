@@ -222,6 +222,10 @@ The ranked comparison uses the source-derived operand budget and proves the repl
 
 `ForwardCli.DefaultStartup.Output.installed_report` derives the final runner state from an installed analysis reply and the serializer inputs. The state records modeled stdout, the default exit value, rendering clock reads, and timing patch receipts. `ForwardCli.DefaultStartup.Installed.diagnostic_of_first_error` connects an ordinary first-operand parse failure on Empty or a binary relation request to the diagnostic output under the checked parser and formatter conditions. See the [JSON output](../RegexRel/OneReader/ForwardCliDefaultJson.lean) and [relation diagnostic](../RegexRel/OneReader/RankCliRelation.lean) proofs.
 
+## External service contracts
+
+`ReleaseTarget.LibraryE3.Model` specifies external operations in the checked evaluator, including collection operations, allocation, and clocks. `Satisfies` compares a service's tags, constants, return values, and store updates with the model in checked direct-call contexts. `satisfies_model` proves that the reference model meets this contract. Callback-bearing operations remain in the installed evaluator. See the [service contracts](../RegexRel/OneReader/ReleaseTargetE3.lean).
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.

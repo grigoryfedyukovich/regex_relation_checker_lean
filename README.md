@@ -300,6 +300,10 @@ For canonical Forward Automata requests, `ClosedRegistry.canonical_empty` and `C
 
 The default Forward runner connects a checked analysis reply to modeled JSON output and the default exit policy. Given the serializer inputs, the proof records rendering clock reads and updates to the report timing fields. See the [JSON output proof](RegexRel/OneReader/ForwardCliDefaultJson.lean).
 
+## External service contracts
+
+The checked evaluator has an explicit contract for external library calls, allocation, and clocks. Its model specifies the returned values and store updates for covered operations. See the [external service model](RegexRel/OneReader/ReleaseTargetE3.lean).
+
 ## License
 
 [MIT](LICENSE)
