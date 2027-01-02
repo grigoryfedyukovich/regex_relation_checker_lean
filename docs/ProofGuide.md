@@ -218,6 +218,10 @@ The ranked comparison uses the source-derived operand budget and proves the repl
 
 `ClosedRegistry.canonical_empty` and `ClosedRegistry.canonical_binary` derive `EmptyPublicSpec` and `BinaryPublicSpec` from the canonical input scope, checked image, and valid measurement records. Their agreement conclusions require `completeOnChildren` for the reached calls. The ranked variants `ranked_empty` and `ranked_binary` use checked validator replies and state the remaining call obligations through `LiveRelation.pending`. See the [canonical comparisons](../RegexRel/OneReader/ClosedCanonicalRelation.lean) and [ranked comparisons](../RegexRel/OneReader/RankRelation.lean).
 
+## Default JSON output and relation diagnostics
+
+`ForwardCli.DefaultStartup.Output.installed_report` derives the final runner state from an installed analysis reply and the serializer inputs. The state records modeled stdout, the default exit value, rendering clock reads, and timing patch receipts. `ForwardCli.DefaultStartup.Installed.diagnostic_of_first_error` connects an ordinary first-operand parse failure on Empty or a binary relation request to the diagnostic output under the checked parser and formatter conditions. See the [JSON output](../RegexRel/OneReader/ForwardCliDefaultJson.lean) and [relation diagnostic](../RegexRel/OneReader/RankCliRelation.lean) proofs.
+
 ## From pattern text to a result
 
 Start in [`NestedMatch`](../RegexRel/SourceMatch/Trust/NestedMatch.lean). Its input is the original pattern string. The caller supplies a certificate for the checked files. The recursive computation derives the child answers, return sites and local state.

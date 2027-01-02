@@ -26,3 +26,5 @@ import RegexRel.OneReader.RelationDispatchProductWorkerExact
 import RegexRel.OneReader.RelationDispatchFullSuffix
 import RegexRel.OneReader.ClosedCanonicalRelation
 import RegexRel.OneReader.RankRelation
+import RegexRel.OneReader.ForwardCliDefaultJson
+import RegexRel.OneReader.RankCliRelation
